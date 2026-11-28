@@ -59,7 +59,16 @@
         "accepted": 20,
         "amended": 0,
         "rejected": 0
-      }
+      },
+      "ref": "https://app.notion.com/p/42643cce21f2811fb1e3ff64a8e9eeda",
+      "specVersion": "45326302dadcb8f7",
+      "anchorsFiles": {
+        "server/src/linear/issue.graphql": "7e34c907e1cf",
+        "server/src/linear/teams.graphql": "05f2fe88a8b2",
+        "server/src/linear/viewer.graphql": "eadeef2fb081",
+        "server/src/workspace.ts": "9983b8c6aeec"
+      },
+      "syncedCommit": "77f5c99e5a0e34eedf8e17759f3d076e7f6a1300"
     },
     "linear/reassign": {
       "purpose": "Hand an issue to someone else in Linear and read its team afresh for the rest of the request",

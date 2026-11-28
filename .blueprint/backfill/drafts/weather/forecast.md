@@ -44,7 +44,7 @@ A dated issue SHALL count in a week's urgent load from the week in which the rul
 
 The forecast SHALL treat an issue due today or later as done once its due date is before the week's last day, so it leaves that week's load; an issue due on the week's last day MUST still count that week. Work already overdue today MUST stay in every week's load, and count as overdue, until it is done.
 
-- **Scenario: Due on the week's last day**
+- **Scenario: Due on the week's last day** <!-- accepted -->
   - **GIVEN** today is Oct 18 and Ben holds one issue due Oct 24
   - **WHEN** a 2-week forecast is made
   - **THEN** Ben's load is 1 then 0

@@ -65,7 +65,7 @@ The sign-in page SHALL show a sunset sky, with twinkling stars and clouds lit fr
 
 The rain SHALL be fetched and start falling only once the board's sky is rain or storm; a dry sky MUST NOT fetch it. Until it arrives, or if it cannot be loaded, the grey sky shows without falling rain.
 
-- **Scenario: Dry board never fetches rain**
+- **Scenario: Dry board never fetches rain** <!-- accepted -->
   - **WHEN** the board opens and stays sunny, partly cloudy or fog
   - **THEN** the rain is never fetched
 - **Scenario: Rain falls on through the fade**

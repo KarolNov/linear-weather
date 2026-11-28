@@ -104,6 +104,6 @@ Each kind of weather SHALL have its own icon read out by its label: "Sunny" for 
 - **Scenario: Away shows the moon** <!-- accepted -->
   - **WHEN** a person's weather is away
   - **THEN** their icon is a crescent moon with sparkles, read out as "Away"
-- **Scenario: Icon moves only under a hovering mouse**
+- **Scenario: Icon moves only under a hovering mouse** <!-- accepted -->
   - **WHEN** a viewer with a mouse hovers a weather icon, without reduced motion
-  - **THEN** it moves gently (sun turns, rain falls, bolt flickers, mist drifts) and settles when the pointer leaves, while a tap on a touch screen starts no motion <!-- verify: keep hover motion on icons the PM may hover all day? -->
+  - **THEN** it moves gently (sun turns, rain falls, bolt flickers, mist drifts) and settles when the pointer leaves, while a tap on a touch screen starts no motion

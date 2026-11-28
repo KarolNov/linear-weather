@@ -31,7 +31,7 @@ Time off added on the board MUST be two real calendar dates, first and last day 
 
 A person MUST have at most 8 stretches of board time off that aren't over by today; adding a ninth SHALL save nothing, and the board SHALL disable "Add time off" while they have 8.
 
-- **Scenario: A ninth stretch is turned away**
+- **Scenario: A ninth stretch is turned away** <!-- accepted -->
   - **GIVEN** Natasha Romanoff has 8 stretches of time off not over yet
   - **WHEN** another is added for her
   - **THEN** nothing is saved and the message is "Natasha Romanoff has 8 stretches of time off coming up already; remove one first.", and the board's "Add time off" is disabled with the hint "8 stretches is the most; take one back first"

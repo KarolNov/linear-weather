@@ -87,7 +87,7 @@ Nobody SHALL be handed an issue for a period they're away all of. Ahead, nobody 
   - **GIVEN** Ana has 4 issues turning urgent in week 3, Ben is away all of week 3, and Cy holds one such issue
   - **WHEN** the forecast's moves are planned in issues
   - **THEN** the only move is Ana to Cy in week 3
-- **Scenario: Not handed work they'd hold through an absence**
+- **Scenario: Not handed work they'd hold through an absence** <!-- accepted -->
   - **GIVEN** Ana is away all of week 3 and holds an issue placed in Do by hand with no due date, Ben is away all of week 1, and Cy is free
   - **WHEN** the forecast's moves are planned
   - **THEN** the only move hands it from Ana to Cy in week 3

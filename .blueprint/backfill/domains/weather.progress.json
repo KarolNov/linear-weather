@@ -119,12 +119,23 @@
         "web/src/weather.ts"
       ],
       "existing": false,
-      "ref": null,
+      "ref": "https://app.notion.com/p/42643cce21f2819eaf77cb43a2c2a419",
       "review": {
         "accepted": 18,
         "amended": 0,
         "rejected": 0
-      }
+      },
+      "specVersion": "ab63699212c47a80",
+      "anchorsFiles": {
+        "ui/src/Sky.tsx": "fb53919635d8",
+        "ui/src/WeatherIcon.tsx": "9a14b1b61287",
+        "ui/src/rain.test.ts": "597f45550454",
+        "ui/src/rain.ts": "55ef7280ae34",
+        "ui/src/useRain.test.ts": "aee789670fa6",
+        "ui/src/useRain.ts": "a42532292971",
+        "web/src/weather.ts": "ca97b45c33d2"
+      },
+      "syncedCommit": "ed81c3aac3e0ebefc0d540552f079a1c6d8d3cbf"
     }
   },
   "glue": [],

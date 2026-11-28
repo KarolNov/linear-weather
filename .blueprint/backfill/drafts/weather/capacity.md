@@ -23,7 +23,7 @@ A person SHALL work full time (a capacity of 1) until a capacity is set for them
 
 A capacity from a client SHALL be rounded to the hundredth (a whole percent) and accepted only when the rounded value is above 0 and at most 1; anything else MUST be turned away with "Capacity is a share of full time: more than 0, up to 1." and nothing saved.
 
-- **Scenario: Rounded to a whole percent**
+- **Scenario: Rounded to a whole percent** <!-- accepted -->
   - **WHEN** a capacity of 1/3 is set
   - **THEN** 0.33 is saved and read back, while 0.01 and 1 are saved as given
 - **Scenario: Rounding can land on full time**

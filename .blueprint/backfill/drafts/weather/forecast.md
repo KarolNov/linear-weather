@@ -27,7 +27,7 @@ Each forecast week SHALL run 7 days, the first starting today and each next one 
 
 A dated issue SHALL count in a week's urgent load from the week in which the rules make it urgent (under the default rules, 13 days before it is due), and an issue urgent only for being in the current cycle MUST stop counting as urgent once that cycle ends.
 
-- **Scenario: Work due mid-November arrives in the third week**
+- **Scenario: Work due mid-November arrives in the third week** <!-- accepted -->
   - **GIVEN** today is Oct 18, 2026 and Ana holds 2 High-priority issues due Nov 18 and 1 Low-priority issue due Nov 19, so all three turn urgent from Nov 5
   - **WHEN** a 4-week forecast is made
   - **THEN** Ana's load is 0, 0, 3, 3 and her weather is sunny, sunny, storm, storm

@@ -65,7 +65,7 @@ Overdue issues SHALL stay with whoever holds them, unless that person is away. N
 
 Only members of the team SHALL be handed work. Someone who holds the team's issues but is no longer a member MAY still give.
 
-- **Scenario: Nothing to someone off the team**
+- **Scenario: Nothing to someone off the team** <!-- accepted -->
   - **GIVEN** Ana holds 6 urgent issues, Ben can't take work and holds none, and Cy holds one
   - **WHEN** today's moves are planned
   - **THEN** moves are suggested, and none of them goes to Ben

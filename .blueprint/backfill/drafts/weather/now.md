@@ -44,7 +44,7 @@ A person's fair share SHALL be the team's urgent load per full-time person (ever
   - **GIVEN** Ana at half time and Ben full time each hold 6 urgent issues and Cy holds 3
   - **WHEN** the team's weather is read
   - **THEN** the team average is 6 per full-time person (15 over 2.5), Ana's share is 3 and she is storm with the reason "6 urgent issues at half time, 2.0× their share", Ben is cloudy and Cy sunny
-- **Scenario: Unmeasured capacity left out**
+- **Scenario: Unmeasured capacity left out** <!-- accepted -->
   - **GIVEN** Ana full time and Ben at half time each hold 2 urgent issues, and Thor at half time holds only undated work
   - **WHEN** the team's weather is read
   - **THEN** the team average is 4 over 1.5 (about 2.67), not 4 over 2, and Ana is cloudy, Ben rain, Thor fog

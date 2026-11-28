@@ -1745,6 +1745,7 @@ describe("Linear requests per query", () => {
     expect(await linearRequests(everyTeam)).toEqual(["OpenIssues", "Teams", "TeamsMembers"]);
   });
 
+  // @scenario linear/workspace: Blockers for two teams in one query
   it("asks what blocks what only for teams that count blockers, in one request for all", async () => {
     const everyTeam = `{
       teams { people { matrix { counts { do } } } unassigned { counts { do } } backlogRot { rotting } }

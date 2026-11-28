@@ -1,5 +1,3 @@
-# board/changes
-
 ## Purpose
 
 Save the PM's changes from the board (a team's rules, where an issue sits, who has it, how much someone works, when they're away) one at a time, and redraw the board from the team board each change answers with, telling a change that was saved but couldn't be read back apart from one that failed.
@@ -10,13 +8,13 @@ Save the PM's changes from the board (a team's rules, where an issue sits, who h
 
 The board SHALL send each change as a POST with a JSON body holding only the operation's trusted document id (`sha256:` and the hex SHA-256 of the operation's text) and its variables, never the query text, to `/graphql`, or to `/graphql?demo=true` on the demo.
 
-- **Scenario: Only an id and variables go to the server** <!-- accepted -->
+- **Scenario: Only an id and variables go to the server**
   - **WHEN** the PM saves a team's rules
   - **THEN** one POST reaches `/graphql` whose JSON body has exactly the keys `documentId` and `variables`, and the id names the rules update
-- **Scenario: The demo's changes go to the demo endpoint** <!-- accepted -->
+- **Scenario: The demo's changes go to the demo endpoint**
   - **WHEN** the same change is saved once on the demo and once signed in
   - **THEN** the first goes to `/graphql?demo=true` and the second to `/graphql`
-- **Scenario: A reassignment names the issue and the person** <!-- accepted -->
+- **Scenario: A reassignment names the issue and the person**
   - **WHEN** the PM hands issue "i-1" to "u-wanda"
   - **THEN** the request's variables are `{ issueId: "i-1", userId: "u-wanda" }`, where placing it in Drop sends `{ issueId: "i-1", quadrant: "DROP" }` and handing a placed issue back to the rules sends only `{ issueId }` with the clear-override operation
 
@@ -113,17 +111,3 @@ A saved change to how much someone works or when they're away counts on every te
   - **GIVEN** an earlier answer carried the Ops board
   - **WHEN** Tony's capacity is set to 0.5 on Avengers and saved, and later a move on Ops fails and Ops can't be read
   - **THEN** no Ops board comes back, and the one shown stays
-
-### Requirement: A run of moves told in words
-
-After a run of moves the board SHALL tell the PM how it went: one move made reads "<issue> is <name>'s now.", several read "Handed <issue> to <name>, … and <issue> to <name>. The board is planned again from here.", and a failure reads the moves made, then "Couldn't hand <issue> to <name>", then ", so the rest weren't made" only when moves came after it, then the failure's message. <!-- verify: weather/rebalance already claims these texts (Batch succeeds, A failure stops the rest); should they live there only, with this capability keeping just the last-move case? -->
-
-- **Scenario: Two moves listed with "and"**
-  - **WHEN** AVG-1 to wanda and AVG-2 to clint are made, then AVG-3 to steve fails with "Try later."
-  - **THEN** the PM sees "Handed AVG-1 to wanda and AVG-2 to clint. Couldn't hand AVG-3 to steve. Try later."
-- **Scenario: No rest when the last move fails**
-  - **WHEN** the last move of a run fails
-  - **THEN** the message doesn't say the rest weren't made
-- **Scenario: An empty run** <!-- verify: a run with no moves words itself "Handed . The board is planned again from here." and, with no board to redraw, shows the saved notice; can that happen, and should it say nothing instead? -->
-  - **WHEN** a run with no moves is made
-  - **THEN** nothing reaches the server, and the PM sees "That's saved, but the board can't show it yet. Reload the page to see it."

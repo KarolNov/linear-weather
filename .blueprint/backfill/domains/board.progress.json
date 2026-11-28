@@ -112,10 +112,19 @@
         "web/src/document-id.ts"
       ],
       "review": {
-        "accepted": 3,
+        "accepted": 20,
         "amended": 0,
-        "rejected": 0
-      }
+        "rejected": 3
+      },
+      "ref": "https://app.notion.com/p/42643cce21f281e78512fabf24fe2162",
+      "specVersion": "7db00dd78657e4e8",
+      "anchorsFiles": {
+        "web/src/document-id.ts": "b98ea3b58246",
+        "web/src/mutations.graphql": "b4909bfedf48",
+        "web/src/mutations.test.ts": "8453746bc77f",
+        "web/src/mutations.ts": "eac505ae37c4"
+      },
+      "syncedCommit": "f1665b2fc37c60d97811f9d1b8aa20ccbbe1dd74"
     },
     "board/motion": {
       "purpose": "How the pages move: entrances that rise and fade (only fade with reduced motion), slow on the sign-in page and quick on the board, and lists settling into place after a redraw so what moved is what moves",

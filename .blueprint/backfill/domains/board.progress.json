@@ -112,7 +112,8 @@
         "web/src/TeamPicker.tsx": "bb2132dd1c67",
         "web/src/dismiss.ts": "abbf82303c07"
       },
-      "syncedCommit": "b65a4d4bc70da4ccaef3a8822e8fcfdcae8fc448"
+      "syncedCommit": "b65a4d4bc70da4ccaef3a8822e8fcfdcae8fc448",
+      "tags": 5
     },
     "board/changes": {
       "purpose": "Saving changes from the board: each mutation sent one at a time as a trusted document and redrawn from the team board it answers with, saved-but-unreadable told apart from failure, a run of moves stopping at the first failure and planning again, and other teams' boards dropped after a change to a person",

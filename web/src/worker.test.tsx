@@ -547,6 +547,7 @@ describe("web worker", () => {
   });
 
   // @scenario board/pages: Picked team and demo passed on
+  // @scenario board/team-picker: Switching team inside the demo
   it("asks for the picked team and keeps the demo in the picker", async () => {
     const { bindings, fetch } = serverReturning(fury);
     const page = await (await app.request("/?demo=true&team=ops", {}, bindings)).text();

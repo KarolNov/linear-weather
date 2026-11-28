@@ -1,0 +1,12 @@
+{
+  "mode": "file",
+  "why": "the TypeScript helper failed (Node.js v24.22.2)",
+  "files": {},
+  "symbols": [],
+  "external": [
+    "vitest"
+  ],
+  "locked": {
+    "vitest": "5.0.5"
+  }
+}

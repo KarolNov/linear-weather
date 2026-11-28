@@ -32,12 +32,18 @@
         "server/src/domain/capacity*"
       ],
       "existing": false,
-      "ref": null,
+      "ref": "https://app.notion.com/p/42643cce21f281549292c909ad5f00c0",
       "review": {
         "accepted": 9,
         "amended": 0,
         "rejected": 0
-      }
+      },
+      "specVersion": "9c91d17b9b95ae79",
+      "anchorsFiles": {
+        "server/src/domain/capacity.test.ts": "78ab2b46e66d",
+        "server/src/domain/capacity.ts": "29973c9a907e"
+      },
+      "syncedCommit": "da7922a5899a5b68f00362ecfc99e3e72ee404d2"
     },
     "weather/forecast": {
       "purpose": "The weather week by week ahead (1 to 12 weeks) as dated issues turn urgent: hand placements stay put, work leaves the load once due, undated work is fog, time off lowers a week's capacity.",

@@ -107,10 +107,10 @@ A matching away status SHALL count as time off from today through the last day b
   - **GIVEN** today is Wed Nov 18 2026 and a status "🌴 On vacation" clears at Nov 20 23:30 UTC
   - **WHEN** the person's time zone is Europe/Zagreb, or America/New_York
   - **THEN** they are away through Nov 21, or through Nov 20; one that clears at midnight starting Nov 21 in their zone ends Nov 20
-- **Scenario: No end date covers this week only**
+- **Scenario: No end date covers this week only** <!-- accepted -->
   - **GIVEN** today is Nov 18 2026 and a listed status has no clear date
   - **WHEN** the forecast reads their staffing
-  - **THEN** they are away Nov 18–24, described "Away until Nov 24 (Linear status 🌴 On vacation; status has no end date)", and at full capacity the week Nov 25 – Dec 1 <!-- verify: since this restarts from today every day, a status with no end date keeps someone away for as long as it's set; is that intended? -->
+  - **THEN** they are away Nov 18–24, described "Away until Nov 24 (Linear status 🌴 On vacation; status has no end date)", and at full capacity the week Nov 25 – Dec 1
 - **Scenario: Unlisted or cleared statuses count for nothing**
   - **GIVEN** today is Nov 18 2026
   - **WHEN** the status isn't on the team's list, or cleared on Nov 17

@@ -57,7 +57,7 @@ Someone off today SHALL be away until the last day of the time off today falls i
   - **GIVEN** time off Oct 19–23, Oct 26–28, Oct 27–29, Oct 30 and Nov 3–4 2026
   - **WHEN** their staffing on Tue Oct 20 is read
   - **THEN** they are away until Oct 30, since Mon Nov 2 is a working day back
-- **Scenario: A weekend between two stretches is away**
+- **Scenario: A weekend between two stretches is away** <!-- accepted -->
   - **GIVEN** time off Oct 12–16 and Oct 19–23 2026
   - **WHEN** their staffing on Sat Oct 17 is read
   - **THEN** they are away until Oct 23, while with only Oct 12–16, or only Oct 19–23, they are not away that Saturday

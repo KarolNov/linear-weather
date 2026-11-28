@@ -1,0 +1,14 @@
+{
+  "mode": "file",
+  "why": "the TypeScript helper failed (Node.js v24.22.2)",
+  "files": {
+    "server/src/team-channel.ts": {"distance": 1, "via": [], "hash": "ab52e1f71987", "whole": true}
+  },
+  "symbols": [],
+  "external": [
+    "hono"
+  ],
+  "locked": {
+    "hono": "4.13.13"
+  }
+}

@@ -98,7 +98,13 @@
         "accepted": 16,
         "amended": 0,
         "rejected": 0
-      }
+      },
+      "ref": "https://app.notion.com/p/42643cce21f281a098b2d257e415f41c",
+      "specVersion": "98540173f8fd705a",
+      "anchorsFiles": {
+        "server/src/webhooks.ts": "c9316107e7e5"
+      },
+      "syncedCommit": "4ada3e1dc6eda0544a63560a272f66501fdaaad5"
     },
     "linear/live-updates": {
       "purpose": "Keep an open board current: re-send the team's board when it changes in Linear or on another board, or a new day starts, and reconnect when the stream ends",

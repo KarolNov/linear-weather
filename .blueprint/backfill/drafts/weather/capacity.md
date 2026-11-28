@@ -49,7 +49,7 @@ The board SHALL let a PM pick a person's capacity from "Full time", "80% time", 
   - **GIVEN** Tony works full time
   - **WHEN** a PM picks "Half time" for him on the board
   - **THEN** the board says "Tony works half time now.", and Tony's fair share is half the team average
-- **Scenario: An unusual saved capacity is offered too**
+- **Scenario: An unusual saved capacity is offered too** <!-- accepted -->
   - **GIVEN** a person's saved capacity is 0.33
   - **WHEN** the board shows their capacity choices
   - **THEN** "33% time" appears among the six usual choices, between "40% time" and "20% time", and is the one selected

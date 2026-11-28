@@ -87,7 +87,7 @@ A person's Linear status SHALL count as away when, ignoring case, one of the tea
   - **GIVEN** a status "🌴 On vacation"
   - **WHEN** the team lists "🌴", "VACATION" or "on vacation"
   - **THEN** the status is away, but not for "vac", "sick" or an entry of only spaces; likewise "off" matches "Off today" but not "Office hours", and "(sick)" matches "Out (sick)"
-- **Scenario: One entry lists several emojis**
+- **Scenario: One entry lists several emojis** <!-- accepted -->
   - **GIVEN** the team lists "🌴🏖️✈️", "🌴 🏖️ ✈️" or "🌴, 🏖️, ✈️"
   - **WHEN** a status's emoji is 🏖️ or ✈️
   - **THEN** it is away, and with 🤒 it is not

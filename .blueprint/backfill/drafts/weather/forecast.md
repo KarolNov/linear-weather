@@ -65,7 +65,7 @@ An issue placed in a quadrant by hand SHALL stay in that quadrant in every forec
   - **GIVEN** today is Oct 18 and Ana's issue due Nov 10 was placed in Do by hand
   - **WHEN** a 4-week forecast is made
   - **THEN** Ana's load is 1, 1, 1, 0 and that issue is never listed as turning urgent
-- **Scenario: Placed in Schedule never turns urgent**
+- **Scenario: Placed in Schedule never turns urgent** <!-- accepted -->
   - **GIVEN** Ana's issue due Oct 20, which the rules make urgent, was placed in Schedule by hand
   - **WHEN** a 4-week forecast is made from Oct 18
   - **THEN** it adds nothing to Ana's load in any week and is never listed as turning urgent

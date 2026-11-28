@@ -93,9 +93,9 @@ Someone away all of the period SHALL have weather away whatever they hold, with 
 
 ### Requirement: Person's reason in plain words
 
-A person's reason SHALL read "<load> urgent issue(s)|point(s)", then their staffing when not plainly full time (" at half time", " at 60% time", " (2 days off)"), then ", <ratio>× the team average" (or "their share" when their staffing is named), then "; <n> issue(s) overdue" when some is late; ratios show to hundredths with a whole number given one decimal, e.g. "2.0×", "1.6×", "0.64×". Nothing urgent MUST read "Nothing urgent", and an unknown load "Not every urgent issue is estimated" or "Nothing urgent, but some work has no due date", led by "<n> issue(s) overdue; " when some is late. <!-- verify: a fractional load shows to one decimal ("2.5 urgent points") while its ratio shows to hundredths; is that the wording you want? -->
+A person's reason SHALL read "<load> urgent issue(s)|point(s)", then their staffing when not plainly full time (" at half time", " at 60% time", " (2 days off)"), then ", <ratio>× the team average" (or "their share" when their staffing is named), then "; <n> issue(s) overdue" when some is late; ratios show to hundredths with a whole number given one decimal, e.g. "2.0×", "1.6×", "0.64×". Nothing urgent MUST read "Nothing urgent", and an unknown load "Not every urgent issue is estimated" or "Nothing urgent, but some work has no due date", led by "<n> issue(s) overdue; " when some is late.
 
-- **Scenario: Other capacity with days off**
+- **Scenario: Other capacity with days off** <!-- accepted -->
   - **GIVEN** Ana works 60% time after 2 days off and holds 3 urgent issues, and Ben full time holds 2
   - **WHEN** the team's weather is read
   - **THEN** Ana's reason is "3 urgent issues at 60% time (2 days off), 1.6× their share" and Ben's "2 urgent issues, 0.64× the team average"

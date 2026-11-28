@@ -334,6 +334,7 @@ describe("the rain on the board's sky", () => {
     expect(rain.startRain).toHaveBeenCalledOnce();
   });
 
+  // @scenario weather/sky: Reduced motion turned on mid-rain
   it("stops when reduced motion is turned on mid-session", async () => {
     render(<BoardShell viewer={viewer} board={loaded(avengersBoard(storm))} />, root);
     await vi.waitFor(() => expect(rain.startRain).toHaveBeenCalledOnce());

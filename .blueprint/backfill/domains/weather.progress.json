@@ -139,7 +139,8 @@
         "ui/src/useRain.ts": "a42532292971",
         "web/src/weather.ts": "ca97b45c33d2"
       },
-      "syncedCommit": "ed81c3aac3e0ebefc0d540552f079a1c6d8d3cbf"
+      "syncedCommit": "ed81c3aac3e0ebefc0d540552f079a1c6d8d3cbf",
+      "tags": 6
     }
   },
   "glue": [],

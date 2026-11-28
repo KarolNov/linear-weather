@@ -290,6 +290,7 @@ describe("web worker", () => {
     expect(page).toContain(">Add time off for Tony Stark</button>");
   });
 
+  // @scenario weather/sky: First load matches the team's sky
   it("shows the team's weather and why, and lets it set the sky and the browser's chrome", async () => {
     const { bindings } = serverReturning(fury);
     const page = await (await app.request("/", {}, bindings)).text();

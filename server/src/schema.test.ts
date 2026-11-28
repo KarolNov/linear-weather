@@ -423,6 +423,7 @@ describe("stored rules and overrides", () => {
   };
   const tonyOf = (board: Board) => board.team.people.find((p) => p.name === "Tony Stark")?.matrix;
 
+  // @scenario sorting/hand-placement: Move a Do issue to Drop
   it("puts an overridden issue where the PM put it", async () => {
     await new Store(env.DB).setOverride("demo-issue-avg-1", "drop");
     const matrix = tonyOf(await data<Board>(tony));
@@ -516,6 +517,7 @@ describe("stored rules and overrides", () => {
   });
 
   // @scenario sorting/team-rules: Store unavailable falls back to the defaults
+  // @scenario sorting/hand-placement: Database down
   it("still shows the board by the default rules when the database fails", async () => {
     const down: PlacementStore = {
       ...writesTo(new Store(env.DB)),
@@ -725,6 +727,10 @@ describe("mutations", () => {
   const tonyIn = (result: PlacementResult) =>
     result.team?.people.find((p) => p.name === "Tony Stark")?.matrix.counts;
 
+  // @scenario sorting/hand-placement: Move a Do issue to Drop
+  // @scenario sorting/hand-placement: Answer carries the matrix after the move
+  // @scenario sorting/hand-placement: Reason after a hand placement
+  // @scenario sorting/hand-placement: Back with the rules
   it("places an issue by hand and hands it back, each answer showing the matrix after", async () => {
     // Both in one request: the second must not read what the first cached.
     const { moved, back } = await data<{ moved: PlacementResult; back: PlacementResult }>(
@@ -751,6 +757,7 @@ describe("mutations", () => {
     expect(await new Store(env.DB).overrides(["demo-issue-avg-1"])).toEqual(new Map());
   });
 
+  // @scenario sorting/hand-placement: Reason counts the team's opt-in rules
   it("counts blockers as important once the team does, on the board and placed alone", async () => {
     const quadrantOf = async (issueId: string) => {
       const { team } = await data(TEAM_QUERY, { teamId: DEMO_TEAM.id });
@@ -869,6 +876,7 @@ describe("mutations", () => {
     );
   });
 
+  // @scenario sorting/hand-placement: Issue not visible
   it("won't place an issue the viewer can't see", async () => {
     const { overrideQuadrant } = await data<{ overrideQuadrant: PlacementResult }>(
       `mutation { overrideQuadrant(issueId: "someone-elses", quadrant: DO) { ${placement} } }`,
@@ -1417,6 +1425,7 @@ describe("reassigning", () => {
     expect(loadOf(second.team, "Wanda Maximoff")?.now).toBe(2);
   });
 
+  // @scenario sorting/hand-placement: Reassigned issue keeps its placement
   it("keeps an issue placed by hand where it was put", async () => {
     await data(
       `mutation { overrideQuadrant(issueId: "demo-issue-avg-10", quadrant: DROP) { __typename } }`,

@@ -22,6 +22,7 @@ describe("place", () => {
     );
   });
 
+  // @scenario sorting/hand-placement: Day it turns urgent is unchanged
   it("puts an overridden issue where the PM put it, saying where the rules would", () => {
     const placed = place(
       issue("a", { priority: 2, dueDate: "2026-11-30" }),

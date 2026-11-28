@@ -1,0 +1,18 @@
+{
+  "mode": "file",
+  "why": "the TypeScript helper failed (Node.js v24.22.2)",
+  "files": {
+    "server/src/linear-oauth.ts": {"distance": 2, "via": [], "hash": "1e0e57469783", "whole": true},
+    "server/src/linear/generated.ts": {"distance": 1, "via": [], "hash": "da17a6e4b72d", "whole": true},
+    "server/src/session.ts": {"distance": 1, "via": [], "hash": "369e113a6f07", "whole": true}
+  },
+  "symbols": [],
+  "external": [
+    "@graphql-typed-document-node/core",
+    "hono"
+  ],
+  "locked": {
+    "@graphql-typed-document-node/core": "3.2.0",
+    "hono": "4.13.13"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "mode": "file",
+  "why": "the TypeScript helper failed (Node.js v24.22.2)",
+  "files": {
+    "web/src/board.ts": {"distance": 1, "via": [], "hash": "8007ab8be6e1", "whole": true},
+    "web/src/document-id.ts": {"distance": 1, "via": [], "hash": "b98ea3b58246", "whole": true},
+    "web/src/document-ids.ts": {"distance": 2, "via": [], "hash": "35b00305ef36", "whole": true},
+    "web/src/generated.ts": {"distance": 1, "via": [], "hash": "b0cda2d0be29", "whole": true},
+    "web/src/operations.ts": {"distance": 2, "via": [], "hash": "5eeaee511b03", "whole": true}
+  },
+  "symbols": [],
+  "external": [
+    "@graphql-typed-document-node/core",
+    "graphql-yoga"
+  ],
+  "locked": {
+    "@graphql-typed-document-node/core": "3.2.0",
+    "graphql-yoga": "5.24.6"
+  }
+}

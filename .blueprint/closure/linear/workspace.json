@@ -1,0 +1,23 @@
+{
+  "mode": "file",
+  "why": "the TypeScript helper failed (Node.js v24.22.2)",
+  "files": {
+    "server/src/domain/quadrant.ts": {"distance": 1, "via": [], "hash": "9841b20362a8", "whole": true},
+    "server/src/linear-oauth.ts": {"distance": 3, "via": [], "hash": "1e0e57469783", "whole": true},
+    "server/src/linear/client.ts": {"distance": 1, "via": [], "hash": "2da2813e33a7", "whole": true},
+    "server/src/linear/generated.ts": {"distance": 1, "via": [], "hash": "da17a6e4b72d", "whole": true},
+    "server/src/linear/team-issues.ts": {"distance": 1, "via": [], "hash": "0efb0723114d", "whole": true},
+    "server/src/session.ts": {"distance": 2, "via": [], "hash": "369e113a6f07", "whole": true}
+  },
+  "symbols": [],
+  "external": [
+    "@graphql-typed-document-node/core",
+    "dataloader",
+    "hono"
+  ],
+  "locked": {
+    "@graphql-typed-document-node/core": "3.2.0",
+    "dataloader": "2.2.3",
+    "hono": "4.13.13"
+  }
+}

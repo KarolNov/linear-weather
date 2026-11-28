@@ -94,10 +94,10 @@ A person's Linear status SHALL count as away when, ignoring case, one of the tea
 - **Scenario: Shortcodes and variation selectors** <!-- accepted -->
   - **WHEN** a status's emoji is ":palm_tree:" and the team lists "🌴", or the status is 🏖️ and the team lists ":beach_with_umbrella:" or "🏖"
   - **THEN** the status is away
-- **Scenario: Emoji next to words is read as words**
+- **Scenario: Emoji next to words is read as words** <!-- accepted -->
   - **GIVEN** the team lists "🌴 vacation"
   - **WHEN** a status is "🌴 Out"
-  - **THEN** it is not away, since the entry is looked for in the label only <!-- verify: should an entry mixing an emoji and words also match on the emoji? -->
+  - **THEN** it is not away, since the entry is looked for in the label only
 
 ### Requirement: An away status is time off until it clears
 

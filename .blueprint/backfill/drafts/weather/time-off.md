@@ -123,7 +123,7 @@ A team's rules SHALL hold at most 10 away statuses of at most 40 characters each
 - **Scenario: Tidied on save** <!-- accepted -->
   - **WHEN** a team saves away statuses " vacation " and "VACATION"
   - **THEN** its rules list just "vacation"; a team that never saved any lists none
-- **Scenario: Too many or too long**
+- **Scenario: Too many or too long** <!-- accepted -->
   - **WHEN** a team saves 11 away statuses, or one of 41 characters
   - **THEN** nothing is saved and the problem on away statuses is "List at most 10 away statuses." or "An away status is at most 40 characters."
 

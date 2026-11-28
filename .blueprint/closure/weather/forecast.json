@@ -1,0 +1,18 @@
+{
+  "mode": "file",
+  "why": "the TypeScript helper failed (Node.js v24.22.2)",
+  "files": {
+    "server/src/domain/capacity.ts": {"distance": 2, "via": [], "hash": "29973c9a907e", "whole": true},
+    "server/src/domain/matrix.ts": {"distance": 1, "via": [], "hash": "773250d3386b", "whole": true},
+    "server/src/domain/quadrant.ts": {"distance": 1, "via": [], "hash": "9841b20362a8", "whole": true},
+    "server/src/domain/time-off.ts": {"distance": 1, "via": [], "hash": "41ff75f48f91", "whole": true},
+    "server/src/domain/weather.ts": {"distance": 1, "via": [], "hash": "cd60283a7f74", "whole": true}
+  },
+  "symbols": [],
+  "external": [
+    "vitest"
+  ],
+  "locked": {
+    "vitest": "5.0.5"
+  }
+}

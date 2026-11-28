@@ -14,7 +14,7 @@ The workspace SHALL give the signed-in viewer's id, name, avatar and organizatio
 
 ### Requirement: Teams by name, defaulting to one of theirs
 
-The workspace SHALL list every team the viewer can see, sorted by name, from one query per request, and the board's team MUST be the one asked for when the viewer can see it, else the first by name the viewer is on, else the first by name, and none when there are no teams.
+The workspace SHALL list every team the viewer can see, sorted by name, from one query per request, and the board's team MUST be the one asked for, by id or else by key in any case, when the viewer can see it, else the first by name the viewer is on, else the first by name, and none when there are no teams.
 
 - **Scenario: Teams sorted by name**
   - **GIVEN** the demo workspace with teams "S.H.I.E.L.D. Ops" and "Avengers"
@@ -23,6 +23,9 @@ The workspace SHALL list every team the viewer can see, sorted by name, from one
 - **Scenario: Asked-for team is used**
   - **WHEN** the S.H.I.E.L.D. Ops team is asked for by id
   - **THEN** the board's team is S.H.I.E.L.D. Ops
+- **Scenario: Asked-for team by key, any case**
+  - **WHEN** the team is asked for by key "ops", then "OPS", then "nope"
+  - **THEN** the board's team is S.H.I.E.L.D. Ops, then S.H.I.E.L.D. Ops, then the default
 - **Scenario: Unknown team falls back to the default**
   - **WHEN** a team id the viewer can't see is asked for
   - **THEN** the board's team is the default, as if none had been asked for

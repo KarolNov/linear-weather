@@ -22,7 +22,8 @@
       "anchorsFiles": {
         "server/src/linear/client.ts": "2da2813e33a7"
       },
-      "syncedCommit": "1c8863f2a83c86b54e1e84bdf8b8fb50af731250"
+      "syncedCommit": "1c8863f2a83c86b54e1e84bdf8b8fb50af731250",
+      "tags": 13
     },
     "linear/team-issues": {
       "purpose": "Fetch every open issue, open blocker and current-cycle issue across several teams in paged queries, and tell whether an issue blocks open work and when its cycle ends",
@@ -128,7 +129,8 @@
         "web/src/live.graphql": "3d4e632f06d3",
         "web/src/live.ts": "4567a3e82eeb"
       },
-      "syncedCommit": "e438b8bc13500fef17cba6e4018cb6e6855ac9b7"
+      "syncedCommit": "e438b8bc13500fef17cba6e4018cb6e6855ac9b7",
+      "tags": 15
     },
     "linear/demo": {
       "purpose": "A mocked Linear workspace that answers the same queries as Linear, with each visitor's changes kept in their own cookie",

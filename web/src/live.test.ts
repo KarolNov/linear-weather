@@ -56,6 +56,8 @@ describe("listenForUpdates", () => {
     expect(JSON.parse(url.searchParams.get("variables") ?? "")).toEqual({ teamId: "team-1" });
   });
 
+  // @scenario linear/live-updates: Board update applied
+  // @scenario linear/live-updates: Failed read skipped
   it("hands on each update to the team", () => {
     const { latest, updates } = listen("team-1");
     latest().emit("open");
@@ -68,6 +70,8 @@ describe("listenForUpdates", () => {
     expect(updates).toEqual([{ today: "2026-10-19", team: team("team-1") }]);
   });
 
+  // @scenario linear/live-updates: Server ends the stream
+  // @scenario linear/live-updates: Reconnect fails outright
   it("connects again, later each time, when the server ends the stream", () => {
     const { sources, latest } = listen();
     latest().emit("open");
@@ -85,6 +89,8 @@ describe("listenForUpdates", () => {
     expect(sources).toHaveLength(3);
   });
 
+  // @scenario linear/live-updates: Signed out
+  // @scenario linear/live-updates: Subscription refused
   it.each([
     [
       "signed out",
@@ -101,6 +107,7 @@ describe("listenForUpdates", () => {
     expect(latest().closed).toBe(true);
   });
 
+  // @scenario linear/live-updates: Board stops listening
   it("stops when asked, and doesn't connect again", () => {
     const { sources, latest, stop } = listen();
     latest().emit("open");

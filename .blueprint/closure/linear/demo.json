@@ -1,0 +1,30 @@
+{
+  "mode": "file",
+  "why": "the TypeScript helper failed (Node.js v24.22.2)",
+  "files": {
+    "server/src/domain/capacity.ts": {"distance": 1, "via": [], "hash": "29973c9a907e", "whole": true},
+    "server/src/domain/matrix.ts": {"distance": 1, "via": [], "hash": "773250d3386b", "whole": true},
+    "server/src/domain/quadrant.ts": {"distance": 1, "via": [], "hash": "9841b20362a8", "whole": true},
+    "server/src/domain/time-off.ts": {"distance": 1, "via": [], "hash": "41ff75f48f91", "whole": true},
+    "server/src/domain/weather.ts": {"distance": 2, "via": [], "hash": "cd60283a7f74", "whole": true},
+    "server/src/linear-oauth.ts": {"distance": 3, "via": [], "hash": "1e0e57469783", "whole": true},
+    "server/src/linear/client.ts": {"distance": 1, "via": [], "hash": "2da2813e33a7", "whole": true},
+    "server/src/linear/generated.ts": {"distance": 1, "via": [], "hash": "da17a6e4b72d", "whole": true},
+    "server/src/linear/team-issues.ts": {"distance": 1, "via": [], "hash": "0efb0723114d", "whole": true},
+    "server/src/placements.ts": {"distance": 1, "via": [], "hash": "c1244cbd8f21", "whole": true},
+    "server/src/session.ts": {"distance": 2, "via": [], "hash": "369e113a6f07", "whole": true}
+  },
+  "symbols": [],
+  "external": [
+    "@graphql-typed-document-node/core",
+    "dataloader",
+    "hono",
+    "today"
+  ],
+  "locked": {
+    "@graphql-typed-document-node/core": "3.2.0",
+    "dataloader": "2.2.3",
+    "hono": "4.13.13",
+    "today": null
+  }
+}

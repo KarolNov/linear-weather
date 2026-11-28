@@ -106,7 +106,7 @@ The demo MUST keep the saved cookie within a browser's 4096 bytes a cookie, so t
   - **WHEN** the cookie is set
   - **THEN** it is at most 4096 bytes, and every rule and placement reads back, with only away statuses kept in part
 - **Scenario: Away statuses with any characters** <!-- accepted -->
-  - **WHEN** Ops saves away statuses "🌴" and "Out.of~office!"
+  - **WHEN** Ops saves away statuses "🌴" and `Out.of~office!`
   - **THEN** both read back exactly
 - **Scenario: Past time off is dropped** <!-- accepted -->
   - **GIVEN** Tony's cookie holds time off for 2026-10-19 to 10-23 and 2026-11-26 to 11-27

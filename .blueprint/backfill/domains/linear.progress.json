@@ -2,7 +2,7 @@
   "domain": "linear",
   "passes": {
     "2": "done",
-    "3": "in-progress",
+    "3": "done",
     "4": "pending",
     "5": "pending"
   },
@@ -140,7 +140,15 @@
         "accepted": 25,
         "amended": 0,
         "rejected": 0
-      }
+      },
+      "ref": "https://app.notion.com/p/42643cce21f2818d9594cda38e62cf09",
+      "specVersion": "5fdf314b7ab6939f",
+      "anchorsFiles": {
+        "server/src/db/demo-cookie.ts": "2e8412ecd15e",
+        "server/src/db/demo-store.ts": "64b703a7b404",
+        "server/src/linear/demo.ts": "42f6f3ffda97"
+      },
+      "syncedCommit": "c91ce4d24453d03f655eea93814443eab56352a0"
     }
   },
   "glue": [

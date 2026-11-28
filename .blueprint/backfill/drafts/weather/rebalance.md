@@ -146,7 +146,7 @@ The board's "Rebalancing \<team>" panel SHALL list the moves under "Now" and "Be
 - **Scenario: Batch succeeds** <!-- accepted -->
   - **WHEN** AVG-1, AVG-2 and AVG-3 are handed to wanda, clint and steve
   - **THEN** the board says "Handed AVG-1 to wanda, AVG-2 to clint, and AVG-3 to steve. The board is planned again from here.", where a single move of AVG-1 says "AVG-1 is wanda's now."
-- **Scenario: A failure stops the rest**
+- **Scenario: A failure stops the rest** <!-- accepted -->
   - **GIVEN** a batch of three in which AVG-2 to clint fails with "Try later."
   - **WHEN** the batch is made
   - **THEN** the board says "Handed AVG-1 to wanda. Couldn't hand AVG-2 to clint, so the rest weren't made. Try later.", and AVG-3 is not handed over

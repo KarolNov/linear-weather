@@ -37,7 +37,7 @@ A capacity from a client SHALL be rounded to the hundredth (a whole percent) and
 
 A capacity SHALL be named "full time" at 1, "half time" at 0.5, and otherwise "\<percent>% time" with the percent rounded to a whole number; the board capitalizes the first word when it stands alone ("Full time", "Half time", "80% time"), and fair-share wording elsewhere uses the lower-case form ("at half time", "at 60% time").
 
-- **Scenario: Named capacities**
+- **Scenario: Named capacities** <!-- accepted -->
   - **WHEN** capacities 1, 0.5, 0.6 and 0.33 are named
   - **THEN** they read "full time", "half time", "60% time" and "33% time"
 

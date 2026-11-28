@@ -119,7 +119,12 @@
         "web/src/weather.ts"
       ],
       "existing": false,
-      "ref": null
+      "ref": null,
+      "review": {
+        "accepted": 1,
+        "amended": 0,
+        "rejected": 0
+      }
     }
   },
   "glue": [],

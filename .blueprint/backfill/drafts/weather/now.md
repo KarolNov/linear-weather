@@ -56,7 +56,7 @@ A person whose load is measured and above 0 SHALL be storm when their load over 
 - **Scenario: Threshold edges against a share of 10** <!-- accepted -->
   - **WHEN** loads of 7, 7.5, 12.5, 13, 15 and 15.1 are read against a share of 10
   - **THEN** they are sunny, cloudy, cloudy, rain, rain and storm
-- **Scenario: Rounded ratio decides**
+- **Scenario: Rounded ratio decides** <!-- accepted -->
   - **WHEN** a load of 15.04 is read against a share of 10 (1.504, shown as "1.5×")
   - **THEN** the weather is rain, not storm
 

@@ -153,7 +153,7 @@ With no storm or rain on the team, it SHALL be sunny with "Nothing urgent on any
   - **GIVEN** Ana is away with nothing urgent and Ben holds 1 urgent issue
   - **WHEN** the team's weather is read
   - **THEN** the team is fog with the reason "Everyone but Ben is away", and with Ben away too, "Everyone is away"
-- **Scenario: Nobody measurable**
+- **Scenario: Nobody measurable** <!-- accepted -->
   - **GIVEN** the only person holds only undated work, or the team has nobody
   - **WHEN** the team's weather is read
   - **THEN** the team is fog with no load and no team average

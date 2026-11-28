@@ -153,7 +153,7 @@ The board's "Rebalancing \<team>" panel SHALL list the moves under "Now" and "Be
 - **Scenario: The first of many fails** <!-- accepted -->
   - **WHEN** the first of three moves, AVG-1 to wanda, fails with "Try later."
   - **THEN** the board says "Couldn't hand AVG-1 to wanda, so the rest weren't made. Try later."
-- **Scenario: Nothing to move**
+- **Scenario: Nothing to move** <!-- accepted -->
   - **WHEN** neither list has a move
   - **THEN** "Now" reads "Nothing to move: nobody's urgent load is far above the average, or no one move would help." and "Before the storm" reads "Nothing to move ahead of time: no storm is coming that one move would head off."
 - **Scenario: Someone stays in a storm**

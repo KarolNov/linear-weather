@@ -64,11 +64,11 @@ When Linear answers that the rate limit is spent, the client SHALL retry up to 3
   - **GIVEN** Linear answers rate limited twice and then with data
   - **WHEN** a query is sent
   - **THEN** 3 requests reach Linear, the client waits 250 ms and then 500 ms between them, and the caller gets the data
-- **Scenario: Gives up after 3 retries**
+- **Scenario: Gives up after 3 retries** <!-- accepted -->
   - **GIVEN** Linear answers rate limited every time, with a reset at T
   - **WHEN** a query is sent
   - **THEN** 4 requests reach Linear and the caller gets a rate-limit error whose reset time is T
-- **Scenario: Other failures are not retried**
+- **Scenario: Other failures are not retried** <!-- accepted -->
   - **WHEN** Linear answers with an auth, forbidden, invalid-input or other error
   - **THEN** the client fails after that one request, without retrying
 
@@ -76,22 +76,21 @@ When Linear answers that the rate limit is spent, the client SHALL retry up to 3
 
 The client SHALL raise a distinct error for each kind of failure, checked in this order: an auth error for HTTP 401 or an authentication error code, a rate-limit error for a rate-limited code, a forbidden error for a forbidden code, an invalid-input error for an error of type "invalid input", and otherwise a general "Linear API error" naming Linear's messages.
 
-- **Scenario: Revoked credentials**
+- **Scenario: Revoked credentials** <!-- accepted -->
   - **WHEN** Linear answers with an error coded AUTHENTICATION_ERROR, or with HTTP 401
   - **THEN** the caller gets an auth error saying Linear rejected the access token
-- **Scenario: Token without the write scope**
+- **Scenario: Token without the write scope** <!-- accepted -->
   - **WHEN** Linear answers "Invalid scope: `write` required" coded FORBIDDEN
   - **THEN** the caller gets a forbidden error, "Linear refused: Invalid scope: `write` required"
-- **Scenario: Input Linear can't take**
+- **Scenario: Input Linear can't take** <!-- accepted -->
   - **WHEN** Linear answers "Argument Validation Error" of type "invalid input"
   - **THEN** the caller gets an invalid-input error, "Linear can't take that input: Argument Validation Error"
-- **Scenario: Other GraphQL errors**
+- **Scenario: Other GraphQL errors** <!-- accepted -->
   - **WHEN** Linear answers with the error "Entity not found" and no code
   - **THEN** the caller gets "Linear API error: Entity not found"
-- **Scenario: Response that isn't JSON**
+- **Scenario: Response that isn't JSON** <!-- accepted -->
   - **WHEN** Linear answers HTTP 503 with an HTML page
   - **THEN** the caller gets "Linear API error: HTTP 503 with no JSON body"
-- **Scenario: Error status with data and no errors**
+- **Scenario: Error status with data and no errors** <!-- accepted -->
   - **WHEN** Linear answers with a non-401 error status but a JSON body that has data and no errors
   - **THEN** the caller gets the data as if the request succeeded
-  <!-- verify: should a 4xx/5xx status other than 401 fail even when the body carries data and no errors? -->

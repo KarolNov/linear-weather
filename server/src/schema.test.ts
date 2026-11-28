@@ -643,6 +643,20 @@ describe("mutations", () => {
     });
   });
 
+  // @scenario api/schema: Bad rules for a team out of sight
+  it("says what's wrong with the rules before whether the team can be seen", async () => {
+    const result = await data<RulesResult>(updateRules, {
+      teamId: "someone-elses",
+      input: { ...strict, urgencyWindowDays: 0 },
+    });
+    expect(result.updateQuadrantRules).toMatchObject({
+      __typename: "InvalidRules",
+      problems: [
+        { field: "urgencyWindowDays", message: "The urgency window must be 1 to 365 whole days." },
+      ],
+    });
+  });
+
   // @scenario sorting/team-rules: Signed out
   // @scenario api/schema: Revoked session saves nothing
   it.each([

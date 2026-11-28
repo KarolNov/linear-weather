@@ -245,4 +245,67 @@ describe("LinearClient", () => {
     const client = new LinearClient("Bearer token");
     await expect(client.request(Hello)).rejects.toThrow("Linear API error: HTTP 503");
   });
+  // @scenario linear/client: Missing headers are unknown
+  it("reads rate-limit values Linear doesn't send as unknown", async () => {
+    mockFetch(() => Response.json({ data: { viewer: { id: "u1" } } }));
+    const client = new LinearClient("Bearer token");
+    await client.request(Hello);
+    expect(client.rateLimit).toEqual({
+      complexity: null,
+      requestsRemaining: null,
+      complexityRemaining: null,
+      resetAt: null,
+    });
+  });
+
+  // @scenario linear/client: First request goes out at once
+  it("sends its first request without waiting", async () => {
+    const fetchMock = mockFetch(ok);
+    const sleep = vi.fn(async () => {});
+    await new LinearClient("Bearer token", { sleep }).request(Hello);
+    expect(sleep).not.toHaveBeenCalled();
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  // @scenario linear/client: Other failures are not retried
+  it.each([
+    ["auth", () => new Response(null, { status: 401 }), LinearAuthError],
+    [
+      "forbidden",
+      () =>
+        Response.json(
+          { errors: [{ message: "Forbidden", extensions: { code: "FORBIDDEN" } }] },
+          { status: 400 },
+        ),
+      LinearForbiddenError,
+    ],
+    [
+      "invalid input",
+      () =>
+        Response.json(
+          {
+            errors: [
+              { message: "Argument Validation Error", extensions: { type: "invalid input" } },
+            ],
+          },
+          { status: 400 },
+        ),
+      LinearInvalidInputError,
+    ],
+    ["other", () => Response.json({ errors: [{ message: "Boom" }] }, { status: 500 }), Error],
+  ])("fails after one request on a %s error, without retrying", async (_kind, answer, kind) => {
+    const fetchMock = vi.spyOn(globalThis, "fetch").mockImplementation(async () => answer());
+    const sleep = vi.fn(async () => {});
+    await expect(new LinearClient("Bearer token", { sleep }).request(Hello)).rejects.toBeInstanceOf(
+      kind,
+    );
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(sleep).not.toHaveBeenCalled();
+  });
+
+  // @scenario linear/client: Error status with data and no errors
+  it("returns the data of an error status whose body has data and no errors", async () => {
+    mockFetch(() => Response.json({ data: { viewer: { id: "u1" } } }, { status: 500 }));
+    expect(await new LinearClient("Bearer token").request(Hello)).toEqual({ viewer: { id: "u1" } });
+  });
 });

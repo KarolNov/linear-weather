@@ -18,13 +18,18 @@ function fakeLinear() {
   const calls: { url: string; headers: Headers; body: string }[] = [];
   const validTokens = new Set<string>();
   let issued = 0;
-  const fake = { fetchMock: vi.fn<typeof fetch>(), calls, expiresIn: 86399 };
+  const fake = {
+    fetchMock: vi.fn<typeof fetch>(),
+    calls,
+    expiresIn: 86399,
+    withRefreshToken: true,
+  };
   const issue = () => {
     issued += 1;
     validTokens.add(`access-${issued}`);
     return Response.json({
       access_token: `access-${issued}`,
-      refresh_token: `refresh-${issued}`,
+      ...(fake.withRefreshToken ? { refresh_token: `refresh-${issued}` } : {}),
       token_type: "Bearer",
       expires_in: fake.expiresIn,
       scope: "read,write",
@@ -280,6 +285,109 @@ describe("viewer", () => {
     expect(refreshes).toEqual(["refresh-1"]);
   });
 
+  // @scenario api/sign-in: Linear rejects the refresh token
+  it("signs out for good when Linear rejects the refresh token", async () => {
+    linear.expiresIn = 60;
+    const cookie = await signIn();
+    linear.fetchMock.mockImplementationOnce(async (input, init) => {
+      const request = new Request(input, init);
+      const body = new TextDecoder().decode(await request.arrayBuffer());
+      linear.calls.push({ url: request.url, headers: request.headers, body });
+      return Response.json({ error: "invalid_grant" }, { status: 400 });
+    });
+
+    expect(await viewer(cookie)).toBeNull();
+    const callsAfterFirst = linear.calls.length;
+    expect(await viewer(cookie)).toBeNull();
+    expect(linear.calls).toHaveLength(callsAfterFirst);
+    expect(linear.calls.filter((c) => c.url.endsWith("/graphql"))).toHaveLength(0);
+  });
+
+  // @scenario api/sign-in: Linear unreachable during refresh
+  it("keeps the session for a retry when the refresh call fails with a 503", async () => {
+    linear.expiresIn = 60;
+    const cookie = await signIn();
+    linear.fetchMock.mockImplementationOnce(async (input, init) => {
+      const request = new Request(input, init);
+      const body = new TextDecoder().decode(await request.arrayBuffer());
+      linear.calls.push({ url: request.url, headers: request.headers, body });
+      return new Response("Service Unavailable", { status: 503 });
+    });
+
+    const failed = await app.request(
+      `${ORIGIN}/graphql`,
+      {
+        method: "POST",
+        headers: { "content-type": "application/json", cookie },
+        body: JSON.stringify({ query: "{ viewer { name } }" }),
+      },
+      env,
+    );
+    const body = (await failed.json()) as { data?: { viewer: unknown }; errors?: unknown[] };
+    expect(body.errors).toBeDefined();
+    expect(body.data?.viewer ?? null).toBeNull();
+
+    // The next request asks Linear to refresh the same session again, and this time it works.
+    expect(await viewer(cookie)).not.toBeNull();
+    const refreshes = linear.calls
+      .filter((c) => new URLSearchParams(c.body).get("grant_type") === "refresh_token")
+      .map((c) => new URLSearchParams(c.body).get("refresh_token"));
+    expect(refreshes).toEqual(["refresh-1", "refresh-1"]);
+  });
+
+  // @scenario api/sign-in: Expiring with no refresh token
+  it("forgets a session that is about to expire and has no refresh token", async () => {
+    linear.expiresIn = 120;
+    linear.withRefreshToken = false;
+    const cookie = await signIn();
+    const callsAfterSignIn = linear.calls.length;
+
+    expect(await viewer(cookie)).toBeNull();
+    expect(await viewer(cookie)).toBeNull();
+    // Neither request asked Linear anything: the session was gone.
+    expect(linear.calls).toHaveLength(callsAfterSignIn);
+  });
+
+  // @scenario api/sign-in: Session cookie does not slide
+  it("sets the session cookie's 30-day lifetime once, at sign-in", async () => {
+    const { cookie, state } = await startLogin();
+    const signedIn = await app.request(
+      `${ORIGIN}/auth/callback?code=good-code&state=${state}`,
+      { headers: { cookie } },
+      env,
+    );
+    const session = signedIn.headers.getSetCookie().find((c) => c.startsWith("lw_session="));
+    expect(session).toContain(`Max-Age=${30 * 24 * 60 * 60}`);
+
+    // Using the app, even through a token refresh, never re-sets the cookie, so the browser
+    // drops it 30 days after sign-in however often it was used.
+    linear.expiresIn = 60;
+    const sessionCookie = cookiesFrom(signedIn)
+      .split("; ")
+      .filter((c) => c.startsWith("lw_session="))
+      .join("; ");
+    for (let i = 0; i < 2; i++) {
+      const res = await app.request(
+        `${ORIGIN}/graphql`,
+        {
+          method: "POST",
+          headers: { "content-type": "application/json", cookie: sessionCookie },
+          body: JSON.stringify({ query: "{ viewer { name } }" }),
+        },
+        env,
+      );
+      expect(res.headers.getSetCookie().join()).not.toContain("lw_session=");
+    }
+  });
+
+  // @scenario api/sign-in: Session wins over the dev key
+  it("uses the signed-in user's token over the dev API key", async () => {
+    const cookie = await signIn();
+    const devEnv = { ...env, LINEAR_API_KEY: "lin_api_dev" };
+    expect(await viewer(cookie, devEnv)).not.toBeNull();
+    expect(linear.calls.at(-1)?.headers.get("authorization")).toBe("Bearer access-1");
+  });
+
   it("forgets the session once Linear rejects its token", async () => {
     const cookie = await signIn();
     linear = fakeLinear();
@@ -356,6 +464,30 @@ describe("/auth/logout", () => {
     for (const call of linear.calls.filter((c) => c.url.endsWith("/oauth/revoke"))) {
       expect(new URLSearchParams(call.body).get("client_secret")).toBe("test-client-secret");
     }
+    expect(await viewer(cookie)).toBeNull();
+  });
+
+  // @scenario api/sign-in: Revocation fails
+  it("still signs out when Linear's revoke endpoint is down", async () => {
+    const cookie = await signIn();
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    const answer = linear.fetchMock.getMockImplementation() as typeof fetch;
+    linear.fetchMock.mockImplementation(async (input, init) => {
+      if (new Request(input, init).url.endsWith("/oauth/revoke")) {
+        throw new TypeError("fetch failed");
+      }
+      return answer(input, init);
+    });
+
+    const res = await app.request(
+      `${ORIGIN}/auth/logout`,
+      { method: "POST", headers: { cookie } },
+      env,
+    );
+
+    expect(res.status).toBe(303);
+    expect(res.headers.get("location")).toBe("/");
+    expect(res.headers.getSetCookie().join()).toMatch(/lw_session=;.*Max-Age=0/);
     expect(await viewer(cookie)).toBeNull();
   });
 

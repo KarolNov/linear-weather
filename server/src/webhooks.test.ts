@@ -140,6 +140,31 @@ describe("POST /webhooks/linear", () => {
     expect(told).toEqual([]);
   });
 
+  // @scenario linear/webhooks: No timestamp
+  it.each([
+    ["no webhookTimestamp", {}],
+    ["a webhookTimestamp that isn't a number", { webhookTimestamp: "yesterday" }],
+  ])("refuses a signed delivery with %s as stale", async (_case, timestamp) => {
+    const { webhookTimestamp: _, ...payload } = { webhookTimestamp: 0, ...issueUpdated("team-a") };
+    const body = JSON.stringify({ ...payload, ...timestamp });
+    const channels = recordingChannels();
+    const res = await app.request(
+      WEBHOOK_URL,
+      {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          "linear-signature": await sign(SECRET, body),
+        },
+        body,
+      },
+      { ...env, TEAM_CHANNELS: channels.namespace },
+    );
+    expect(res.status).toBe(400);
+    expect(await res.text()).toBe("Stale delivery");
+    expect(channels.told).toEqual([]);
+  });
+
   // @scenario linear/webhooks: Not JSON
   // @scenario linear/webhooks: JSON but not an object
   it("refuses a signed body that isn't a JSON object", async () => {
@@ -243,6 +268,32 @@ describe("teamChannels().listen", () => {
     stop();
     await new Promise((resolve) => setTimeout(resolve, 50));
     expect(lost).toBe(1);
+  });
+
+  // @scenario linear/live-updates: Boards on the team hear the change
+  it("tells every board open on the changed team, and none on another", async () => {
+    const channels = teamChannels(env.TEAM_CHANNELS);
+    const heard = { a1: 0, a2: 0, b: 0 };
+    const listen = (teamId: string, board: keyof typeof heard) =>
+      channels.listen(teamId, {
+        changed: () => {
+          heard[board]++;
+        },
+        lost: () => {},
+      });
+    stopAll.push(
+      ...(await Promise.all([
+        listen("team-fanout-a", "a1"),
+        listen("team-fanout-a", "a2"),
+        listen("team-fanout-b", "b"),
+      ])),
+    );
+
+    await channels.publish("team-fanout-a");
+
+    await vi.waitFor(() => expect({ a1: heard.a1, a2: heard.a2 }).toEqual({ a1: 1, a2: 1 }));
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    expect(heard.b).toBe(0);
   });
 
   // @scenario linear/live-updates: Stopped listener hears nothing

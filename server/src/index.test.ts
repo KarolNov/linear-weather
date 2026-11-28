@@ -2,7 +2,8 @@ import { env, exports } from "cloudflare:workers";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { app } from "./index";
 import { DEMO_TEAM } from "./linear/demo";
-import { CURRENT_DOCUMENT_IDS } from "./trusted-documents";
+import { sha256Base64url } from "./session";
+import { CURRENT_DOCUMENT_IDS, TRUSTED_DOCUMENTS } from "./trusted-documents";
 
 describe("server worker", () => {
   // @scenario api/endpoint: Health reports ok
@@ -278,6 +279,35 @@ describe("off localhost", () => {
     });
   });
 
+  // @scenario api/trusted-documents: An older board's id still runs
+  it("still runs an older board's operation by its old id", async () => {
+    const older = Object.keys(TRUSTED_DOCUMENTS).find(
+      (id) =>
+        !Object.values(CURRENT_DOCUMENT_IDS).includes(id as never) &&
+        TRUSTED_DOCUMENTS[id]?.includes("query Board("),
+    );
+    expect(older).toBeDefined();
+    const res = await post({ documentId: older, variables: { teamId: null } });
+    expect(res.status).toBe(200);
+    const { data, errors } = (await res.json()) as {
+      data: { viewer: { name: string } };
+      errors?: unknown;
+    };
+    expect(errors).toBeUndefined();
+    expect(data.viewer.name).toBe("Nick Fury");
+  });
+
+  // @scenario api/trusted-documents: Non-string id
+  it.each([123, null])("refuses a documentId of %s", async (documentId) => {
+    const res = await post({ documentId });
+    expect(res.status).toBe(400);
+    const { errors } = (await res.json()) as {
+      errors: { message: string; extensions: { code: string } }[];
+    };
+    expect(errors[0]?.extensions.code).toBe("PERSISTED_QUERY_NOT_FOUND");
+    expect(errors[0]?.message).toContain(String(documentId));
+  });
+
   // @scenario api/trusted-documents: Id and query together
   it("refuses an id and a query together", async () => {
     const res = await post({ documentId: boardId, query: "{ hello }" });
@@ -375,5 +405,186 @@ describe("on localhost", () => {
       env,
     );
     expect(await res.text()).toContain("GraphiQL");
+  });
+});
+
+describe("the day", () => {
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  const todayAt = async (instant: string) => {
+    vi.useFakeTimers({ now: new Date(instant), toFake: ["Date"] });
+    const res = await app.request(
+      "http://localhost/graphql?demo=true",
+      {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ query: "{ today }" }),
+      },
+      env,
+    );
+    return ((await res.json()) as { data: { today: string } }).data.today;
+  };
+
+  // @scenario api/endpoint: Day turns at UTC midnight
+  it("turns at midnight UTC, not in the visitor's timezone", async () => {
+    // 23:30 on 2026-11-16 in New York.
+    expect(await todayAt("2026-11-17T04:30:00Z")).toBe("2026-11-17");
+  });
+
+  // @scenario api/schema: Evening in the Americas
+  it("is already tomorrow on an evening in the Americas", async () => {
+    // 21:00 on Oct 19 in New York.
+    expect(await todayAt("2026-10-20T01:00:00Z")).toBe("2026-10-20");
+  });
+});
+
+describe("the demo cookie", () => {
+  // @scenario api/endpoint: Changed demo saved for a year
+  it("keeps a changed demo for a year, scoped to the site over https", async () => {
+    const res = await app.request(
+      "https://linear-weather.example/graphql?demo=true",
+      {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          documentId: CURRENT_DOCUMENT_IDS.OverrideQuadrant,
+          variables: { issueId: "demo-issue-avg-1", quadrant: "DROP" },
+        }),
+      },
+      env,
+    );
+    const cookie = res.headers.getSetCookie().find((c) => c.startsWith("lw_demo="));
+    expect(cookie).toMatch(/; Max-Age=31536000; Path=\/; HttpOnly; Secure; SameSite=Lax$/);
+  });
+});
+
+describe("Linear's errors", () => {
+  const SESSION = "test-session-cookie";
+  const viewer = {
+    id: "u",
+    name: "Ada",
+    avatarUrl: null,
+    organization: { name: "Acme", urlKey: "acme" },
+  };
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  /** Linear answering each request by what it asks for. */
+  function linearAnswers(answer: (query: string) => Response | Promise<Response>) {
+    const graphqlCalls: string[] = [];
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (input, init) => {
+      const { query } = (await new Request(input, init).json()) as { query: string };
+      graphqlCalls.push(query);
+      return answer(query);
+    });
+    return graphqlCalls;
+  }
+  const isViewer = (query: string) => query.includes("viewer {\n    id");
+  const rejected = () =>
+    Response.json(
+      {
+        errors: [
+          { message: "Authentication required", extensions: { code: "AUTHENTICATION_ERROR" } },
+        ],
+      },
+      { status: 400 },
+    );
+  const rateLimited = () =>
+    Response.json(
+      { errors: [{ message: "Rate limit exceeded", extensions: { code: "RATELIMITED" } }] },
+      { status: 400, headers: { "x-ratelimit-requests-reset": String(Date.now() + 60_000) } },
+    );
+
+  async function ask(source: string, headers: Record<string, string> = {}, bindings: Env = env) {
+    const res = await app.request(
+      "http://localhost/graphql",
+      {
+        method: "POST",
+        headers: { "content-type": "application/json", ...headers },
+        body: JSON.stringify({ query: source }),
+      },
+      bindings,
+    );
+    return (await res.json()) as {
+      data: Record<string, unknown> | null;
+      errors?: { message: string; path?: string[]; extensions?: { code?: string } }[];
+    };
+  }
+
+  /** A signed-in browser's cookie, with its tokens stored as /auth/callback stores them. */
+  async function signedIn(): Promise<string> {
+    await env.SESSIONS.put(
+      `session:${await sha256Base64url(SESSION)}`,
+      JSON.stringify({ accessToken: "access", refreshToken: "refresh", expiresAt: null }),
+    );
+    return `lw_session=${SESSION}`;
+  }
+
+  // @scenario api/endpoint: Rejected token reported
+  it("reports a rejected token on the field that needed Linear", async () => {
+    linearAnswers((query) => (isViewer(query) ? Response.json({ data: { viewer } }) : rejected()));
+    const body = await ask("{ teams { name } }", {}, { ...env, LINEAR_API_KEY: "lin_api_dev" });
+    expect(body.errors).toMatchObject([
+      {
+        path: ["teams"],
+        message: "Linear rejected the session; sign in again",
+        extensions: { code: "UNAUTHENTICATED" },
+      },
+    ]);
+  });
+
+  // @scenario api/endpoint: Concurrent failures forget the session once
+  it("forgets the session once when several Linear calls are rejected together", async () => {
+    const cookie = await signedIn();
+    const deleted = vi.spyOn(env.SESSIONS, "delete");
+    const calls = linearAnswers(rejected);
+
+    // `team(id:)` fetches the team's work alongside the team list, so Linear is asked (and
+    // rejects the token) several times at once.
+    const body = await ask('{ teams { name } team(id: "team-1") { name } }', { cookie });
+
+    expect(calls.length).toBeGreaterThan(1);
+    expect(deleted).toHaveBeenCalledTimes(1);
+    expect(body.errors?.length).toBeGreaterThan(1);
+    for (const error of body.errors ?? []) expect(error.extensions?.code).toBe("UNAUTHENTICATED");
+    // The next request reads as signed out.
+    const next = await ask("{ viewer { name } }", { cookie });
+    expect(next.data).toEqual({ viewer: null });
+  });
+
+  // @scenario api/endpoint: Unexpected error hides its message
+  it("hides an unexpected failure's message from the client", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    linearAnswers(() => {
+      throw new Error("database timed out");
+    });
+    const body = await ask("{ teams { name } }", {}, { ...env, LINEAR_API_KEY: "lin_api_dev" });
+    expect(body.errors?.[0]?.message).toBe("Unexpected error.");
+    expect(JSON.stringify(body)).not.toContain("database timed out");
+  });
+
+  // @scenario api/endpoint: Rate limit kept out of the log
+  it("logs an unexpected failure but not a spent rate limit", async () => {
+    const logged = vi.spyOn(console, "error").mockImplementation(() => {});
+    linearAnswers((query) => {
+      if (isViewer(query)) throw new Error("database timed out");
+      return rateLimited();
+    });
+    const body = await ask(
+      "{ viewer { name } teams { name } }",
+      {},
+      { ...env, LINEAR_API_KEY: "lin_api_dev" },
+    );
+    expect(body.errors?.map((e) => e.extensions?.code).sort()).toEqual([
+      "INTERNAL_SERVER_ERROR",
+      "RATE_LIMITED",
+    ]);
+    const log = logged.mock.calls.map((args) => args.map(String).join(" ")).join("\n");
+    expect(log).toContain("database timed out");
+    expect(log).not.toMatch(/rate limit/i);
   });
 });

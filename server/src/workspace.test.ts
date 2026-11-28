@@ -1,11 +1,14 @@
 import { describe, expect, it, vi } from "vitest";
-import type { LinearSource } from "./linear/client";
+import { LinearInvalidInputError, LinearRateLimitError, type LinearSource } from "./linear/client";
 import { DEMO_OPS_TEAM, DEMO_TEAM, DemoLinear } from "./linear/demo";
+import { fieldAt } from "./linear/document-shape";
 import {
+  IssueByIdDocument,
   OpenIssuesDocument,
   TeamsDocument,
   TeamsMembersDocument,
   type TypedDocumentString,
+  ViewerDocument,
 } from "./linear/generated";
 import type { IssueCard } from "./linear/team-issues";
 import { Workspace } from "./workspace";
@@ -247,5 +250,134 @@ describe("Workspace.teamWork", () => {
     expect(t2).toMatchObject({ value: { people: [grace, linus], issues: [{ id: "i-1" }] } });
     // Linear leaves out teams the viewer can't see.
     expect(gone).toMatchObject({ reason: new Error("Entity not found: Team gone") });
+  });
+});
+
+describe("Workspace.viewer", () => {
+  // @scenario linear/workspace: Viewer read twice, asked once
+  it("asks Linear for the viewer once however often it's read", async () => {
+    const me = {
+      id: "u-ada",
+      name: "Ada",
+      avatarUrl: null,
+      organization: { name: "Acme", urlKey: "acme" },
+    };
+    const { source, asked } = linear([ViewerDocument, { viewer: me }]);
+    const workspace = new Workspace(source);
+    const [first, second] = await Promise.all([workspace.viewer(), workspace.viewer()]);
+    expect(await workspace.viewer()).toBe(first);
+    expect(second).toBe(first);
+    expect(asked).toEqual([ViewerDocument.toString()]);
+  });
+});
+
+describe("Workspace.teams", () => {
+  // @scenario linear/workspace: One page of teams
+  it("asks for one page of up to 250 teams, and of the teams the viewer is on", () => {
+    expect(fieldAt(TeamsDocument, "teams").args).toEqual({ first: 250 });
+    expect(fieldAt(TeamsDocument, "viewer.teams").args).toEqual({ first: 250 });
+  });
+});
+
+describe("Workspace.teamWork, grouped and batched", () => {
+  // @scenario linear/workspace: Unassigned issues grouped together
+  it("groups issues with no assignee under no one, apart from everyone's", async () => {
+    const { source } = linear(
+      [TeamsMembersDocument, members(["t", [ada]])],
+      [
+        OpenIssuesDocument,
+        page([
+          issue(1, { assignee: ada }),
+          issue(2, {}),
+          issue(3, {}),
+          issue(4, { assignee: ada }),
+        ]),
+      ],
+    );
+    const { byAssignee } = await new Workspace(source).teamWork("t");
+    expect(byAssignee.get(null)?.map((i) => i.id)).toEqual(["i-2", "i-3"]);
+    expect(byAssignee.get(ada.id)?.map((i) => i.id)).toEqual(["i-1", "i-4"]);
+  });
+
+  // @scenario linear/workspace: More than ten teams split the members query
+  it("splits the members query into tens, and keeps one open-issues query", async () => {
+    const ids = Array.from({ length: 12 }, (_, i) => `t${i + 1}`);
+    const sent: { query: string; teamIds: string[] }[] = [];
+    const source: LinearSource = {
+      request: async (document: { toString(): string }, ...variables: unknown[]) => {
+        const query = document.toString();
+        const { teamIds } = variables[0] as { teamIds: string[] };
+        sent.push({ query, teamIds });
+        if (query === TeamsMembersDocument.toString()) {
+          return members(...teamIds.map((id): [string, (typeof ada)[]] => [id, []])) as never;
+        }
+        return page([]) as never;
+      },
+    };
+    const workspace = new Workspace(source);
+    await Promise.all(ids.map((id) => workspace.teamWork(id)));
+
+    const membersQueries = sent.filter((s) => s.query === TeamsMembersDocument.toString());
+    expect(membersQueries.map((s) => s.teamIds.length)).toEqual([10, 2]);
+    expect(membersQueries.flatMap((s) => s.teamIds)).toEqual(ids);
+    const issueQueries = sent.filter((s) => s.query === OpenIssuesDocument.toString());
+    expect(issueQueries.map((s) => s.teamIds)).toEqual([ids]);
+  });
+});
+
+describe("Workspace.issue", () => {
+  const found = {
+    ...issue(7, { assignee: ada }),
+    relations: { nodes: [], pageInfo: { hasNextPage: false } },
+    cycle: null,
+    team: { id: "t", name: "Eng", key: "ENG" },
+  };
+  const answering = (answer: () => unknown) => {
+    const sent: unknown[] = [];
+    const source: LinearSource = {
+      request: async (document: { toString(): string }, ...variables: unknown[]) => {
+        expect(document.toString()).toBe(IssueByIdDocument.toString());
+        sent.push(variables[0]);
+        return answer() as never;
+      },
+    };
+    return { workspace: new Workspace(source), sent };
+  };
+
+  // @scenario linear/workspace: Archived issue found
+  it("looks archived issues up too, and brings the issue's team", async () => {
+    expect(fieldAt(IssueByIdDocument, "issues").args).toMatchObject({
+      first: 1,
+      includeArchived: true,
+    });
+    const { workspace, sent } = answering(() => ({ issues: { nodes: [found] } }));
+    expect(await workspace.issue("i-7")).toMatchObject({
+      id: "i-7",
+      team: { id: "t", name: "Eng", key: "ENG" },
+    });
+    expect(sent).toEqual([{ id: "i-7" }]);
+  });
+
+  // @scenario linear/workspace: Issue the viewer can't see
+  it("is null for an issue the viewer can't see", async () => {
+    const { workspace } = answering(() => ({ issues: { nodes: [] } }));
+    expect(await workspace.issue("someone-elses")).toBeNull();
+  });
+
+  // @scenario linear/workspace: Id Linear won't take
+  it("is null for an id Linear rejects as invalid input", async () => {
+    const { workspace } = answering(() => {
+      throw new LinearInvalidInputError("Linear can't take that input: Argument Validation Error");
+    });
+    expect(await workspace.issue("not an id")).toBeNull();
+  });
+
+  // @scenario linear/workspace: Other Linear failure passed on
+  it("fails with Linear's error for any other failure", async () => {
+    const spent = new LinearRateLimitError(Date.now() + 60_000);
+    const { workspace } = answering(() => {
+      throw spent;
+    });
+    await expect(workspace.issue("i-7")).rejects.toBe(spent);
   });
 });

@@ -104,7 +104,7 @@ Each forecast week SHALL compare every person's projected urgent load with their
 
 A week's capacity SHALL be lowered by the working days off in it, as capacity × working days present / 5, and someone off every working day of a week MUST be away that week and left out of its fair share.
 
-- **Scenario: Off a whole week is away**
+- **Scenario: Off a whole week is away** <!-- accepted -->
   - **GIVEN** Ana and Ben each hold 3 issues urgent from Nov 5, and Ana is off Nov 2–6 and Nov 9–10
   - **WHEN** a 4-week forecast is made from Oct 18
   - **THEN** Ana's third week (Nov 1–7) is away with the reason "Away until Nov 10, holding 3 urgent issues", and the team's third week is a storm with the reason "Ana is away with 3 urgent issues"

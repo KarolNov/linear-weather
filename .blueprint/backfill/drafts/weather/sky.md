@@ -80,9 +80,9 @@ The rain SHALL be fetched and start falling only once the board's sky is rain or
   - **GIVEN** the sky turned rain and the rain is still loading
   - **WHEN** the sky turns dry before it arrives
   - **THEN** no rain starts
-- **Scenario: Rain fails to load**
+- **Scenario: Rain fails to load** <!-- accepted -->
   - **WHEN** the rain cannot be fetched, say offline or after a new deploy replaced it
-  - **THEN** the grey sky stays without falling rain and the failure is logged as "Couldn't load the rain: <error>" <!-- verify: is a silent grey sky with only a console log the right outcome when rain fails to load? -->
+  - **THEN** the grey sky stays without falling rain and the failure is logged as "Couldn't load the rain: <error>"
 
 ### Requirement: Reduced motion stills the sky
 

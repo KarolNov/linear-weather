@@ -16,7 +16,14 @@
         "accepted": 16,
         "amended": 0,
         "rejected": 0
-      }
+      },
+      "ref": "https://app.notion.com/p/42643cce21f281fb8929eb4860726cd1",
+      "specVersion": "f3511ce93abd445a",
+      "anchorsFiles": {
+        "server/src/index.test.ts": "0d83d1c96466",
+        "server/src/index.ts": "0c70a6ebdf77"
+      },
+      "syncedCommit": "cff800589c8f4fad20726ed496122d370269238c"
     },
     "api/sign-in": {
       "purpose": "Sign in with Linear over OAuth with PKCE, keep the session's tokens server-side and fresh, sign out and revoke them, and take a personal API key on localhost",

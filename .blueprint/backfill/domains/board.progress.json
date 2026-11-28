@@ -28,7 +28,8 @@
         "web/src/worker.test.tsx": "d69135a85db7",
         "web/src/worker.tsx": "078fd510f257"
       },
-      "syncedCommit": "b65a4d4bc70da4ccaef3a8822e8fcfdcae8fc448"
+      "syncedCommit": "b65a4d4bc70da4ccaef3a8822e8fcfdcae8fc448",
+      "tags": 18
     },
     "board/sign-in": {
       "purpose": "The signed-out page: sign in with Linear or explore the demo, a sample Avengers forecast, and why sign-in failed or Linear can't be reached",

@@ -31,6 +31,7 @@ const team = DEMO_TEAM.id;
 const [first, second] = ["demo-issue-avg-1", "demo-issue-avg-2"];
 
 describe("DemoStore", () => {
+  // @scenario linear/demo: Cookie only when something changed
   it("starts from the defaults without a cookie", async () => {
     const store = DemoStore.fromCookie(undefined);
     expect(await store.rules([team])).toEqual(new Map([[team, DEFAULT_RULES]]));
@@ -38,6 +39,7 @@ describe("DemoStore", () => {
     expect(store.changed).toBe(false);
   });
 
+  // @scenario linear/demo: Read back what was saved
   it("reads back what it wrote to its cookie", async () => {
     const before = DemoStore.fromCookie(undefined);
     await before.setRules(team, strict);
@@ -57,6 +59,7 @@ describe("DemoStore", () => {
     expect(await after.overrides([first, second])).toEqual(new Map([[first, "drop"]]));
   });
 
+  // @scenario linear/demo: A cookie from before the Drop alert
   it("keeps a Drop alert other than the default, and reads cookies from before it", async () => {
     const before = DemoStore.fromCookie(undefined);
     await before.setRules(team, { ...strict, dropAlertPercent: 25 });
@@ -68,6 +71,7 @@ describe("DemoStore", () => {
     expect(decodeDemo("1~avengers.2.7.0~").rules.get(team)).toEqual(strict);
   });
 
+  // @scenario linear/demo: Older code keeps the rest of the rules
   it("keeps blockers counting as important, in a section older code ignores", async () => {
     const before = DemoStore.fromCookie(undefined);
     await before.setRules(team, { ...strict, blockersAreImportant: true });
@@ -93,6 +97,7 @@ describe("DemoStore", () => {
     expect(decodeDemo("1~~~~~~~~nope!avengers.1").rules.size).toBe(0);
   });
 
+  // @scenario linear/demo: Away statuses with any characters
   it("keeps a team's away statuses, whatever characters they hold", async () => {
     const before = DemoStore.fromCookie(undefined);
     const awayStatuses = ["🌴", "Out.of~office!"];
@@ -117,6 +122,7 @@ describe("DemoStore", () => {
     },
   );
 
+  // @scenario linear/demo: Read back what was saved
   it("keeps who the visitor handed issues to, and forgets those handed back", async () => {
     const before = DemoStore.fromCookie(undefined);
     before.setAssignee("demo-issue-avg-10", "demo-user-wanda");
@@ -131,6 +137,8 @@ describe("DemoStore", () => {
     expect(after.changed).toBe(false);
   });
 
+  // @scenario linear/demo: Read back what was saved
+  // @scenario linear/demo: Back to the defaults keeps nothing
   it("keeps who works part time, and forgets anyone set back to full time", async () => {
     const before = DemoStore.fromCookie(undefined);
     await before.setCapacity("demo-user-tony", 0.5);
@@ -147,6 +155,9 @@ describe("DemoStore", () => {
     expect(after.changed).toBe(false);
   });
 
+  // @scenario linear/demo: Read back what was saved
+  // @scenario linear/demo: Past time off is dropped
+  // @scenario linear/demo: Back to the defaults keeps nothing
   it("keeps time off, once for the same days, and forgets what's over as it reads it", async () => {
     const before = DemoStore.fromCookie(undefined);
     const add = async (startsOn: string, endsOn: string) =>
@@ -167,6 +178,7 @@ describe("DemoStore", () => {
     expect(after.cookie()).toBe("1~~");
   });
 
+  // @scenario linear/demo: Cookie only when something changed
   it("has changed after handing back an issue its cookie had handed over", () => {
     const store = DemoStore.fromCookie("1~~~avg-10.wanda");
     store.setAssignee("demo-issue-avg-10", null);
@@ -174,12 +186,14 @@ describe("DemoStore", () => {
     expect(store.cookie()).toBe("1~~");
   });
 
+  // @scenario linear/demo: Cookie only when something changed
   it("hasn't changed after handing back an issue that was never handed over", () => {
     const store = DemoStore.fromCookie(undefined);
     store.setAssignee("demo-issue-avg-10", null);
     expect(store.changed).toBe(false);
   });
 
+  // @scenario linear/demo: Back to the defaults keeps nothing
   it("keeps nothing for rules set back to the defaults", async () => {
     const store = DemoStore.fromCookie("1~avengers.2.7.0~");
     await store.setRules(team, DEFAULT_RULES);
@@ -192,12 +206,14 @@ describe("DemoStore", () => {
     expect(() => store.cookie()).toThrow("can't hold");
   });
 
+  // @scenario linear/demo: Cookie only when something changed
   it("hasn't changed after clearing an issue that was never placed", async () => {
     const store = DemoStore.fromCookie(undefined);
     await store.clearOverride(first);
     expect(store.changed).toBe(false);
   });
 
+  // @scenario linear/demo: The whole demo fits
   it("fits the whole demo in one cookie: every issue placed and handed over, every team's rules changed", async () => {
     const store = DemoStore.fromCookie(undefined);
     for (const { id } of [DEMO_TEAM, DEMO_OPS_TEAM]) {
@@ -247,6 +263,7 @@ describe("DemoStore", () => {
 });
 
 describe("decodeDemo", () => {
+  // @scenario linear/demo: Invalid entries dropped, valid ones kept
   it("drops whatever in the cookie isn't valid rules or a quadrant for the demo", () => {
     const rules = [
       "avengers.2.7.0",
@@ -266,6 +283,7 @@ describe("decodeDemo", () => {
     expect(saved.overrides).toEqual(new Map([[first, "schedule"]]));
   });
 
+  // @scenario linear/demo: Invalid entries dropped, valid ones kept
   it("drops whoever in the cookie isn't a demo user holding a demo issue", () => {
     const assignees = ["avg-10.wanda", "avg-11.nobody", "x-1.steve", "avg-12", "avg-13.steve.1"];
     expect(decodeDemo(`1~~~${assignees.join("!")}`).assignees).toEqual(
@@ -273,6 +291,7 @@ describe("decodeDemo", () => {
     );
   });
 
+  // @scenario linear/demo: Invalid entries dropped, valid ones kept
   it("drops whoever in the cookie isn't a demo user with a capacity it could have", () => {
     const capacities = ["tony.50", "steve.0", "thor.101", "clint.5x", "nobody.50", "wanda.33.1"];
     expect(decodeDemo(`1~~~~${capacities.join("!")}`).capacities).toEqual(
@@ -280,6 +299,7 @@ describe("decodeDemo", () => {
     );
   });
 
+  // @scenario linear/demo: Time off that isn't real days dropped
   it("drops time off in the cookie that isn't a demo user's, or real days", () => {
     const away = [
       "tony.20261019.4",
@@ -300,6 +320,7 @@ describe("decodeDemo", () => {
     );
   });
 
+  // @scenario linear/demo: Time off that isn't real days dropped
   it("keeps time off in the cookie no longer than the demo allows, however long it says", () => {
     const away = ["tony.20261019.30", "steve.20261019.31", "thor.20261019.99999999999999"];
     expect(decodeDemo(`1~~~~~${away.join("!")}`).timeOff).toEqual(
@@ -312,6 +333,7 @@ describe("decodeDemo", () => {
     );
   });
 
+  // @scenario linear/demo: A foreign cookie is ignored
   it.each([
     ["empty", ""],
     ["from another version", "2~avengers.2.7.0~avg-1.3"],

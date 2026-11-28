@@ -77,6 +77,8 @@ afterEach(() => {
 });
 
 describe("fetchOpenIssues", () => {
+  // @scenario linear/team-issues: Follows the cursor to the last page
+  // @scenario linear/team-issues: One query covers every team
   it("follows the cursor until the last page", async () => {
     const fetchMock = mockPages([
       { nodes: [issue(1, ada), issue(2, grace)] },
@@ -97,6 +99,7 @@ describe("fetchOpenIssues", () => {
     expect(await sentVariables(fetchMock, 2)).toMatchObject({ after: "cursor-2" });
   });
 
+  // @scenario linear/team-issues: More pages but no cursor
   it("fails rather than return a partial list when Linear gives no cursor", async () => {
     vi.spyOn(globalThis, "fetch").mockImplementationOnce(async () =>
       Response.json({
@@ -129,6 +132,7 @@ function blocker(
 }
 
 describe("fetchOpenBlockers", () => {
+  // @scenario linear/team-issues: Blockers come in pages of 100
   it("follows the cursor in pages small enough for the relations they carry", async () => {
     const fetchMock = mockPages([
       { nodes: [blocker(1, [["blocks", "started"]])] },
@@ -148,6 +152,7 @@ describe("fetchOpenBlockers", () => {
 });
 
 describe("blocksOpenWork", () => {
+  // @scenario linear/team-issues: Blocks an issue still open
   it("is true when it blocks an issue that's still open", () => {
     expect(blocksOpenWork(blocker(1, [["blocks", "unstarted"]]))).toBe(true);
     expect(
@@ -161,6 +166,7 @@ describe("blocksOpenWork", () => {
   });
 
   // @scenario sorting/quadrants: Blocking only finished work does not count
+  // @scenario linear/team-issues: Everything it blocks is done
   it("is false when everything it blocks is done", () => {
     expect(
       blocksOpenWork(
@@ -172,6 +178,7 @@ describe("blocksOpenWork", () => {
     ).toBe(false);
   });
 
+  // @scenario linear/team-issues: Relations that aren't blocking
   it("ignores relations that aren't blocking", () => {
     expect(
       blocksOpenWork(
@@ -184,6 +191,7 @@ describe("blocksOpenWork", () => {
     expect(blocksOpenWork(blocker(1, []))).toBe(false);
   });
 
+  // @scenario linear/team-issues: More relations than were read
   it("says so when more relations than it read might hold an open block", () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     expect(blocksOpenWork(blocker(1, [["related", "started"]], true))).toBe(false);
@@ -195,6 +203,8 @@ describe("blocksOpenWork", () => {
 });
 
 describe("cycleLastDay", () => {
+  // @scenario linear/team-issues: Cycle ending at midnight
+  // @scenario linear/team-issues: Cycle ending during the day
   it("is the day of the cycle's last moment, in UTC", () => {
     expect(cycleLastDay("2026-11-28T00:00:00.000Z")).toBe("2026-11-27");
     expect(cycleLastDay("2026-11-28T05:00:00.000Z")).toBe("2026-11-28");

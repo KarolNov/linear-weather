@@ -89,6 +89,7 @@ function issue(n: number, fields: Partial<IssueCard>): IssueCard {
 }
 
 describe("Workspace.team", () => {
+  // @scenario linear/workspace: Teams sorted by name
   it("lists teams by name and defaults to the first when none is asked for", async () => {
     const workspace = new Workspace(new DemoLinear({ today }));
     expect((await workspace.teams()).map((t) => t.name)).toEqual(["Avengers", "S.H.I.E.L.D. Ops"]);
@@ -96,12 +97,15 @@ describe("Workspace.team", () => {
   });
 
   // @scenario api/schema: Unknown id falls back to the default
+  // @scenario linear/workspace: Asked-for team is used
+  // @scenario linear/workspace: Unknown team falls back to the default
   it("finds the team asked for, and falls back to the default for an unknown one", async () => {
     const workspace = new Workspace(new DemoLinear({ today }));
     expect((await workspace.team({ id: DEMO_OPS_TEAM.id }))?.id).toBe(DEMO_OPS_TEAM.id);
     expect((await workspace.team({ id: "nope" }))?.id).toBe(DEMO_TEAM.id);
   });
 
+  // @scenario linear/workspace: Asked-for team by key, any case
   it("finds the team asked for by its key, in any case", async () => {
     const workspace = new Workspace(new DemoLinear({ today }));
     expect((await workspace.team({ key: "ops" }))?.id).toBe(DEMO_OPS_TEAM.id);
@@ -110,6 +114,7 @@ describe("Workspace.team", () => {
   });
 
   // @scenario api/schema: Unknown id falls back to the default
+  // @scenario linear/workspace: Default prefers a team the viewer is on
   it("defaults to a team the viewer is on rather than the first by name", async () => {
     const eng = { id: "t-eng", name: "Engineering", key: "ENG" };
     const accounts = { id: "t-acc", name: "Accounts", key: "ACC" };
@@ -117,6 +122,7 @@ describe("Workspace.team", () => {
     expect(await new Workspace(source).team()).toEqual(eng);
   });
 
+  // @scenario linear/workspace: Team work goes out before the team list answers
   it("asks for the requested team's work alongside the team list", async () => {
     const order: string[] = [];
     let releaseTeams = () => {};
@@ -145,6 +151,7 @@ describe("Workspace.team", () => {
   });
 
   // @scenario api/schema: On no team
+  // @scenario linear/workspace: No teams
   it("is null when the workspace has no teams", async () => {
     const { source } = linear([TeamsDocument, teams([])]);
     expect(await new Workspace(source).team()).toBeNull();
@@ -152,6 +159,8 @@ describe("Workspace.team", () => {
 });
 
 describe("Workspace.teamWork", () => {
+  // @scenario linear/workspace: Outsider holding the team's issue listed last
+  // @scenario linear/workspace: Member with nothing assigned still listed
   it("lists members by name, then people holding the team's issues without being on it", async () => {
     const { source } = linear(
       [TeamsMembersDocument, members(["t", [linus, grace]])],
@@ -162,6 +171,7 @@ describe("Workspace.teamWork", () => {
     expect(issues.map((i) => i.id)).toEqual(["i-1", "i-2"]);
   });
 
+  // @scenario linear/workspace: Many reads, one fetch
   it("fetches each team once however often it's asked for", async () => {
     const { source, asked } = linear(
       [TeamsDocument, teams([{ id: "t", name: "Eng", key: "ENG" }])],
@@ -180,6 +190,7 @@ describe("Workspace.teamWork", () => {
     );
   });
 
+  // @scenario linear/workspace: Unwanted prefetch stops paging
   it("stops paging a prefetched team that turns out not to be theirs", async () => {
     let releasePage!: () => void;
     const pageAnswered = new Promise<void>((resolve) => {
@@ -205,6 +216,7 @@ describe("Workspace.teamWork", () => {
     expect(sent.filter((q) => q === OpenIssuesDocument.toString())).toHaveLength(1);
   });
 
+  // @scenario linear/workspace: Three teams, two queries
   it("asks Linear about every team asked for in the same tick in one query each", async () => {
     const sent: { query: string; variables: unknown }[] = [];
     const source: LinearSource = {

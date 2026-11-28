@@ -77,6 +77,7 @@ const issueUpdated = (teamId: string, updatedFrom: object = {}) => ({
 });
 
 describe("POST /webhooks/linear", () => {
+  // @scenario linear/webhooks: Issue due date changed
   it("tells the issue's team's boards it changed", async () => {
     const heard = await listenOn("team-a");
     const { status, told } = await deliver(issueUpdated("team-a"));
@@ -85,6 +86,7 @@ describe("POST /webhooks/linear", () => {
     await vi.waitFor(() => expect(heard.get("team-a")).toBe(1));
   });
 
+  // @scenario linear/webhooks: Issue moved between teams
   it("tells both teams when an issue moves between them", async () => {
     const heard = await listenOn("team-a", "team-b");
     const { told } = await deliver(issueUpdated("team-b", { teamId: "team-a" }));
@@ -95,6 +97,7 @@ describe("POST /webhooks/linear", () => {
     });
   });
 
+  // @scenario linear/webhooks: Cycle changed
   it("tells the team when its cycle changes", async () => {
     const heard = await listenOn("team-a");
     const { told } = await deliver({
@@ -106,6 +109,7 @@ describe("POST /webhooks/linear", () => {
     await vi.waitFor(() => expect(heard.get("team-a")).toBe(1));
   });
 
+  // @scenario linear/webhooks: Comment created
   it("takes changes boards don't show without telling anyone", async () => {
     const { status, told } = await deliver({
       action: "create",
@@ -116,6 +120,8 @@ describe("POST /webhooks/linear", () => {
     expect(told).toEqual([]);
   });
 
+  // @scenario linear/webhooks: Signed with another secret
+  // @scenario linear/webhooks: Missing or malformed signature
   it("refuses a delivery signed with another secret, or not signed", async () => {
     for (const options of [{ secret: "not-ours" }, { signature: "" }, { signature: "zz" }]) {
       const { status, told } = await deliver(issueUpdated("team-a"), options);
@@ -124,6 +130,7 @@ describe("POST /webhooks/linear", () => {
     }
   });
 
+  // @scenario linear/webhooks: Older than a minute
   it("refuses a delivery older than a minute, which could be a replay", async () => {
     const { status, told } = await deliver({
       ...issueUpdated("team-a"),
@@ -133,6 +140,8 @@ describe("POST /webhooks/linear", () => {
     expect(told).toEqual([]);
   });
 
+  // @scenario linear/webhooks: Not JSON
+  // @scenario linear/webhooks: JSON but not an object
   it("refuses a signed body that isn't a JSON object", async () => {
     for (const body of ["null", "[]", "42", "not json"]) {
       const { status, told } = await deliverBody(body, await sign(SECRET, body));
@@ -141,6 +150,7 @@ describe("POST /webhooks/linear", () => {
     }
   });
 
+  // @scenario linear/webhooks: No signing secret set
   it("refuses everything while no signing secret is set", async () => {
     const body = JSON.stringify({ webhookTimestamp: Date.now(), ...issueUpdated("team-a") });
     const { status, told } = await deliverBody(body, await sign("any", body), {
@@ -150,6 +160,7 @@ describe("POST /webhooks/linear", () => {
     expect(told).toEqual([]);
   });
 
+  // @scenario linear/webhooks: Body over a mebibyte
   it("refuses a body too large to be Linear's before checking it", async () => {
     const body = JSON.stringify({
       webhookTimestamp: Date.now(),
@@ -161,6 +172,7 @@ describe("POST /webhooks/linear", () => {
     expect(told).toEqual([]);
   });
 
+  // @scenario linear/webhooks: Only the description changed
   it("doesn't tell anyone about an issue's edits boards don't show", async () => {
     const { status, told } = await deliver({
       ...issueUpdated("team-a"),
@@ -170,12 +182,14 @@ describe("POST /webhooks/linear", () => {
     expect(told).toEqual([]);
   });
 
+  // @scenario linear/webhooks: Update that doesn't say what changed
   it("tells the team about an update that doesn't say what changed", async () => {
     const { updatedFrom: _, ...update } = issueUpdated("team-a");
     const { told } = await deliver(update);
     expect(told).toEqual(["team-a"]);
   });
 
+  // @scenario linear/webhooks: Team's channel is down
   it("takes a delivery whose team can't be told, since a retry would come too late", async () => {
     const error = vi.spyOn(console, "error").mockImplementation(() => {});
     const unreachable = {
@@ -231,6 +245,7 @@ describe("teamChannels().listen", () => {
     expect(lost).toBe(1);
   });
 
+  // @scenario linear/live-updates: Stopped listener hears nothing
   it("hears nothing once stopped, nor says it lost the channel", async () => {
     const teamId = "team-stopped";
     let changed = 0;
@@ -252,6 +267,7 @@ describe("teamChannels().listen", () => {
 });
 
 describe("signedBy", () => {
+  // @scenario linear/webhooks: Upper-case signature
   it("accepts the body's HMAC-SHA256 in hex, either case", async () => {
     const signature = await sign("secret", "body");
     expect(signature).toMatch(/^[0-9a-f]{64}$/);

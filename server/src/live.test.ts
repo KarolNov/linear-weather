@@ -36,6 +36,7 @@ async function yieldsWithin(next: Promise<IteratorResult<unknown>>, ms: number) 
 
 describe("teamUpdates", () => {
   // @scenario api/schema: A burst of changes
+  // @scenario linear/live-updates: Burst of changes
   it("yields once for changes close together", async () => {
     const fake = fakeChanges();
     const updates = teamUpdates("team-1", fake.changes, quick);
@@ -51,6 +52,7 @@ describe("teamUpdates", () => {
     await updates.return(undefined);
   });
 
+  // @scenario linear/live-updates: First update after connecting
   it("yields once as it starts listening, for changes made before it could hear", async () => {
     const fake = fakeChanges();
     const updates = teamUpdates("team-1", fake.changes, quick);
@@ -59,6 +61,7 @@ describe("teamUpdates", () => {
     await updates.return(undefined);
   });
 
+  // @scenario linear/live-updates: Changes while the board is being read
   it("keeps one update waiting while the last is still being read", async () => {
     const fake = fakeChanges();
     const updates = teamUpdates("team-1", fake.changes, quick);
@@ -77,6 +80,7 @@ describe("teamUpdates", () => {
     await updates.return(undefined);
   });
 
+  // @scenario linear/live-updates: Midnight passes
   it("yields as each new day begins, with no changes", async () => {
     let days = 0;
     const updates = teamUpdates(
@@ -97,6 +101,7 @@ describe("teamUpdates", () => {
     await updates.return(undefined);
   });
 
+  // @scenario linear/live-updates: Board closes the subscription
   it("stops listening once it's returned, even while waiting", async () => {
     const fake = fakeChanges();
     const updates = teamUpdates("team-1", fake.changes, quick);
@@ -107,6 +112,7 @@ describe("teamUpdates", () => {
     expect(fake.stopped()).toBe(1);
   });
 
+  // @scenario linear/live-updates: Channel lost
   it("ends when it stops hearing the team, so the client starts over", async () => {
     const fake = fakeChanges();
     const updates = teamUpdates("team-1", fake.changes, quick);
@@ -116,6 +122,7 @@ describe("teamUpdates", () => {
     expect(await waiting).toEqual({ done: true, value: undefined });
   });
 
+  // @scenario linear/live-updates: Can't listen
   it("fails when it can't listen at all", async () => {
     const updates = teamUpdates(
       "team-1",
@@ -130,6 +137,7 @@ describe("teamUpdates", () => {
 });
 
 describe("msUntilNextUtcDay", () => {
+  // @scenario linear/live-updates: Wait to the next day
   it("counts to a second past the next UTC midnight", () => {
     expect(msUntilNextUtcDay(Date.parse("2026-11-18T23:59:00Z"))).toBe(61_000);
     expect(msUntilNextUtcDay(Date.parse("2026-11-18T00:00:00Z"))).toBe(24 * 3_600_000 + 1_000);

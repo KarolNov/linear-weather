@@ -770,6 +770,7 @@ describe("mutations", () => {
   });
 
   // @scenario sorting/hand-placement: Reason counts the team's opt-in rules
+  // @scenario linear/demo: Blockers move only when a team counts them
   it("counts blockers as important once the team does, on the board and placed alone", async () => {
     const quadrantOf = async (issueId: string) => {
       const { team } = await data(TEAM_QUERY, { teamId: DEMO_TEAM.id });
@@ -1225,6 +1226,7 @@ describe("reassigning", () => {
     };
   };
 
+  // @scenario linear/reassign: Handed to a teammate
   it("hands an issue to someone else, and their weather and forecast follow", async () => {
     const linear = new DemoLinear({ today });
     const before = await run(`{ team { ${LOADS} } }`, {}, { linear });
@@ -1337,6 +1339,7 @@ describe("reassigning", () => {
     });
   });
 
+  // @scenario linear/reassign: Linear reports no success
   it("says the issue wasn't found when Linear doesn't make the change", async () => {
     const demo = new DemoLinear({ today });
     const unchanged: LinearSource = {
@@ -1388,6 +1391,7 @@ describe("reassigning", () => {
   });
 
   // @scenario api/schema: Rate limit with a reset time
+  // @scenario linear/reassign: Linear refuses the change
   it("is Unauthorized when Linear won't let the viewer change the issue", async () => {
     const demo = new DemoLinear({ today });
     const readOnly: LinearSource = {
@@ -1432,6 +1436,7 @@ describe("reassigning", () => {
     expect(sent).not.toContain(ReassignIssueDocument.toString());
   });
 
+  // @scenario linear/reassign: Two moves in one request
   it("answers each of several moves in one request with the board after it", async () => {
     const { first, second } = await data<{
       first: ReassignResult["reassignIssue"];
@@ -1744,6 +1749,7 @@ describe("Linear requests per query", () => {
     expect(await linearRequests(everyTeam)).toEqual(["OpenIssues", "Teams", "TeamsMembers"]);
   });
 
+  // @scenario linear/workspace: Blockers for two teams in one query
   it("asks what blocks what only for teams that count blockers, in one request for all", async () => {
     const everyTeam = `{
       teams { people { matrix { counts { do } } } unassigned { counts { do } } backlogRot { rotting } }

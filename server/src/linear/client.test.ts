@@ -39,6 +39,7 @@ afterEach(() => {
 });
 
 describe("LinearClient", () => {
+  // @scenario linear/client: Sends the query and returns its data
   it("sends the typed document and returns its data", async () => {
     const fetchMock = mockFetch(ok);
     const client = new LinearClient("Bearer token");
@@ -53,6 +54,7 @@ describe("LinearClient", () => {
     );
   });
 
+  // @scenario linear/client: Reads the rate-limit headers
   it("reads Linear's rate-limit headers", async () => {
     mockFetch(ok);
     const client = new LinearClient("Bearer token");
@@ -66,6 +68,7 @@ describe("LinearClient", () => {
     });
   });
 
+  // @scenario linear/client: Retries until it succeeds
   it("backs off and retries when rate limited", async () => {
     const fetchMock = mockFetch(rateLimited, rateLimited, ok);
     const sleep = vi.fn(async () => {});
@@ -76,6 +79,7 @@ describe("LinearClient", () => {
     expect(sleep.mock.calls).toEqual([[250], [500]]);
   });
 
+  // @scenario linear/client: Gives up after 3 retries
   it("gives up after a few retries, saying when the budget resets", async () => {
     mockFetch(rateLimited, rateLimited, rateLimited, rateLimited);
     const client = new LinearClient("Bearer token", { sleep: async () => {} });
@@ -85,6 +89,7 @@ describe("LinearClient", () => {
     expect(error.resetAt).toBe(RESET);
   });
 
+  // @scenario linear/client: Waits for a query it has seen cost more
   it("waits for the budget to refill enough for a query it has seen cost more", async () => {
     const short = () =>
       Response.json(
@@ -109,6 +114,7 @@ describe("LinearClient", () => {
     expect(sleep.mock.calls).toEqual([[900]]);
   });
 
+  // @scenario linear/client: Cost is remembered per page size
   it("remembers costs per page size, since Linear scales a query's cost by it", async () => {
     const Paged = new TypedDocumentString<{ viewer: { id: string } }, { first: number }>(
       "query Paged($first: Int!) { viewer { id } }",
@@ -134,6 +140,7 @@ describe("LinearClient", () => {
     expect(sleep).not.toHaveBeenCalled();
   });
 
+  // @scenario linear/client: Waits for one request when the request budget is spent
   it("waits for a request when the request budget is spent", async () => {
     const spent = () =>
       Response.json(
@@ -151,6 +158,7 @@ describe("LinearClient", () => {
     expect(sleep.mock.calls).toEqual([[720]]);
   });
 
+  // @scenario linear/client: Far from covering the query
   it("gives up without sending when the budget is far from covering the query", async () => {
     const fetchMock = mockFetch(() =>
       Response.json(
@@ -173,6 +181,7 @@ describe("LinearClient", () => {
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
+  // @scenario linear/client: Revoked credentials
   it("reports rejected credentials as an auth error", async () => {
     mockFetch(() =>
       Response.json({
@@ -185,6 +194,7 @@ describe("LinearClient", () => {
     await expect(client.request(Hello)).rejects.toBeInstanceOf(LinearAuthError);
   });
 
+  // @scenario linear/client: Token without the write scope
   it("reports a change the token isn't allowed to make as forbidden", async () => {
     mockFetch(() =>
       Response.json(
@@ -203,6 +213,7 @@ describe("LinearClient", () => {
     await expect(client.request(Hello)).rejects.toBeInstanceOf(LinearForbiddenError);
   });
 
+  // @scenario linear/client: Input Linear can't take
   it("reports input Linear can't take, like an id that isn't one, as invalid input", async () => {
     mockFetch(() =>
       Response.json(
@@ -221,12 +232,14 @@ describe("LinearClient", () => {
     await expect(client.request(Hello)).rejects.toBeInstanceOf(LinearInvalidInputError);
   });
 
+  // @scenario linear/client: Other GraphQL errors
   it("surfaces other GraphQL errors", async () => {
     mockFetch(() => Response.json({ errors: [{ message: "Entity not found" }] }));
     const client = new LinearClient("Bearer token");
     await expect(client.request(Hello)).rejects.toThrow("Linear API error: Entity not found");
   });
 
+  // @scenario linear/client: Response that isn't JSON
   it("reports a non-JSON response by its status", async () => {
     mockFetch(() => new Response("<html>Service Unavailable</html>", { status: 503 }));
     const client = new LinearClient("Bearer token");

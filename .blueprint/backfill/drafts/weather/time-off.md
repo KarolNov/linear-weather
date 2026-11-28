@@ -66,7 +66,7 @@ Someone off today SHALL be away until the last day of the time off today falls i
 
 For a forecast week, someone off some but not all of its working days SHALL have their capacity times the working days present out of 5, to the hundredth and never below 0.01; someone off all of them SHALL be away; weekend days off SHALL not count.
 
-- **Scenario: Two days off of five**
+- **Scenario: Two days off of five** <!-- accepted -->
   - **GIVEN** time off Oct 17–20 2026 and the week Oct 18–24
   - **WHEN** the week's staffing is read
   - **THEN** a full-timer is at 0.6 with 2 days off, and a half-timer at 0.3 with 2 days off, Sat Oct 17 not counting

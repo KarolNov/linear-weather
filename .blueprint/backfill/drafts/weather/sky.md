@@ -68,7 +68,7 @@ The rain SHALL be fetched and start falling only once the board's sky is rain or
 - **Scenario: Dry board never fetches rain** <!-- accepted -->
   - **WHEN** the board opens and stays sunny, partly cloudy or fog
   - **THEN** the rain is never fetched
-- **Scenario: Rain falls on through the fade**
+- **Scenario: Rain falls on through the fade** <!-- accepted -->
   - **GIVEN** rain is falling
   - **WHEN** the sky turns dry
   - **THEN** the rain keeps falling while its layer fades out over about 1.6 seconds, then stops and leaves nothing drawn

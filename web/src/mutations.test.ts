@@ -58,6 +58,7 @@ function teamFields(query: string) {
 }
 
 describe("board client", () => {
+  // @scenario board/changes: Only an id and variables go to the server
   it("sends a trusted document's id, never the query", async () => {
     const fetch = vi.fn(async () =>
       Response.json({ data: { updateQuadrantRules: { __typename: "UpdateRulesSuccess", team } } }),
@@ -69,6 +70,7 @@ describe("board client", () => {
     expect(documentText(body.documentId as string)).toContain("updateQuadrantRules");
   });
 
+  // @scenario board/changes: The demo's changes go to the demo endpoint
   it("sends the demo's mutations to /graphql?demo=true", async () => {
     const fetch = vi.fn(async () =>
       Response.json({ data: { updateQuadrantRules: { __typename: "UpdateRulesSuccess", team } } }),
@@ -81,6 +83,7 @@ describe("board client", () => {
     ]);
   });
 
+  // @scenario board/changes: The second change waits for the first
   it("sends one mutation at a time, each after the last has answered", async () => {
     const { fetch, answer } = controlledFetch();
     const client = boardClient(true, fetch);
@@ -103,6 +106,7 @@ describe("board client", () => {
     expect(await second).toEqual({ ok: true, team });
   });
 
+  // @scenario board/changes: A failed change doesn't hold up the next
   it("keeps going after a failed request", async () => {
     const { fetch, answer } = controlledFetch();
     const client = boardClient(false, fetch);
@@ -117,6 +121,7 @@ describe("board client", () => {
     expect(await next).toEqual({ ok: true, team });
   });
 
+  // @scenario board/changes: The answer carries the team's weather
   it("asks for the team's weather back with each answer, so the sky can follow a change", async () => {
     const fetch = vi.fn(async () =>
       Response.json({ data: { overrideQuadrant: { __typename: "OverrideSuccess", team } } }),
@@ -129,6 +134,8 @@ describe("board client", () => {
     }
   });
 
+  // @scenario board/changes: A reassignment names the issue and the person
+  // @scenario board/changes: A saved change redraws the board
   it("hands an issue to someone else, answering with the team's board", async () => {
     const fetch = vi.fn(async () =>
       Response.json({ data: { reassignIssue: { __typename: "ReassignSuccess", team } } }),
@@ -154,6 +161,7 @@ describe("board client", () => {
     });
   });
 
+  // @scenario board/changes: Time off already gone
   it("adds and takes back someone's time off, answering with the team's board", async () => {
     const fetch = vi.fn(async () =>
       Response.json({ data: { addTimeOff: { __typename: "TimeOffSuccess", team } } }),
@@ -194,6 +202,7 @@ describe("board client", () => {
     });
   });
 
+  // @scenario board/changes: Invalid rules marked by field
   it("hands back what the server said was wrong, field by field", async () => {
     const problems = [{ field: "urgencyWindowDays", message: "1 to 365 whole days." }];
     const fetch = vi.fn(async () =>
@@ -208,6 +217,7 @@ describe("board client", () => {
     });
   });
 
+  // @scenario board/changes: A spent rate limit is a refusal with nothing to mark
   it("says what failed, like a spent rate limit, with no problems to mark", async () => {
     const fetch = vi.fn(async () =>
       Response.json({
@@ -221,6 +231,7 @@ describe("board client", () => {
     });
   });
 
+  // @scenario board/changes: Top-level error
   it("turns top-level errors into a failure to show", async () => {
     const fetch = vi.fn(async () =>
       Response.json({ data: null, errors: [{ message: "Unexpected error." }] }),
@@ -233,6 +244,7 @@ describe("board client", () => {
     });
   });
 
+  // @scenario board/changes: Reading the board back hit the rate limit
   it("says it's saved when only reading the board back failed", async () => {
     // Linear failing on the team's issues, after the override was written, nulls up to `data`.
     const fetch = vi.fn(async () =>
@@ -297,6 +309,7 @@ describe("applying moves", () => {
     });
   }
 
+  // @scenario board/changes: Every move made in order
   it("makes every move, one at a time in order, ending on the board after the last", async () => {
     const fetch = server();
     const applied = await applyMoves(boardClient(false, fetch), team.id, moves);
@@ -308,6 +321,7 @@ describe("applying moves", () => {
     expect(applied).toEqual({ moved: moves, failed: null, team: { ...team, after: "i-3" } });
   });
 
+  // @scenario board/changes: Stops at the failing move and reads again
   it("stops at the first move that fails, saying which went through", async () => {
     const fetch = server({ "i-2": "Linear's rate limit is spent for now; try again later." });
     const applied = await applyMoves(boardClient(false, fetch), team.id, moves);
@@ -330,6 +344,7 @@ describe("applying moves", () => {
     expect(applied).toMatchObject({ moved: [], team: { ...team, after: "read" } });
   });
 
+  // @scenario board/changes: Read again fails
   it("keeps the board after the last move made when it can't be read again", async () => {
     const fetch = server(
       { "i-2": "Linear's rate limit is spent for now; try again later." },
@@ -340,6 +355,7 @@ describe("applying moves", () => {
     expect(applied).toMatchObject({ moved: [moves[0]], team: { ...team, after: "i-1" } });
   });
 
+  // @scenario board/changes: Newest board wins over the run's own
   it("falls back to the newest board any answer carried, not the run's own", async () => {
     // Move 1 answers, a card moved meanwhile answers with a newer board, move 2 fails, and the
     // board can't be read again.
@@ -397,6 +413,7 @@ describe("applying moves", () => {
     expect(await run).toMatchObject({ moved: [moves[0]], team: { ...team, after: "i-1" } });
   });
 
+  // @scenario board/changes: Never falls back to another team's board
   it("never falls back to another team's board", async () => {
     const ops = { id: "t-ops", name: "Ops", key: "OPS" };
     const fetch = vi.fn(async (_url: string | URL | Request, init?: RequestInit) => {
@@ -452,6 +469,7 @@ describe("applying moves", () => {
     });
 
     // @scenario weather/rebalance: Batch succeeds
+    // @scenario board/shell: Several hand-overs made
     it("lists every move made, and that the board is planned again", () => {
       expect(describeMoves(moves, { moved: moves, failed: null, team: null })).toEqual({
         status:

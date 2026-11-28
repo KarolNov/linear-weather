@@ -190,6 +190,9 @@ const moving = {
 };
 
 describe("web worker", () => {
+  // @scenario board/pages: No viewer gets sign-in
+  // @scenario board/sign-in: Signed out at the root
+  // @scenario board/sign-in: Sign in or try the demo
   it("server-renders the sign-in page when signed out", async () => {
     const { bindings } = serverReturning(null);
     const res = await app.request("/", {}, bindings);
@@ -201,6 +204,8 @@ describe("web worker", () => {
     expect(page).toContain('<link rel="stylesheet"');
   });
 
+  // @scenario board/shell: Signed in to a real workspace
+  // @scenario board/pages: Signed-in viewer gets the board
   it("shows who is signed in, asking the server with the browser's cookie", async () => {
     const { bindings, fetch } = serverReturning({
       name: "Ada Lovelace",
@@ -216,6 +221,7 @@ describe("web worker", () => {
     expect(fetch.mock.calls[0]?.[0].headers.get("cookie")).toBe("lw_session=abc");
   });
 
+  // @scenario board/shell: Leaving the demo
   it("shows the demo workspace on ?demo=true, with a way out instead of signing out", async () => {
     const { bindings, fetch } = serverReturning({
       name: "Nick Fury",
@@ -292,6 +298,8 @@ describe("web worker", () => {
   });
 
   // @scenario weather/sky: First load matches the team's sky
+  // @scenario board/shell: A team in a storm
+  // @scenario board/pages: Storm team's board
   it("shows the team's weather and why, and lets it set the sky and the browser's chrome", async () => {
     const { bindings } = serverReturning(fury);
     const page = await (await app.request("/", {}, bindings)).text();
@@ -301,6 +309,7 @@ describe("web worker", () => {
     expect(page).toContain('<meta name="theme-color" content="#2a2843" />');
   });
 
+  // @scenario board/shell: Backlog rotting
   it("flags backlog rot in the header only past the team's alert", async () => {
     const reason = "12 of 20 open issues (60%) are in Drop, over the team's 40% alert";
     const rotting = { ...defaultTeam, backlogRot: { rotting: true, reason } };
@@ -356,6 +365,7 @@ describe("web worker", () => {
     );
   });
 
+  // @scenario board/shell: Moves waiting
   it("offers rebalancing, counting the moves it would suggest", async () => {
     const { bindings } = serverReturning(fury);
     const page = await (await app.request("/", {}, bindings)).text();
@@ -536,6 +546,8 @@ describe("web worker", () => {
     expect(page).not.toContain("By hand");
   });
 
+  // @scenario board/pages: Picked team and demo passed on
+  // @scenario board/team-picker: Switching team inside the demo
   it("asks for the picked team and keeps the demo in the picker", async () => {
     const { bindings, fetch } = serverReturning(fury);
     const page = await (await app.request("/?demo=true&team=ops", {}, bindings)).text();
@@ -577,6 +589,8 @@ describe("web worker", () => {
     expect(page).not.toContain("Unassigned");
   });
 
+  // @scenario board/shell: Rate limited with a reset time
+  // @scenario board/pages: Rate limit spent
   it("explains a spent rate limit instead of showing an empty board", async () => {
     const { bindings } = serverReturning(fury, () =>
       Response.json({
@@ -595,6 +609,8 @@ describe("web worker", () => {
     expect(page).toContain("after 16:30 UTC");
   });
 
+  // @scenario board/shell: Linear didn't answer
+  // @scenario board/pages: Board failed for another reason
   it("says Linear didn't answer when the board fails to load", async () => {
     const { bindings } = serverReturning(fury, () =>
       Response.json({
@@ -607,6 +623,7 @@ describe("web worker", () => {
     expect(page).toContain("Linear didn't answer just now");
   });
 
+  // @scenario board/pages: Asks once with the browser's cookie
   it("asks the server once per page, for the viewer and the board together", async () => {
     const { bindings, fetch } = serverReturning(fury);
     await app.request("/", {}, bindings);
@@ -614,6 +631,7 @@ describe("web worker", () => {
     expect(new URL(fetch.mock.calls[0]?.[0].url ?? "").pathname).toBe("/graphql");
   });
 
+  // @scenario board/pages: Session rejected partway gets sign-in
   it("shows the sign-in page when the server has just ended a rejected session", async () => {
     const { bindings } = serverReturning(fury, () =>
       Response.json({
@@ -626,12 +644,16 @@ describe("web worker", () => {
     expect(page).not.toContain("Linear didn't answer");
   });
 
+  // @scenario board/pages: No demo unless asked
   it("doesn't ask for the demo without ?demo=true", async () => {
     const { bindings, fetch } = serverReturning(null);
     await app.request("/", {}, bindings);
     expect(new URL(fetch.mock.calls[0]?.[0].url ?? "").search).toBe("");
   });
 
+  // @scenario board/pages: Server failure is not signed out
+  // @scenario board/sign-in: Server answers 500
+  // @scenario board/sign-in: Viewer failed to load
   it("says Linear is unreachable instead of showing signed out when the server fails", async () => {
     const errored = vi.fn(async (_request: Request) =>
       Response.json({
@@ -652,6 +674,7 @@ describe("web worker", () => {
     }
   });
 
+  // @scenario board/pages: Unknown path 404s
   it("404s unknown paths without asking the server", async () => {
     const { bindings, fetch } = serverReturning(null);
     const res = await app.request("/favicon.ico", {}, bindings);
@@ -659,6 +682,10 @@ describe("web worker", () => {
     expect(fetch).not.toHaveBeenCalled();
   });
 
+  // @scenario board/pages: About served without the server
+  // @scenario board/info-pages: About page is served without the server
+  // @scenario board/info-pages: Privacy page is served without the server
+  // @scenario board/info-pages: Each page carries only its own content
   it.each([
     ["/about", "About · Weather Forecast for Linear", "How it works", "Who else sees it"],
     ["/privacy", "Privacy · Weather Forecast for Linear", "What the app keeps", "How it works"],
@@ -675,6 +702,9 @@ describe("web worker", () => {
     expect(fetch).not.toHaveBeenCalled();
   });
 
+  // @scenario board/pages: Public page ships no script
+  // @scenario board/pages: Sign-in page carries its data
+  // @scenario board/info-pages: About ships without the client script
   it("leaves the client script off the public pages in production", async () => {
     vi.stubEnv("DEV", false);
     try {
@@ -689,12 +719,16 @@ describe("web worker", () => {
     }
   });
 
+  // @scenario board/info-pages: About links the privacy page from its text
   it("links the privacy page from the about page's text", async () => {
     const { bindings } = serverReturning(null);
     const page = await (await app.request("/about", {}, bindings)).text();
     expect(page).toMatch(/<a href="\/privacy"[^>]*>\s*privacy page\s*<\/a>/);
   });
 
+  // @scenario board/pages: About without a session offers sign-in
+  // @scenario board/info-pages: Browser with a session is offered the board
+  // @scenario board/info-pages: Signed-out visitor is offered sign-in and the demo
   it("offers the board, not sign-in, on /about to a browser with a session", async () => {
     const { bindings } = serverReturning(null);
     const signedIn = await (
@@ -707,6 +741,7 @@ describe("web worker", () => {
     expect(signedOut).not.toContain("Open your board");
   });
 
+  // @scenario board/sign-in: Footer links
   it("links the public pages from the sign-in page", async () => {
     const { bindings } = serverReturning(null);
     const page = await (await app.request("/", {}, bindings)).text();
@@ -714,12 +749,15 @@ describe("web worker", () => {
     expect(page).toContain('href="/privacy"');
   });
 
+  // @scenario board/pages: Cancelled sign-in explained
+  // @scenario board/sign-in: Cancelled at Linear
   it("explains a cancelled sign-in", async () => {
     const { bindings } = serverReturning(null);
     const res = await app.request("/?auth_error=access_denied", {}, bindings);
     expect(await res.text()).toContain("Sign-in was cancelled.");
   });
 
+  // @scenario board/pages: Hostile name can't break out
   it("embeds the props for hydration without breaking out of the script tag", async () => {
     const { bindings } = serverReturning({
       name: "</script><script>alert(1)</script>",
@@ -730,6 +768,7 @@ describe("web worker", () => {
     expect(page).not.toContain("</script><script>alert(1)");
   });
 
+  // @scenario board/pages: Sign-in goes to the server
   it.each(["/auth/login", "/auth/callback?code=x", "/graphql"])(
     "passes %s through to the server unchanged",
     async (path) => {

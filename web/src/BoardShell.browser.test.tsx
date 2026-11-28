@@ -211,6 +211,7 @@ async function moveReactorToSchedule() {
 }
 
 describe("the board after a move", () => {
+  // @scenario board/shell: A move clears the storm
   it("turns the sky and the team's forecast to the weather the answer brings", async () => {
     const fetch = serverAnswering(avengersBoard(sunny, "schedule"));
     render(<BoardShell viewer={viewer} board={loaded(avengersBoard(storm))} />, root);
@@ -224,6 +225,7 @@ describe("the board after a move", () => {
     await expect.poll(teamForecast).toContain(sunny.reason);
   });
 
+  // @scenario board/shell: Card lands in another quadrant
   it("gives the keyboard back to the moved card's button in its new quadrant", async () => {
     serverAnswering(avengersBoard(sunny, "schedule"));
     render(<BoardShell viewer={viewer} board={loaded(avengersBoard(storm))} />, root);
@@ -238,6 +240,7 @@ describe("the board after a move", () => {
   });
 
   // @scenario sorting/hand-placement: Failed move
+  // @scenario board/shell: A card's move fails
   it("takes the keyboard, and the view, to the failure when a card's move fails", async () => {
     const server = serverHolding();
     render(<BoardShell viewer={viewer} board={loaded(avengersBoard(storm))} />, root);
@@ -254,6 +257,7 @@ describe("the board after a move", () => {
 });
 
 describe("live updates", () => {
+  // @scenario board/shell: A change made elsewhere
   it("redraws the board from a change made elsewhere, on the day it was read", async () => {
     render(<BoardShell viewer={viewer} board={loaded(avengersBoard(storm))} />, root);
     await vi.waitFor(() => expect(FakeEventSource.opened).toHaveLength(1));
@@ -274,6 +278,7 @@ describe("live updates", () => {
     await expect.poll(teamForecast).toContain(sunny.reason);
   });
 
+  // @scenario board/shell: The demo doesn't listen
   it("doesn't listen in the demo, whose changes live in this browser", async () => {
     render(<BoardShell viewer={viewer} board={loaded(avengersBoard(storm))} demo />, root);
     await new Promise((resolve) => setTimeout(resolve, 50));
@@ -373,6 +378,8 @@ describe("the rebalance panel", () => {
   const making = () => page.getByRole("button", { name: "Making today's moves…" });
   const question = () => page.getByText(/^Make these \d+ moves in Linear\?$/);
 
+  // @scenario board/shell: Wide screen
+  // @scenario board/shell: Narrow screen
   it("docks beside the people on a wide screen, and sits above them on a narrow one", async () => {
     serverHolding();
     const boxes = () => {
@@ -397,6 +404,7 @@ describe("the rebalance panel", () => {
     }
   });
 
+  // @scenario board/shell: A single hand-over answers mid-batch
   it("stays locked through today's moves when a single hand-over answers mid-run", async () => {
     const server = serverHolding();
     await openPanel(rebalancing([handOver(2), handOver(3)], [handOver(4, 2)]));
@@ -470,6 +478,7 @@ describe("the rebalance panel", () => {
       .toBeInTheDocument();
   });
 
+  // @scenario board/shell: A hand-over's button is gone
   it("gives the keyboard to the panel once a hand-over's button is gone", async () => {
     const server = serverHolding();
     await openPanel(rebalancing([handOver(2), handOver(3)]));
@@ -481,6 +490,7 @@ describe("the rebalance panel", () => {
   });
 
   // @scenario weather/rebalance: The first of many fails
+  // @scenario board/shell: One of today's moves fails
   it("takes the keyboard to the failure when one of today's moves fails", async () => {
     const server = serverHolding();
     const before = rebalancing([handOver(2), handOver(3)]);

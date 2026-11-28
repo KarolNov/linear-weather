@@ -145,6 +145,7 @@ describe("a person's issue list", () => {
     expect(root.textContent).not.toContain("more");
   });
 
+  // @scenario board/motion: Issues leaving and moving settle the list
   it("eases into its new height as issues leave, and fades out the ones that left", async () => {
     show(tonyWith(range(1, 4), range(5, 6)));
     await expect.element(doList()).toBeVisible();
@@ -174,6 +175,7 @@ describe("a person's issue list", () => {
     expect(settler().getBoundingClientRect().height).toBeLessThan(tall - 20);
   });
 
+  // @scenario board/motion: Showing more glides what is below
   it("glides the headings and buttons below along with the cards", async () => {
     show(tonyWith(range(1, 10), range(11, 12)));
     await expect.element(doList()).toBeVisible();
@@ -192,6 +194,7 @@ describe("a person's issue list", () => {
     expect(gliding("i-11")).toBe(true);
   });
 
+  // @scenario board/motion: Reduced motion changes the list at once
   it("changes at once with reduced motion", async () => {
     await cdp().send("Emulation.setEmulatedMedia", {
       features: [{ name: "prefers-reduced-motion", value: "reduce" }],

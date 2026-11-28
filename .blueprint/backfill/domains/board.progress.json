@@ -3,7 +3,7 @@
   "passes": {
     "2": "done",
     "3": "done",
-    "4": "pending",
+    "4": "done",
     "5": "pending"
   },
   "capabilities": {
@@ -28,7 +28,8 @@
         "web/src/worker.test.tsx": "d69135a85db7",
         "web/src/worker.tsx": "078fd510f257"
       },
-      "syncedCommit": "b65a4d4bc70da4ccaef3a8822e8fcfdcae8fc448"
+      "syncedCommit": "b65a4d4bc70da4ccaef3a8822e8fcfdcae8fc448",
+      "tags": 18
     },
     "board/sign-in": {
       "purpose": "The signed-out page: sign in with Linear or explore the demo, a sample Avengers forecast, and why sign-in failed or Linear can't be reached",
@@ -47,7 +48,8 @@
         "web/src/SignInCtas.tsx": "21b8febb2ff5",
         "web/src/SignInPage.tsx": "40f6555e734e"
       },
-      "syncedCommit": "8eaf3a4252671c939172f897ad7ddd7264cfb599"
+      "syncedCommit": "8eaf3a4252671c939172f897ad7ddd7264cfb599",
+      "tags": 6
     },
     "board/info-pages": {
       "purpose": "/about (what the app does, the OAuth app's homepage) and /privacy (what it reads and keeps), offering the board instead of sign-in to a browser with a session",
@@ -64,7 +66,8 @@
       "anchorsFiles": {
         "web/src/InfoPages.tsx": "25371ce347f8"
       },
-      "syncedCommit": "2681af1a510f2091ca7df64e367c27249c3c3b56"
+      "syncedCommit": "2681af1a510f2091ca7df64e367c27249c3c3b56",
+      "tags": 7
     },
     "board/shell": {
       "purpose": "The signed-in board page: team header with its weather and backlog-rot flag, each person's matrix, board unavailable or rate limited, live updates, a status and focus after each change, failures that take the keyboard, and panels docked on wide screens",
@@ -87,7 +90,8 @@
         "web/src/board.graphql": "73299d2a1b72",
         "web/src/board.ts": "8007ab8be6e1"
       },
-      "syncedCommit": "b65a4d4bc70da4ccaef3a8822e8fcfdcae8fc448"
+      "syncedCommit": "b65a4d4bc70da4ccaef3a8822e8fcfdcae8fc448",
+      "tags": 18
     },
     "board/team-picker": {
       "purpose": "A menu of the viewer's teams as shareable /?team= links that keep the demo, open before hydration, closed by clicking outside, tabbing out or Escape (which hands focus back)",
@@ -108,7 +112,8 @@
         "web/src/TeamPicker.tsx": "bb2132dd1c67",
         "web/src/dismiss.ts": "abbf82303c07"
       },
-      "syncedCommit": "b65a4d4bc70da4ccaef3a8822e8fcfdcae8fc448"
+      "syncedCommit": "b65a4d4bc70da4ccaef3a8822e8fcfdcae8fc448",
+      "tags": 5
     },
     "board/changes": {
       "purpose": "Saving changes from the board: each mutation sent one at a time as a trusted document and redrawn from the team board it answers with, saved-but-unreadable told apart from failure, a run of moves stopping at the first failure and planning again, and other teams' boards dropped after a change to a person",
@@ -131,7 +136,8 @@
         "web/src/mutations.test.ts": "8453746bc77f",
         "web/src/mutations.ts": "eac505ae37c4"
       },
-      "syncedCommit": "f1665b2fc37c60d97811f9d1b8aa20ccbbe1dd74"
+      "syncedCommit": "f1665b2fc37c60d97811f9d1b8aa20ccbbe1dd74",
+      "tags": 17
     },
     "board/motion": {
       "purpose": "How the pages move: entrances that rise and fade (only fade with reduced motion), slow on the sign-in page and quick on the board, and lists settling into place after a redraw so what moved is what moves",
@@ -148,7 +154,8 @@
       "anchorsFiles": {
         "web/src/motion.ts": "e92ed8d1849c"
       },
-      "syncedCommit": "26c32995e74eadaad5c9530045ef4d584f755954"
+      "syncedCommit": "26c32995e74eadaad5c9530045ef4d584f755954",
+      "tags": 3
     }
   },
   "glue": [

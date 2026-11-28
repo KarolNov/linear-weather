@@ -40,6 +40,7 @@ async function open() {
 }
 
 describe("the team picker", () => {
+  // @scenario board/team-picker: Escape from the open menu
   it("closes on Escape, handing the keyboard back to its trigger", async () => {
     await open();
     await userEvent.keyboard("{Escape}");
@@ -47,12 +48,14 @@ describe("the team picker", () => {
     expect(document.activeElement).toBe(summary());
   });
 
+  // @scenario board/team-picker: Click elsewhere on the page
   it("closes on a click outside it", async () => {
     await open();
     await userEvent.click(page.getByText("Somewhere else on the page"));
     await expect.poll(() => menu()?.open).toBe(false);
   });
 
+  // @scenario board/team-picker: Click on the menu's heading
   it("stays open on a click inside it", async () => {
     await open();
     await userEvent.click(page.getByText("Switch team", { exact: true }));
@@ -60,6 +63,7 @@ describe("the team picker", () => {
     expect(menu()?.open).toBe(true);
   });
 
+  // @scenario board/team-picker: Tab past the last team
   it("closes when the keyboard tabs out of it", async () => {
     await open();
     // Past both teams' links to the button after the picker.

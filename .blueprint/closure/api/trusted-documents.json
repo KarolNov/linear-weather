@@ -1,0 +1,14 @@
+{
+  "mode": "file",
+  "why": "the TypeScript helper failed (Node.js v24.22.2)",
+  "files": {
+    "server/src/trusted-documents.ts": {"distance": 1, "via": [], "hash": "81a7841f3555", "whole": true}
+  },
+  "symbols": [],
+  "external": [
+    "graphql-yoga"
+  ],
+  "locked": {
+    "graphql-yoga": "5.24.6"
+  }
+}

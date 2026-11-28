@@ -2,7 +2,7 @@
   "domain": "api",
   "passes": {
     "2": "done",
-    "3": "in-progress",
+    "3": "done",
     "4": "pending",
     "5": "pending"
   },
@@ -74,7 +74,13 @@
         "accepted": 10,
         "amended": 0,
         "rejected": 0
-      }
+      },
+      "ref": "https://app.notion.com/p/42643cce21f28139bf02d8cd00c4b372",
+      "specVersion": "17710db37631d821",
+      "anchorsFiles": {
+        "server/src/trusted-documents-plugin.ts": "8449a4b013dc"
+      },
+      "syncedCommit": "2c5a1e245b2ea552b9c2c0ac7ef14f857cd7ec7f"
     },
     "api/query-limits": {
       "purpose": "Refuse a query deeper than 10 fields or dearer than 10,000 points by Linear's cost model, before it runs",
@@ -85,7 +91,14 @@
         "accepted": 9,
         "amended": 0,
         "rejected": 0
-      }
+      },
+      "ref": "https://app.notion.com/p/42643cce21f281e28180c4a0936ca031",
+      "specVersion": "824a392aabc56498",
+      "anchorsFiles": {
+        "server/src/limits.test.ts": "e1e6b6edb06b",
+        "server/src/limits.ts": "6472b2c19ffd"
+      },
+      "syncedCommit": "2c5a1e245b2ea552b9c2c0ac7ef14f857cd7ec7f"
     }
   },
   "glue": [

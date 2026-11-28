@@ -135,7 +135,7 @@ Someone away SHALL be described "Away until \<Mon D>", followed in parentheses b
   - **GIVEN** today is Nov 18 2026 and a status "🌴 On vacation" runs through Nov 21
   - **WHEN** their away is described
   - **THEN** it reads "Away until Nov 21 (Linear status 🌴 On vacation)"
-- **Scenario: Status and board time off run together**
+- **Scenario: Status and board time off run together** <!-- accepted -->
   - **GIVEN** that status through Sat Nov 21 and board time off Nov 23–27
   - **WHEN** their away is described on Nov 18, and again on Nov 24
   - **THEN** it reads "Away until Nov 27 (time off and Linear status 🌴 On vacation)", and later "Away until Nov 27"

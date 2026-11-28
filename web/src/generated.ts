@@ -66,7 +66,7 @@ export type WeatherKind =
   | 'SUNNY';
 
 export type BoardQueryVariables = Exact<{
-  teamId?: string | null | undefined;
+  teamKey?: string | null | undefined;
 }>;
 
 
@@ -430,7 +430,7 @@ fragment BoardIssue on Issue {
   placementReason
 }`, {"fragmentName":"TeamBoard"}) as unknown as TypedDocumentString<TeamBoardFragment, unknown>;
 export const BoardDocument = /*#__PURE__*/ new TypedDocumentString(`
-    query Board($teamId: ID) {
+    query Board($teamKey: String) {
   today
   viewer {
     name
@@ -444,7 +444,7 @@ export const BoardDocument = /*#__PURE__*/ new TypedDocumentString(`
     name
     key
   }
-  team(id: $teamId) {
+  team(key: $teamKey) {
     ...TeamBoard
   }
 }

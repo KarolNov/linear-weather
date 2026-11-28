@@ -127,14 +127,14 @@ const UNAVAILABLE = Symbol("unavailable");
 type BoardResponse = { viewer: Viewer } & ({ board: Board } | { boardError: BoardError });
 
 /**
- * Who is signed in and their board for `teamId` (or their team), from our GraphQL server,
+ * Who is signed in and their board for the team keyed `teamKey` (or their team), from our GraphQL server,
  * forwarding the browser's session cookie; or the mocked Avengers workspace when `demo` is set.
  * Null means signed out; UNAVAILABLE means we couldn't tell (server or Linear failed).
  */
 async function fetchBoard(
   c: Context<{ Bindings: Bindings }>,
   demo: boolean,
-  teamId: string | undefined,
+  teamKey: string | undefined,
 ): Promise<BoardResponse | null | typeof UNAVAILABLE> {
   try {
     const url = new URL("/graphql", c.req.url);
@@ -145,7 +145,7 @@ async function fetchBoard(
         headers: { "content-type": "application/json", cookie: c.req.header("cookie") ?? "" },
         body: JSON.stringify({
           documentId: documentId(BOARD_QUERY),
-          variables: { teamId: teamId ?? null },
+          variables: { teamKey: teamKey ?? null },
         }),
       }),
     );

@@ -1,5 +1,6 @@
-# Who is signed in and their board, in one request. `$teamId` falls back to their team.
-query Board($teamId: ID) {
+# Who is signed in and their board, in one request. `$teamKey` (as in `?team=ops`) falls back
+# to their team.
+query Board($teamKey: String) {
   today
   viewer {
     name
@@ -13,7 +14,7 @@ query Board($teamId: ID) {
     name
     key
   }
-  team(id: $teamId) {
+  team(key: $teamKey) {
     ...TeamBoard
   }
 }

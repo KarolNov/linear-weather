@@ -173,7 +173,7 @@ async function sentQuery(request: Request | undefined) {
   if (!request) throw new Error("nothing was sent");
   const { documentId, variables, ...rest } = (await request.clone().json()) as {
     documentId: string;
-    variables: { teamId: string | null };
+    variables: { teamKey: string | null };
   };
   // Looked up by id, as the server does.
   return { query: documentText(documentId), variables, ...rest };
@@ -538,13 +538,13 @@ describe("web worker", () => {
 
   it("asks for the picked team and keeps the demo in the picker", async () => {
     const { bindings, fetch } = serverReturning(fury);
-    const page = await (await app.request("/?demo=true&team=t-ops", {}, bindings)).text();
+    const page = await (await app.request("/?demo=true&team=ops", {}, bindings)).text();
     const request = fetch.mock.calls[0]?.[0];
     const url = new URL(request?.url ?? "");
     expect(url.pathname).toBe("/graphql");
     expect(url.searchParams.get("demo")).toBe("true");
-    expect((await sentQuery(request)).variables).toEqual({ teamId: "t-ops" });
-    expect(page).toContain('href="/?demo=true&amp;team=t-avg"');
+    expect((await sentQuery(request)).variables).toEqual({ teamKey: "ops" });
+    expect(page).toContain('href="/?demo=true&amp;team=avg"');
     expect(page).toContain('aria-current="page"');
   });
 

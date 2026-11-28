@@ -53,6 +53,6 @@ The board SHALL let a PM pick a person's capacity from "Full time", "80% time", 
   - **GIVEN** a person's saved capacity is 0.33
   - **WHEN** the board shows their capacity choices
   - **THEN** "33% time" appears among the six usual choices, between "40% time" and "20% time", and is the one selected
-- **Scenario: Turned-away capacity on the board**
+- **Scenario: Turned-away capacity on the board** <!-- accepted -->
   - **WHEN** setting Tony's capacity is turned away
   - **THEN** the board shows "Couldn't change Tony's capacity. Capacity is a share of full time: more than 0, up to 1.", and his choice goes back to his saved capacity

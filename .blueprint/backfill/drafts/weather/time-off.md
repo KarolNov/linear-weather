@@ -111,7 +111,7 @@ A matching away status SHALL count as time off from today through the last day b
   - **GIVEN** today is Nov 18 2026 and a listed status has no clear date
   - **WHEN** the forecast reads their staffing
   - **THEN** they are away Nov 18–24, described "Away until Nov 24 (Linear status 🌴 On vacation; status has no end date)", and at full capacity the week Nov 25 – Dec 1
-- **Scenario: Unlisted or cleared statuses count for nothing**
+- **Scenario: Unlisted or cleared statuses count for nothing** <!-- accepted -->
   - **GIVEN** today is Nov 18 2026
   - **WHEN** the status isn't on the team's list, or cleared on Nov 17
   - **THEN** it adds no time off

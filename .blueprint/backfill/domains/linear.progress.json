@@ -95,7 +95,7 @@
         "server/src/webhooks.ts"
       ],
       "review": {
-        "accepted": 5,
+        "accepted": 16,
         "amended": 0,
         "rejected": 0
       }

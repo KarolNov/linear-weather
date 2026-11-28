@@ -26,9 +26,9 @@ A capacity from a client SHALL be rounded to the hundredth (a whole percent) and
 - **Scenario: Rounded to a whole percent** <!-- accepted -->
   - **WHEN** a capacity of 1/3 is set
   - **THEN** 0.33 is saved and read back, while 0.01 and 1 are saved as given
-- **Scenario: Rounding can land on full time**
+- **Scenario: Rounding can land on full time** <!-- accepted -->
   - **WHEN** a capacity of 0.999 is set
-  - **THEN** it is saved as 1, full time <!-- verify: a value just over 1, such as 1.004, also rounds to 1 and is accepted; is that fine? -->
+  - **THEN** it is saved as 1, full time
 - **Scenario: Out of range or rounds to nothing**
   - **WHEN** a capacity of 0, -0.5, 1.2, 0.004 (rounds to 0), not-a-number or infinity is set
   - **THEN** it is turned away with "Capacity is a share of full time: more than 0, up to 1.", and the person's capacity is unchanged

@@ -82,7 +82,7 @@ A person with urgent load MUST be fog when fewer than two people present could b
 
 Someone away all of the period SHALL have weather away whatever they hold, with the reason naming their absence and, when they hold urgent work, "holding <n> urgent issue(s)" with "(<n> overdue)" when some is late.
 
-- **Scenario: Away holding urgent work**
+- **Scenario: Away holding urgent work** <!-- accepted -->
   - **GIVEN** Ana is away until Oct 20 holding 2 Do issues and 1 overdue Delegate issue, while Ben and Cy each hold 2 urgent issues
   - **WHEN** the team's weather is read
   - **THEN** Ana is away with the reason "Away until Oct 20, holding 3 urgent issues (1 overdue)", the team average is 2, and Ben and Cy are cloudy

@@ -143,7 +143,7 @@ The board's "Rebalancing \<team>" panel SHALL list the moves under "Now" and "Be
   - **GIVEN** today's plan has three moves
   - **WHEN** the PM presses "Make all of today's moves"
   - **THEN** the panel asks "Make these 3 moves in Linear?", lists each issue from giver to taker, and offers "Make them" and "Cancel"
-- **Scenario: Batch succeeds**
+- **Scenario: Batch succeeds** <!-- accepted -->
   - **WHEN** AVG-1, AVG-2 and AVG-3 are handed to wanda, clint and steve
   - **THEN** the board says "Handed AVG-1 to wanda, AVG-2 to clint, and AVG-3 to steve. The board is planned again from here.", where a single move of AVG-1 says "AVG-1 is wanda's now."
 - **Scenario: A failure stops the rest**

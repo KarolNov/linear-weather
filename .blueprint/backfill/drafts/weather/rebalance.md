@@ -137,9 +137,9 @@ Each move SHALL give the giver's and taker's weather after it, and their load as
 
 ### Requirement: The board makes the moves in Linear
 
-The board's "Rebalancing \<team>" panel SHALL list the moves under "Now" and "Before the storm", with the latter grouped as "This week" and "Week \<n>". Each move SHALL have a "Hand over" button that reassigns that one issue in Linear at once, reading "Handing…" while it is in flight. "Make all of today's moves" SHALL ask "Make these \<n> moves in Linear?" (or "Make this move in Linear?") before making them one at a time, in order. A week's batch SHALL be offered only for the first week ahead, only once no moves are left for today, and only when that week has more than one move. A move that fails SHALL stop the rest, and the board SHALL then plan again from Linear as it stands. <!-- verify: A week with a single move ahead gets no batch button, only "Hand over". Is that what you want? -->
+The board's "Rebalancing \<team>" panel SHALL list the moves under "Now" and "Before the storm", with the latter grouped as "This week" and "Week \<n>". Each move SHALL have a "Hand over" button that reassigns that one issue in Linear at once, reading "Handing…" while it is in flight. "Make all of today's moves" SHALL ask "Make these \<n> moves in Linear?" (or "Make this move in Linear?") before making them one at a time, in order. A week's batch SHALL be offered only for the first week ahead, only once no moves are left for today, and only when that week has more than one move. A move that fails SHALL stop the rest, and the board SHALL then plan again from Linear as it stands.
 
-- **Scenario: Confirming a batch**
+- **Scenario: Confirming a batch** <!-- accepted -->
   - **GIVEN** today's plan has three moves
   - **WHEN** the PM presses "Make all of today's moves"
   - **THEN** the panel asks "Make these 3 moves in Linear?", lists each issue from giver to taker, and offers "Make them" and "Cancel"

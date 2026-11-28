@@ -2,11 +2,11 @@
   "mode": "file",
   "why": "the TypeScript helper failed (Node.js v24.22.2)",
   "files": {
-    "server/src/trusted-documents.ts": {"distance": 2, "via": ["server"], "hash": "81a7841f3555", "whole": true},
+    "server/src/trusted-documents.ts": {"distance": 2, "via": ["server"], "hash": "80f390ddd292", "whole": true},
     "web/src/board.ts": {"distance": 1, "via": [], "hash": "8007ab8be6e1", "whole": true},
-    "web/src/document-ids.ts": {"distance": 1, "via": [], "hash": "35b00305ef36", "whole": true},
+    "web/src/document-ids.ts": {"distance": 1, "via": [], "hash": "5005acf1991d", "whole": true},
     "web/src/document-text.ts": {"distance": 1, "via": [], "hash": "b947226bc84f", "whole": true},
-    "web/src/generated.ts": {"distance": 1, "via": [], "hash": "b0cda2d0be29", "whole": true},
+    "web/src/generated.ts": {"distance": 1, "via": [], "hash": "18c5b41ba2a1", "whole": true},
     "web/src/operations.ts": {"distance": 1, "via": [], "hash": "5eeaee511b03", "whole": true}
   },
   "symbols": [],

@@ -28,7 +28,7 @@ Without a session, `viewer` SHALL be null with no error, while any field that re
 
 ### Requirement: The team asked for, else a default
 
-`team(id)` SHALL be the team with that id when the viewer can see it; without an id, or with one the viewer can't see, it MUST be the first team the viewer is a member of, else the first team by name, and null only when the viewer can see no teams.
+`team(id, key)` SHALL be the team with that id, or else with that key (`OPS`, any case), when the viewer can see it; without either, or with one the viewer can't see, it MUST be the first team the viewer is a member of, else the first team by name, and null only when the viewer can see no teams.
 
 - **Scenario: Unknown id falls back to the default**
   - **GIVEN** the viewer is a member of S.H.I.E.L.D. Ops only, and can also see Avengers

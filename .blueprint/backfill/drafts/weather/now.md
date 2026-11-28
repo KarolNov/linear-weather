@@ -112,7 +112,7 @@ The team SHALL be storm when someone away holds urgent work, someone is in a sto
   - **GIVEN** in issues, Natasha holds 1 overdue Do issue, Tony 4 urgent and Bruce and Steve nothing (average 1.25)
   - **WHEN** the team's weather is read
   - **THEN** the reason is "Tony is in a storm; Natasha has overdue work"
-- **Scenario: Late beside rain**
+- **Scenario: Late beside rain** <!-- accepted -->
   - **GIVEN** counting points, Natasha holds an overdue Do issue at 1, and A, B and C hold 9, 7 and 7 (average 6)
   - **WHEN** the team's weather is read
   - **THEN** the team is storm with the reason "Natasha has overdue work; A is under rain"

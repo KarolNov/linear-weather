@@ -57,7 +57,7 @@ The browser chrome colour and the page background behind overscroll SHALL match 
 
 The sign-in page SHALL show a sunset sky, with twinkling stars and clouds lit from below, whatever any team's weather.
 
-- **Scenario: Sign-in ignores weather**
+- **Scenario: Sign-in ignores weather** <!-- accepted -->
   - **WHEN** a visitor opens the sign-in page
   - **THEN** they see the sunset sky with stars and every cloud, and no rain, lightning or mist
 

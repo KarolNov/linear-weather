@@ -10,7 +10,7 @@ Suggest reassignments, for today or for the weeks ahead, that clear rain and sto
 
 Rebalancing SHALL suggest moves, in the order to make them, only while someone present is under rain or in a storm by load. It SHALL stop once nobody is, or once no single move would help. Each issue SHALL be suggested at most once. When no metric is asked for, load SHALL be counted as the weather counts it (today) or as the forecast counts it (ahead).
 
-- **Scenario: Busiest hands to least busy until even**
+- **Scenario: Busiest hands to least busy until even** <!-- accepted -->
   - **GIVEN** Ana, Ben and Cy hold 6, 1 and 2 urgent issues (team average 3)
   - **WHEN** today's moves are planned in issues
   - **THEN** Ana hands Ben one issue, then Ben another, then Cy one, leaving 3, 3 and 3, all "cloudy", and no move has a week

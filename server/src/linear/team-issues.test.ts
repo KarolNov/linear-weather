@@ -1,9 +1,14 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { LinearClient } from "./client";
+import { fieldAt } from "./document-shape";
+import { CurrentCycleIssuesDocument, OpenBlockersDocument, OpenIssuesDocument } from "./generated";
 import {
+  activeCycleEndsOn,
   BLOCKERS_PAGE_SIZE,
   blocksOpenWork,
+  CYCLE_PAGE_SIZE,
   cycleLastDay,
+  fetchCurrentCycleIssues,
   fetchOpenBlockers,
   fetchOpenIssues,
   type OpenBlocker,
@@ -208,5 +213,82 @@ describe("cycleLastDay", () => {
   it("is the day of the cycle's last moment, in UTC", () => {
     expect(cycleLastDay("2026-11-28T00:00:00.000Z")).toBe("2026-11-27");
     expect(cycleLastDay("2026-11-28T05:00:00.000Z")).toBe("2026-11-28");
+  });
+});
+
+describe("what each query asks Linear for", () => {
+  const notDone = { type: { nin: ["completed", "canceled"] } };
+
+  // @scenario linear/team-issues: Done work is left out
+  it("leaves out completed and canceled issues in every query", () => {
+    for (const document of [OpenIssuesDocument, OpenBlockersDocument, CurrentCycleIssuesDocument]) {
+      expect(fieldAt(document, "issues").args.filter).toMatchObject({ state: notDone });
+    }
+  });
+
+  // @scenario linear/team-issues: Assignee carries their status
+  it("brings each open issue's assignee with their status and time zone", () => {
+    expect(fieldAt(OpenIssuesDocument, "issues.nodes.assignee").fields.toSorted()).toEqual(
+      [
+        "id",
+        "name",
+        "avatarUrl",
+        "statusEmoji",
+        "statusLabel",
+        "statusUntilAt",
+        "timezone",
+      ].toSorted(),
+    );
+  });
+
+  // @scenario linear/team-issues: Blockers carry what they block
+  it("brings each blocker's first 20 relations, with their type and the other issue's state", () => {
+    const relations = fieldAt(OpenBlockersDocument, "issues.nodes.relations");
+    expect(relations.args).toEqual({ first: 20 });
+    expect(relations.field("nodes").fields).toEqual(["type", "relatedIssue"]);
+    expect(relations.field("nodes.relatedIssue.state").fields).toEqual(["type"]);
+    expect(relations.field("pageInfo").fields).toEqual(["hasNextPage"]);
+    expect(fieldAt(OpenBlockersDocument, "issues").args.filter).toMatchObject({
+      hasBlockingRelations: { eq: true },
+    });
+  });
+});
+
+describe("fetchCurrentCycleIssues", () => {
+  // @scenario linear/team-issues: Only issues in a running cycle
+  it("asks only for issues in an active cycle, with their team and the cycle's end", async () => {
+    const issues = fieldAt(CurrentCycleIssuesDocument, "issues");
+    expect(issues.args.filter).toMatchObject({ cycle: { isActive: { eq: true } } });
+    expect(issues.field("nodes").fields).toEqual(["id", "team", "cycle"]);
+    expect(issues.field("nodes.team").fields).toEqual(["id"]);
+    expect(issues.field("nodes.cycle").fields).toEqual(["endsAt"]);
+
+    const inCycle = {
+      id: "issue-1",
+      team: { id: "team-1" },
+      cycle: { endsAt: "2026-11-28T00:00:00.000Z" },
+    };
+    const fetchMock = mockPages([{ nodes: [inCycle] }]);
+    expect(await fetchCurrentCycleIssues(new LinearClient("Bearer t"), ["team-1"])).toEqual([
+      inCycle,
+    ]);
+    expect(await sentVariables(fetchMock, 0)).toEqual({
+      teamIds: ["team-1"],
+      first: CYCLE_PAGE_SIZE,
+      after: null,
+    });
+  });
+});
+
+describe("activeCycleEndsOn", () => {
+  // @scenario linear/team-issues: Cycle not running
+  it("is null with no cycle, or a cycle that isn't running", () => {
+    expect(activeCycleEndsOn({ cycle: null })).toBeNull();
+    expect(
+      activeCycleEndsOn({ cycle: { isActive: false, endsAt: "2026-11-28T00:00:00.000Z" } }),
+    ).toBeNull();
+    expect(
+      activeCycleEndsOn({ cycle: { isActive: true, endsAt: "2026-11-28T00:00:00.000Z" } }),
+    ).toBe("2026-11-27");
   });
 });

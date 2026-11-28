@@ -471,12 +471,12 @@ describe("/auth/logout", () => {
   it("still signs out when Linear's revoke endpoint is down", async () => {
     const cookie = await signIn();
     vi.spyOn(console, "warn").mockImplementation(() => {});
-    const answer = linear.fetchMock.getMockImplementation();
+    const answer = linear.fetchMock.getMockImplementation() as typeof fetch;
     linear.fetchMock.mockImplementation(async (input, init) => {
       if (new Request(input, init).url.endsWith("/oauth/revoke")) {
         throw new TypeError("fetch failed");
       }
-      return answer!(input, init);
+      return answer(input, init);
     });
 
     const res = await app.request(

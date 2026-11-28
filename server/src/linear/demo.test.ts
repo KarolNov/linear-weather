@@ -3,9 +3,11 @@ import { lastDay } from "../domain/away-status";
 import { addDays, becomesUrgentOn, classify, DEFAULT_RULES } from "../domain/quadrant";
 import { DEMO_OPS_TEAM, DEMO_TEAM, DEMO_VIEWER, DemoLinear, demoIssues, inMemory } from "./demo";
 import {
+  CurrentCycleIssuesDocument,
   OpenIssuesDocument,
   type OpenIssuesQuery,
   ReassignIssueDocument,
+  TeamsDocument,
   TeamsMembersDocument,
   ViewerDocument,
 } from "./generated";
@@ -122,6 +124,30 @@ describe("DemoLinear", () => {
         assigneeId: "demo-user-phil",
       }),
     ).rejects.toThrow("Entity not found: User");
+  });
+
+  // @scenario linear/demo: Fury is on no team, so the board opens on the first
+  it("lists the Avengers then S.H.I.E.L.D. Ops, with Fury on neither", async () => {
+    const { teams, viewer } = await demo.request(TeamsDocument);
+    expect(teams.nodes.map(({ name }) => name)).toEqual(["Avengers", "S.H.I.E.L.D. Ops"]);
+    expect(viewer.teams.nodes).toEqual([]);
+  });
+
+  // @scenario linear/demo: The current cycle's issues
+  it("puts seven issues in a current cycle that ends 10 days from today", async () => {
+    const { issues: inCycle } = await demo.request(CurrentCycleIssuesDocument, {
+      teamIds: [DEMO_TEAM.id, DEMO_OPS_TEAM.id],
+      first: 250,
+      after: null,
+    });
+    const identifiers = [...issues, ...demoIssues(TODAY, DEMO_OPS_TEAM.id)];
+    const identifierOf = (id: string) => identifiers.find((i) => i.id === id)?.identifier;
+    expect(inCycle.nodes.map(({ id }) => identifierOf(id)).toSorted()).toEqual(
+      ["AVG-1", "AVG-2", "AVG-4", "AVG-16", "AVG-34", "AVG-43", "OPS-6"].toSorted(),
+    );
+    for (const { cycle } of inCycle.nodes) {
+      expect(cycle?.endsAt).toBe(`${addDays(TODAY, 10)}T00:00:00.000Z`);
+    }
   });
 
   // @scenario linear/demo: Signed in as Nick Fury

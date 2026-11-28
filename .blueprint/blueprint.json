@@ -206,10 +206,10 @@
         "server/src/index*"
       ],
       "anchorsFiles": {
-        "server/src/index.test.ts": "ffffb8e5d843",
+        "server/src/index.test.ts": "d2ee4c8e2854",
         "server/src/index.ts": "0c70a6ebdf77"
       },
-      "syncedCommit": "568e39721f9b06c4ca840614722b54a20b0b32f4"
+      "syncedCommit": "129c31c6f0305338a9601eaeee6828717e5f79ca"
     },
     "api/query-limits": {
       "ref": "https://app.notion.com/p/42643cce21f281e28180c4a0936ca031",
@@ -230,10 +230,10 @@
         "server/src/schema*"
       ],
       "anchorsFiles": {
-        "server/src/schema.test.ts": "2734448e1693",
+        "server/src/schema.test.ts": "487e56a85a48",
         "server/src/schema.ts": "67da63714d8a"
       },
-      "syncedCommit": "568e39721f9b06c4ca840614722b54a20b0b32f4"
+      "syncedCommit": "129c31c6f0305338a9601eaeee6828717e5f79ca"
     },
     "api/sign-in": {
       "ref": "https://app.notion.com/p/42643cce21f281ebb08ac5cf379650e0",
@@ -244,12 +244,12 @@
         "server/src/session.ts"
       ],
       "anchorsFiles": {
-        "server/src/auth.test.ts": "260219a16ced",
+        "server/src/auth.test.ts": "8496723aac8c",
         "server/src/auth.ts": "0b631c54158b",
         "server/src/linear-oauth.ts": "1e0e57469783",
         "server/src/session.ts": "369e113a6f07"
       },
-      "syncedCommit": "568e39721f9b06c4ca840614722b54a20b0b32f4"
+      "syncedCommit": "129c31c6f0305338a9601eaeee6828717e5f79ca"
     },
     "api/trusted-documents": {
       "ref": "https://app.notion.com/p/42643cce21f28139bf02d8cd00c4b372",

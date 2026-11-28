@@ -88,7 +88,7 @@ The rain SHALL be fetched and start falling only once the board's sky is rain or
 
 Under the reduced-motion preference the board's sky SHALL show no rain or lightning, MUST NOT fetch the rain, and SHALL stop rain already falling; clouds, mist and sunlight hold still.
 
-- **Scenario: Reduced motion turned on mid-rain**
+- **Scenario: Reduced motion turned on mid-rain** <!-- accepted -->
   - **GIVEN** rain is falling on the board
   - **WHEN** the viewer turns on reduced motion
   - **THEN** the rain stops and the sky stays grey, with clouds, mist and sunlight held where they are

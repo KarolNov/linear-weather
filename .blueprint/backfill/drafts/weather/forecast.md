@@ -18,7 +18,7 @@ A forecast SHALL cover a whole number of weeks from 1 to 12, and MUST refuse any
 
 Each forecast week SHALL run 7 days, the first starting today and each next one starting 7 days after the one before, whatever weekday today is; each week's weather is read as of its last day.
 
-- **Scenario: Three weeks from a Sunday**
+- **Scenario: Three weeks from a Sunday** <!-- accepted -->
   - **GIVEN** today is Oct 18, 2026
   - **WHEN** a 3-week forecast is made
   - **THEN** its weeks run Oct 18–24, Oct 25–31 and Nov 1–7

@@ -32,7 +32,12 @@
         "server/src/domain/capacity*"
       ],
       "existing": false,
-      "ref": null
+      "ref": null,
+      "review": {
+        "accepted": 1,
+        "amended": 0,
+        "rejected": 0
+      }
     },
     "weather/forecast": {
       "purpose": "The weather week by week ahead (1 to 12 weeks) as dated issues turn urgent: hand placements stay put, work leaves the load once due, undated work is fog, time off lowers a week's capacity.",

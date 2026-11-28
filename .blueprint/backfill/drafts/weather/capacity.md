@@ -10,7 +10,7 @@ How much of a full-time week someone works. A capacity sent by a client is check
 
 A person SHALL work full time (a capacity of 1) until a capacity is set for them, and their capacity MUST be the same on every team they are on.
 
-- **Scenario: Nobody set means full time**
+- **Scenario: Nobody set means full time** <!-- accepted -->
   - **GIVEN** no capacity was ever set for a person
   - **WHEN** their capacity is read
   - **THEN** it is 1, and the board shows "Full time" next to their open issue count

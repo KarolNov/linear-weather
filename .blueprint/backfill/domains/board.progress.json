@@ -100,7 +100,8 @@
         "accepted": 10,
         "amended": 3,
         "rejected": 0
-      }
+      },
+      "ref": "https://app.notion.com/p/42643cce21f281d99d15df96bd2e1219"
     },
     "board/changes": {
       "purpose": "Saving changes from the board: each mutation sent one at a time as a trusted document and redrawn from the team board it answers with, saved-but-unreadable told apart from failure, a run of moves stopping at the first failure and planning again, and other teams' boards dropped after a change to a person",
@@ -111,7 +112,7 @@
         "web/src/document-id.ts"
       ],
       "review": {
-        "accepted": 1,
+        "accepted": 3,
         "amended": 0,
         "rejected": 0
       }

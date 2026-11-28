@@ -13,10 +13,10 @@ The board SHALL send each change as a POST with a JSON body holding only the ope
 - **Scenario: Only an id and variables go to the server** <!-- accepted -->
   - **WHEN** the PM saves a team's rules
   - **THEN** one POST reaches `/graphql` whose JSON body has exactly the keys `documentId` and `variables`, and the id names the rules update
-- **Scenario: The demo's changes go to the demo endpoint**
+- **Scenario: The demo's changes go to the demo endpoint** <!-- accepted -->
   - **WHEN** the same change is saved once on the demo and once signed in
   - **THEN** the first goes to `/graphql?demo=true` and the second to `/graphql`
-- **Scenario: A reassignment names the issue and the person**
+- **Scenario: A reassignment names the issue and the person** <!-- accepted -->
   - **WHEN** the PM hands issue "i-1" to "u-wanda"
   - **THEN** the request's variables are `{ issueId: "i-1", userId: "u-wanda" }`, where placing it in Drop sends `{ issueId: "i-1", quadrant: "DROP" }` and handing a placed issue back to the rules sends only `{ issueId }` with the clear-override operation
 

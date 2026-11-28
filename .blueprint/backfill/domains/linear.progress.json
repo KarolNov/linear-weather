@@ -54,7 +54,12 @@
         "server/src/linear/teams.graphql",
         "server/src/linear/viewer.graphql",
         "server/src/linear/issue.graphql"
-      ]
+      ],
+      "review": {
+        "accepted": 9,
+        "amended": 0,
+        "rejected": 0
+      }
     },
     "linear/reassign": {
       "purpose": "Hand an issue to someone else in Linear and read its team afresh for the rest of the request",

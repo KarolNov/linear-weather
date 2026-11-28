@@ -10,7 +10,7 @@ Linear as one request sees it: the viewer, their teams and default team, each te
 
 The workspace SHALL give the signed-in viewer's id, name, avatar and organization (name and URL key), asking Linear for them at most once per request however many times they are read.
 
-- **Scenario: Viewer read twice, asked once**
+- **Scenario: Viewer read twice, asked once** <!-- accepted -->
   - **WHEN** the viewer is read twice in one request
   - **THEN** Linear sees one viewer query and both reads get the same viewer
 
@@ -18,35 +18,35 @@ The workspace SHALL give the signed-in viewer's id, name, avatar and organizatio
 
 The workspace SHALL list every team the viewer can see, sorted by name, from one query per request, and the board's team MUST be the one asked for when the viewer can see it, else the first by name the viewer is on, else the first by name, and none when there are no teams.
 
-- **Scenario: Teams sorted by name**
+- **Scenario: Teams sorted by name** <!-- accepted -->
   - **GIVEN** the demo workspace with teams "S.H.I.E.L.D. Ops" and "Avengers"
   - **WHEN** the teams are listed
   - **THEN** they read "Avengers", "S.H.I.E.L.D. Ops", and with no team asked for the board's team is Avengers
-- **Scenario: Asked-for team is used**
+- **Scenario: Asked-for team is used** <!-- accepted -->
   - **WHEN** the S.H.I.E.L.D. Ops team is asked for by id
   - **THEN** the board's team is S.H.I.E.L.D. Ops
-- **Scenario: Unknown team falls back to the default**
+- **Scenario: Unknown team falls back to the default** <!-- accepted -->
   - **WHEN** a team id the viewer can't see is asked for
   - **THEN** the board's team is the default, as if none had been asked for
-- **Scenario: Default prefers a team the viewer is on**
+- **Scenario: Default prefers a team the viewer is on** <!-- accepted -->
   - **GIVEN** teams Accounts and Engineering, and the viewer is only on Engineering
   - **WHEN** no team is asked for
   - **THEN** the board's team is Engineering, not Accounts
-- **Scenario: No teams**
+- **Scenario: No teams** <!-- accepted -->
   - **WHEN** the workspace has no teams
   - **THEN** there is no board team
-- **Scenario: One page of teams**
+- **Scenario: One page of teams** <!-- accepted -->
   - **WHEN** the teams are listed
-  - **THEN** Linear is asked for at most 250 teams, and at most 250 of the teams the viewer is on <!-- verify: a workspace with more than 250 teams silently shows only the first 250; acceptable? -->
+  - **THEN** Linear is asked for at most 250 teams, and at most 250 of the teams the viewer is on
 
 ### Requirement: Team work fetched once per request
 
 A team's work (its people, their open issues, and the open issues by assignee with unassigned ones together) SHALL be fetched from Linear at most once per request per team, however many places read it, until the team's work is forgotten.
 
-- **Scenario: Many reads, one fetch**
+- **Scenario: Many reads, one fetch** <!-- accepted -->
   - **WHEN** one request reads the team, its work twice and the team list
   - **THEN** Linear sees exactly one teams query, one members query and one open-issues query
-- **Scenario: Unassigned issues grouped together**
+- **Scenario: Unassigned issues grouped together** <!-- accepted -->
   - **GIVEN** a team has open issues with no assignee
   - **WHEN** its work is read
   - **THEN** those issues are grouped under no one, apart from every person's issues

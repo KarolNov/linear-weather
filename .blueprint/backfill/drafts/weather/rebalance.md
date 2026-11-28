@@ -47,7 +47,7 @@ Givers and takers SHALL be ranked by load per full-time week, and a giver is ove
   - **GIVEN** Ana holds 6 urgent issues, Ben works half time with none, and Cy holds 3
   - **WHEN** today's moves are planned in issues
   - **THEN** Ana hands Ben 2 issues, where with Ben full time 3 moves would be suggested
-- **Scenario: Next busiest gives when the busiest can't**
+- **Scenario: Next busiest gives when the busiest can't** <!-- accepted -->
   - **GIVEN** Ana's 5 urgent issues are all overdue, Ben holds 4 not overdue, and Cy and Dee hold none
   - **WHEN** today's moves are planned in issues
   - **THEN** Ben hands one issue to Cy, then one to Dee

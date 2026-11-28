@@ -104,7 +104,8 @@
       "anchorsFiles": {
         "server/src/domain/backlog.ts": "c19f0e7bf731"
       },
-      "syncedCommit": "4b403fe05240180be563c0fc6e63f93ac1362ae3"
+      "syncedCommit": "4b403fe05240180be563c0fc6e63f93ac1362ae3",
+      "tags": 8
     }
   },
   "glue": [

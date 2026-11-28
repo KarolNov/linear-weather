@@ -454,6 +454,8 @@ describe("stored rules and overrides", () => {
     expect(tonyOf(board)?.counts).toEqual({ do: 0, schedule: 4, delegate: 2, drop: 7 });
   });
 
+  // @scenario sorting/backlog-rot: Unassigned issues count
+  // @scenario sorting/backlog-rot: Lowering the alert raises the flag
   it("flags backlog rot across the team, its unassigned issues included", async () => {
     type Rot = {
       team: {

@@ -72,7 +72,7 @@ The rain SHALL be fetched and start falling only once the board's sky is rain or
   - **GIVEN** rain is falling
   - **WHEN** the sky turns dry
   - **THEN** the rain keeps falling while its layer fades out over about 1.6 seconds, then stops and leaves nothing drawn
-- **Scenario: Turning wet again keeps the same rain**
+- **Scenario: Turning wet again keeps the same rain** <!-- accepted -->
   - **GIVEN** rain is fading out after the sky turned dry
   - **WHEN** the sky turns to storm before the fade ends
   - **THEN** the same rain carries on and builds to a storm, with new drops falling in from above rather than appearing at once

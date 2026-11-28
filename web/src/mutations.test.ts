@@ -452,6 +452,7 @@ describe("applying moves", () => {
     });
 
     // @scenario weather/rebalance: Batch succeeds
+    // @scenario board/shell: Several hand-overs made
     it("lists every move made, and that the board is planned again", () => {
       expect(describeMoves(moves, { moved: moves, failed: null, team: null })).toEqual({
         status:

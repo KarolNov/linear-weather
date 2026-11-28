@@ -201,6 +201,7 @@ describe("web worker", () => {
     expect(page).toContain('<link rel="stylesheet"');
   });
 
+  // @scenario board/shell: Signed in to a real workspace
   it("shows who is signed in, asking the server with the browser's cookie", async () => {
     const { bindings, fetch } = serverReturning({
       name: "Ada Lovelace",
@@ -216,6 +217,7 @@ describe("web worker", () => {
     expect(fetch.mock.calls[0]?.[0].headers.get("cookie")).toBe("lw_session=abc");
   });
 
+  // @scenario board/shell: Leaving the demo
   it("shows the demo workspace on ?demo=true, with a way out instead of signing out", async () => {
     const { bindings, fetch } = serverReturning({
       name: "Nick Fury",
@@ -292,6 +294,7 @@ describe("web worker", () => {
   });
 
   // @scenario weather/sky: First load matches the team's sky
+  // @scenario board/shell: A team in a storm
   it("shows the team's weather and why, and lets it set the sky and the browser's chrome", async () => {
     const { bindings } = serverReturning(fury);
     const page = await (await app.request("/", {}, bindings)).text();
@@ -301,6 +304,7 @@ describe("web worker", () => {
     expect(page).toContain('<meta name="theme-color" content="#2a2843" />');
   });
 
+  // @scenario board/shell: Backlog rotting
   it("flags backlog rot in the header only past the team's alert", async () => {
     const reason = "12 of 20 open issues (60%) are in Drop, over the team's 40% alert";
     const rotting = { ...defaultTeam, backlogRot: { rotting: true, reason } };
@@ -356,6 +360,7 @@ describe("web worker", () => {
     );
   });
 
+  // @scenario board/shell: Moves waiting
   it("offers rebalancing, counting the moves it would suggest", async () => {
     const { bindings } = serverReturning(fury);
     const page = await (await app.request("/", {}, bindings)).text();
@@ -577,6 +582,7 @@ describe("web worker", () => {
     expect(page).not.toContain("Unassigned");
   });
 
+  // @scenario board/shell: Rate limited with a reset time
   it("explains a spent rate limit instead of showing an empty board", async () => {
     const { bindings } = serverReturning(fury, () =>
       Response.json({
@@ -595,6 +601,7 @@ describe("web worker", () => {
     expect(page).toContain("after 16:30 UTC");
   });
 
+  // @scenario board/shell: Linear didn't answer
   it("says Linear didn't answer when the board fails to load", async () => {
     const { bindings } = serverReturning(fury, () =>
       Response.json({

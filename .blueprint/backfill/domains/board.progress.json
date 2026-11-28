@@ -3,7 +3,7 @@
   "passes": {
     "2": "done",
     "3": "done",
-    "4": "pending",
+    "4": "in-progress",
     "5": "pending"
   },
   "capabilities": {
@@ -87,7 +87,8 @@
         "web/src/board.graphql": "73299d2a1b72",
         "web/src/board.ts": "8007ab8be6e1"
       },
-      "syncedCommit": "b65a4d4bc70da4ccaef3a8822e8fcfdcae8fc448"
+      "syncedCommit": "b65a4d4bc70da4ccaef3a8822e8fcfdcae8fc448",
+      "tags": 18
     },
     "board/team-picker": {
       "purpose": "A menu of the viewer's teams as shareable /?team= links that keep the demo, open before hydration, closed by clicking outside, tabbing out or Escape (which hands focus back)",

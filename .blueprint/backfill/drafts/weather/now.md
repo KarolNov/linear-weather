@@ -14,7 +14,7 @@ A person's urgent load SHALL be what they hold in Do and Delegate only, counted 
   - **GIVEN** someone holds a Do issue estimated at 3, a Delegate issue at 5 and a Schedule issue at 3
   - **WHEN** their urgent load is read
   - **THEN** it is 8 in points and 2 in issues
-- **Scenario: One unestimated urgent issue switches the team to issues**
+- **Scenario: One unestimated urgent issue switches the team to issues** <!-- accepted -->
   - **GIVEN** one person's Do issue is estimated at 3 and another's Do issue has no estimate
   - **WHEN** the team's metric is chosen
   - **THEN** load is counted in issues, while estimates missing only on Schedule or Drop work leave points in play

@@ -59,10 +59,10 @@ The demo SHALL answer the board's queries in Linear's shapes, for the teams aske
 - **Scenario: Paged like Linear** <!-- accepted -->
   - **WHEN** the Avengers' open issues are read 20 at a time
   - **THEN** the pages hold 20, 20 and 7 issues, the last page has no next page, and together they are the team's issues in order
-- **Scenario: Unknown teams are left out**
+- **Scenario: Unknown teams are left out** <!-- accepted -->
   - **WHEN** members are read for S.H.I.E.L.D. Ops and a team the demo doesn't have
   - **THEN** only S.H.I.E.L.D. Ops comes back, and open issues for an unknown team are none
-- **Scenario: A cursor it didn't issue**
+- **Scenario: A cursor it didn't issue** <!-- accepted -->
   - **WHEN** open issues are asked for after the cursor "abc"
   - **THEN** the request fails with "Not a demo cursor"
 
@@ -70,11 +70,11 @@ The demo SHALL answer the board's queries in Linear's shapes, for the teams aske
 
 The demo MUST hand an issue only to a member of the issue's team, failing as Linear does with "Entity not found: Issue" for an unknown issue and "Entity not found: User" for anyone else, and SHALL answer with the issue as it now stands; handing an issue back to whoever the demo gives it to forgets the handover.
 
-- **Scenario: Handed over and back**
+- **Scenario: Handed over and back** <!-- accepted -->
   - **GIVEN** AVG-10 is Tony's
   - **WHEN** a visitor hands it to Wanda, then back to Tony
   - **THEN** the first answer shows Wanda holding it and the handover is kept; after the second, Tony holds it and nothing is kept
-- **Scenario: Not to someone off the team**
+- **Scenario: Not to someone off the team** <!-- accepted -->
   - **WHEN** a visitor hands AVG-10 to Phil Coulson
   - **THEN** it fails with "Entity not found: User" and AVG-10 stays Tony's
 
@@ -82,29 +82,29 @@ The demo MUST hand an issue only to a member of the issue's team, failing as Lin
 
 The demo MUST NOT keep a visitor's changes anywhere shared: their team rules (including away statuses, the Drop alert, and whether blockers count as important or the current cycle as urgent), hand placements, handovers, part-time capacities and time off SHALL be kept only in their own `lw_demo` cookie, lasting a year. Values that equal the defaults (default rules, full time, an issue handed back) are not kept.
 
-- **Scenario: Read back what was saved**
+- **Scenario: Read back what was saved** <!-- accepted -->
   - **GIVEN** a visitor saves stricter Avengers rules, places AVG-1 in Drop, places AVG-2 in Do and clears it, hands AVG-10 to Wanda, sets Tony to 50%, and books time off for Tony
   - **WHEN** their next request reads the cookie
   - **THEN** the Avengers have those rules and Ops the defaults, AVG-1 is in Drop and AVG-2 has no placement, AVG-10 is Wanda's, Tony is at 50%, and his time off is there
-- **Scenario: Back to the defaults keeps nothing**
+- **Scenario: Back to the defaults keeps nothing** <!-- accepted -->
   - **WHEN** a visitor sets their rules back to the defaults, Maria back to full time and their only time off is removed
   - **THEN** the cookie holds nothing saved
-- **Scenario: Two visitors don't see each other's changes**
+- **Scenario: Two visitors don't see each other's changes** <!-- accepted -->
   - **GIVEN** one visitor places an issue in Drop
   - **WHEN** another visitor, without that cookie, opens the demo
   - **THEN** the issue is where the rules put it
-- **Scenario: Cookie only when something changed**
+- **Scenario: Cookie only when something changed** <!-- accepted -->
   - **WHEN** a request changes nothing (only reads, hands back an issue never handed over, clears a placement never made, sets someone already full time to full time)
-  - **THEN** the response sets no cookie; when it does change something, the response sets the cookie again for another year <!-- verify: the cookie's year is renewed only by a change, so a visitor who only looks loses their demo a year after their last change, not their last visit; is that intended? -->
+  - **THEN** the response sets no cookie; when it does change something, the response sets the cookie again for another year
 
 ### Requirement: The cookie always fits and degrades in part
 
 The demo MUST keep the saved cookie within a browser's 4096 bytes a cookie, so that even the whole demo changed (every issue placed and handed over, both teams' rules at their limits, everyone part time with 8 stretches of 31 days off) is kept. Away statuses SHALL take whatever room is left, each team keeping as many of its list, from the start, as fit; everything else is kept whole. Time off longer than 31 days, or beyond 8 upcoming stretches a person, is not kept.
 
-- **Scenario: The whole demo fits**
+- **Scenario: The whole demo fits** <!-- accepted -->
   - **GIVEN** every issue on both teams is placed and handed to Natasha, both teams' rules use the longest urgency window and 10 away statuses of 40 characters in 4-byte emoji, and everyone is at 33% with 8 stretches of 31 days off
   - **WHEN** the cookie is set
-  - **THEN** it is at most 4096 bytes, and every rule and placement reads back, with only away statuses kept in part <!-- verify: away statuses that don't fit are dropped without telling the visitor; should the board say so? -->
+  - **THEN** it is at most 4096 bytes, and every rule and placement reads back, with only away statuses kept in part
 - **Scenario: Away statuses with any characters**
   - **WHEN** Ops saves away statuses "🌴" and "Out.of~office!"
   - **THEN** both read back exactly

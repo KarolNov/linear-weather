@@ -104,7 +104,7 @@ The forecast's moves SHALL start from the board as today's moves leave it. They 
   - **GIVEN** Ana holds 4 issues due Dec 10 (urgent in week 6), Ben none and Cy one
   - **WHEN** the forecast's moves are planned over 4 weeks, and then over 6
   - **THEN** over 4 weeks nothing moves, and over 6 the first move is in week 6
-- **Scenario: Starts after today's moves**
+- **Scenario: Starts after today's moves** <!-- accepted -->
   - **GIVEN** Ana holds 4 urgent issues due Oct 31, Ben 3 due Nov 5 (urgent in week 1), and Cy and Dee none
   - **WHEN** today's moves are planned, and then the forecast's
   - **THEN** today Ana hands one each to Ben, Cy and Dee, and in week 1 Ben hands one to Ana and one to Cy

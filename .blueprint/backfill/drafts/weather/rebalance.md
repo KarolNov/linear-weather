@@ -14,7 +14,7 @@ Rebalancing SHALL suggest moves, in the order to make them, only while someone p
   - **GIVEN** Ana, Ben and Cy hold 6, 1 and 2 urgent issues (team average 3)
   - **WHEN** today's moves are planned in issues
   - **THEN** Ana hands Ben one issue, then Ben another, then Cy one, leaving 3, 3 and 3, all "cloudy", and no move has a week
-- **Scenario: Nobody overloaded, nothing to move**
+- **Scenario: Nobody overloaded, nothing to move** <!-- accepted -->
   - **WHEN** Ana holds 2 urgent issues and Ben 1
   - **THEN** no move is suggested
 - **Scenario: A move that only swaps who is overloaded is not made**

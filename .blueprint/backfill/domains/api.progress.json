@@ -31,7 +31,12 @@
         "server/src/auth*",
         "server/src/linear-oauth.ts",
         "server/src/session.ts"
-      ]
+      ],
+      "review": {
+        "accepted": 20,
+        "amended": 0,
+        "rejected": 0
+      }
     },
     "api/schema": {
       "purpose": "The GraphQL contract the board relies on: its queries, the team update subscription, and mutations that answer with success or a typed failure",

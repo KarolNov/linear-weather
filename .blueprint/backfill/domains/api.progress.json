@@ -51,7 +51,12 @@
       "purpose": "The GraphQL contract the board relies on: its queries, the team update subscription, and mutations that answer with success or a typed failure",
       "anchors": [
         "server/src/schema*"
-      ]
+      ],
+      "review": {
+        "accepted": 24,
+        "amended": 0,
+        "rejected": 0
+      }
     },
     "api/trusted-documents": {
       "purpose": "Off localhost, run only the board's own operations, sent by documentId, and refuse any other query",

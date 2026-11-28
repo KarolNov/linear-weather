@@ -56,7 +56,7 @@ Givers and takers SHALL be ranked by load per full-time week, and a giver is ove
 
 Overdue issues SHALL stay with whoever holds them, unless that person is away. Nobody with an overdue issue SHALL be handed work, and a person who takes an overdue issue counts as running late from then on.
 
-- **Scenario: Overdue stays and the late are skipped**
+- **Scenario: Overdue stays and the late are skipped** <!-- accepted -->
   - **GIVEN** Ana holds one overdue issue and 4 urgent ones, Ben holds one overdue issue, and Cy holds one urgent issue
   - **WHEN** today's moves are planned in issues
   - **THEN** every move goes from Ana to Cy, none moves Ana's overdue issue, and Ana stays in "storm" after each

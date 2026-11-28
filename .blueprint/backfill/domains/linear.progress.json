@@ -135,7 +135,12 @@
         "server/src/linear/demo.ts",
         "server/src/db/demo-store.ts",
         "server/src/db/demo-cookie.ts"
-      ]
+      ],
+      "review": {
+        "accepted": 9,
+        "amended": 0,
+        "rejected": 0
+      }
     }
   },
   "glue": [

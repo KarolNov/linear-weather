@@ -10,13 +10,13 @@ A mocked Linear workspace that answers the same queries as Linear, with each vis
 
 The demo SHALL present a workspace "S.H.I.E.L.D." signed in as Nick Fury, with two teams: "Avengers" (AVG; Tony Stark, Steve Rogers, Natasha Romanoff, Bruce Banner, Thor Odinson, Clint Barton, Wanda Maximoff) and "S.H.I.E.L.D. Ops" (OPS; Phil Coulson, Maria Hill, Melinda May, Natasha Romanoff), all in New York's time zone.
 
-- **Scenario: Signed in as Nick Fury**
+- **Scenario: Signed in as Nick Fury** <!-- accepted -->
   - **WHEN** the board asks who is signed in
   - **THEN** it is Nick Fury of the S.H.I.E.L.D. workspace
-- **Scenario: Fury is on no team, so the board opens on the first**
+- **Scenario: Fury is on no team, so the board opens on the first** <!-- accepted -->
   - **WHEN** the board lists the teams and the viewer's own teams
   - **THEN** it gets Avengers then S.H.I.E.L.D. Ops, and the viewer belongs to none
-- **Scenario: Wanda has an empty plate**
+- **Scenario: Wanda has an empty plate** <!-- accepted -->
   - **WHEN** the Avengers' open issues are read
   - **THEN** none is Wanda's, though she is a member
 
@@ -24,7 +24,7 @@ The demo SHALL present a workspace "S.H.I.E.L.D." signed in as Nick Fury, with t
 
 The demo MUST give the same issues every time for the same day, with due dates counted from today (the current UTC date, read on every request) and nothing random, so each issue lands in the same quadrant whatever the day.
 
-- **Scenario: Tomorrow shifts every due date by a day**
+- **Scenario: Tomorrow shifts every due date by a day** <!-- accepted -->
   - **GIVEN** the Avengers' issues read today
   - **WHEN** they are read tomorrow
   - **THEN** every due date is one day later, undated issues stay undated, and every issue's quadrant under the default rules is unchanged
@@ -33,7 +33,7 @@ The demo MUST give the same issues every time for the same day, with due dates c
 
 With the default rules, the demo's issues SHALL show what a demo-giver walks through: Tony overloaded with 11 urgent issues, two due today and none overdue; Steve with 2 urgent, Natasha 4, Bruce 6, Clint 1; Thor's 7 undated issues as fog; every quadrant and every priority present; some issues unestimated and some unassigned; and the only overdue issue unassigned, so rebalancing can clear every storm. On Ops, Phil is in a storm today that one handover clears.
 
-- **Scenario: Avengers' loads**
+- **Scenario: Avengers' loads** <!-- accepted -->
   - **WHEN** the Avengers' 47 open issues are read with the default rules
   - **THEN** Tony has 11 urgent and none overdue, Steve 2, Natasha 4, Bruce 6, Clint 1, Thor 0 urgent with 7 undated, and Do, Schedule, Delegate and Drop all appear
 
@@ -41,14 +41,14 @@ With the default rules, the demo's issues SHALL show what a demo-giver walks thr
 
 The demo SHALL stage relations, a current cycle and statuses that change nothing until a team opts in by its rules: Bruce's lab door blocks his Hulk containment protocol, Thor's coffee machine blocks Bruce's calming tea, and Tony's blueberries block only finished work; seven issues are in a current cycle that ends 10 days from today; Clint is "🌴 On vacation" until the end of the day after tomorrow in New York, and Maria is "🎧 Heads down" with no end.
 
-- **Scenario: Blockers move only when a team counts them**
+- **Scenario: Blockers move only when a team counts them** <!-- accepted -->
   - **GIVEN** a team counts blockers as important
   - **WHEN** the Avengers' board is read
   - **THEN** the lab door moves from Delegate to Do and the coffee machine from Drop to Schedule, while the blueberries stay in Delegate
-- **Scenario: The current cycle's issues**
+- **Scenario: The current cycle's issues** <!-- accepted -->
   - **WHEN** the teams' current-cycle issues are read
   - **THEN** they are AVG-1, AVG-2, AVG-4, AVG-16, AVG-34, AVG-43 and OPS-6, each with a cycle ending at midnight UTC 10 days after today
-- **Scenario: Clint's vacation ends the day after tomorrow**
+- **Scenario: Clint's vacation ends the day after tomorrow** <!-- accepted -->
   - **WHEN** Clint is read on 2026-10-18
   - **THEN** his status is "🌴 On vacation" and its last day in his time zone is 2026-10-20, while Maria's "🎧 Heads down" has no end time
 
@@ -56,7 +56,7 @@ The demo SHALL stage relations, a current cycle and statuses that change nothing
 
 The demo SHALL answer the board's queries in Linear's shapes, for the teams asked about only: the viewer, the teams, teams' members with their statuses, open issues paged by a cursor, issues with blocking relations, current-cycle issues, and an issue by id with its team, relations and cycle. Teams it doesn't know are left out, and a query it doesn't know is an error.
 
-- **Scenario: Paged like Linear**
+- **Scenario: Paged like Linear** <!-- accepted -->
   - **WHEN** the Avengers' open issues are read 20 at a time
   - **THEN** the pages hold 20, 20 and 7 issues, the last page has no next page, and together they are the team's issues in order
 - **Scenario: Unknown teams are left out**

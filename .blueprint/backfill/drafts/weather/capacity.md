@@ -14,10 +14,10 @@ A person SHALL work full time (a capacity of 1) until a capacity is set for them
   - **GIVEN** no capacity was ever set for a person
   - **WHEN** their capacity is read
   - **THEN** it is 1, and the board shows "Full time" next to their open issue count
-- **Scenario: One capacity across teams**
+- **Scenario: One capacity across teams** <!-- accepted -->
   - **GIVEN** a person is on two teams
   - **WHEN** their capacity is set to 0.6 on one team's board
-  - **THEN** both teams read 0.6 for them, and both teams' weather follows <!-- verify: should capacity stay workspace-wide per person, or become per team? -->
+  - **THEN** both teams read 0.6 for them, and both teams' weather follows
 
 ### Requirement: Accepted capacities
 

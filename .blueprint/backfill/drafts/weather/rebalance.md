@@ -26,7 +26,7 @@ Rebalancing SHALL suggest moves, in the order to make them, only while someone p
 
 Of the giver's movable issues, the move SHALL hand over the one that best evens out giver and taker for their capacities. With both full time, that is the one that leaves them closest. On a tie it SHALL prefer an issue that isn't important, then the lowest priority.
 
-- **Scenario: Halving the gap in points**
+- **Scenario: Halving the gap in points** <!-- accepted -->
   - **GIVEN** Ana holds urgent issues of 1, 5 and 8 points, Ben 2 and Cy 4
   - **WHEN** today's moves are planned in points
   - **THEN** the first move hands Ana's 5-point issue to Ben, leaving them at 9 and 7

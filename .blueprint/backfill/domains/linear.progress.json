@@ -113,7 +113,12 @@
         "server/src/live.ts",
         "web/src/live.ts",
         "web/src/live.graphql"
-      ]
+      ],
+      "review": {
+        "accepted": 9,
+        "amended": 0,
+        "rejected": 0
+      }
     },
     "linear/demo": {
       "purpose": "A mocked Linear workspace that answers the same queries as Linear, with each visitor's changes kept in their own cookie",

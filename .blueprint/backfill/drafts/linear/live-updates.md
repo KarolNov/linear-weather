@@ -10,11 +10,11 @@ Keep an open board current: re-send the team's board when it changes in Linear o
 
 A change announced for a team SHALL reach every board currently listening on that team, and no board listening on another team or no longer listening.
 
-- **Scenario: Boards on the team hear the change**
+- **Scenario: Boards on the team hear the change** <!-- accepted -->
   - **GIVEN** two boards are open on team A and one on team B
   - **WHEN** team A is announced as changed
   - **THEN** both team A boards hear it and the team B board does not
-- **Scenario: Stopped listener hears nothing**
+- **Scenario: Stopped listener hears nothing** <!-- accepted -->
   - **GIVEN** a board stopped listening on team A
   - **WHEN** team A is announced as changed
   - **THEN** that board hears nothing, and isn't told it lost the channel
@@ -23,10 +23,10 @@ A change announced for a team SHALL reach every board currently listening on tha
 
 The board's subscription SHALL re-send the board 1 second after a change, folding every further change in that second into the same update, and keeping at most one update waiting while the last is still being read.
 
-- **Scenario: Burst of changes**
+- **Scenario: Burst of changes** <!-- accepted -->
   - **WHEN** three changes to the team arrive within a second
   - **THEN** the board is re-sent once
-- **Scenario: Changes while the board is being read**
+- **Scenario: Changes while the board is being read** <!-- accepted -->
   - **GIVEN** the board is still being read for the last update
   - **WHEN** two more changes settle meanwhile
   - **THEN** one more update follows, not two
@@ -35,7 +35,7 @@ The board's subscription SHALL re-send the board 1 second after a change, foldin
 
 Once the subscription is listening on the team, it SHALL re-send the board once, settled like a change, for whatever changed before it could hear.
 
-- **Scenario: First update after connecting**
+- **Scenario: First update after connecting** <!-- accepted -->
   - **WHEN** a board subscribes to its team and no change arrives
   - **THEN** the board is re-sent once, about a second after listening began, and not again until something happens
 
@@ -43,10 +43,10 @@ Once the subscription is listening on the team, it SHALL re-send the board once,
 
 The subscription SHALL re-send the board one second after each UTC midnight, with or without changes.
 
-- **Scenario: Midnight passes**
+- **Scenario: Midnight passes** <!-- accepted -->
   - **WHEN** the time reaches 1 second past the next UTC midnight
   - **THEN** the board is re-sent, and again a day later
-- **Scenario: Wait to the next day**
+- **Scenario: Wait to the next day** <!-- accepted -->
   - **WHEN** it is 23:59:00 UTC
   - **THEN** the next day's update comes 61 seconds later
 
@@ -54,14 +54,13 @@ The subscription SHALL re-send the board one second after each UTC midnight, wit
 
 The subscription SHALL end when it stops hearing the team's changes (its channel closed or failed), and fail when it can't start listening at all; when the board closes it, it SHALL stop listening.
 
-- **Scenario: Channel lost**
+- **Scenario: Channel lost** <!-- accepted -->
   - **GIVEN** a board is subscribed to its team
   - **WHEN** the team's channel closes
   - **THEN** the subscription ends
-- **Scenario: Can't listen**
+- **Scenario: Can't listen** <!-- accepted -->
   - **WHEN** the team's channel can't be reached as the subscription starts
   - **THEN** the subscription fails with that error
-<!-- verify: a failed start sends an error with no data, which the browser treats as a refusal and stops listening for good; should a channel outage at connect time be retried instead? -->
 - **Scenario: Board closes the subscription**
   - **WHEN** the board ends its subscription while waiting for an update
   - **THEN** it stops listening on the team

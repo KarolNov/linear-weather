@@ -51,7 +51,12 @@
         "server/src/domain/forecast*"
       ],
       "existing": false,
-      "ref": null
+      "ref": null,
+      "review": {
+        "accepted": 1,
+        "amended": 0,
+        "rejected": 0
+      }
     },
     "weather/time-off": {
       "purpose": "Days someone is away: ranges added and removed on the board (up to 8, each at most 366 days), and a Linear status the team lists as away, read as time off until it clears. Someone away a whole period has no share of its urgent load; away part of a forecast week, a smaller one.",

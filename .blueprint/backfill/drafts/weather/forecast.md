@@ -10,7 +10,7 @@ Show each person's and the team's weather week by week ahead, for 1 to 12 weeks,
 
 A forecast SHALL cover a whole number of weeks from 1 to 12, and MUST refuse any other horizon; the API refuses it as bad input with "A forecast covers 1 to 12 weeks."
 
-- **Scenario: Horizon out of range is refused**
+- **Scenario: Horizon out of range is refused** <!-- accepted -->
   - **WHEN** a forecast is asked for 0, 13 or 1.5 weeks
   - **THEN** no forecast is made, and the API answers "A forecast covers 1 to 12 weeks." as bad user input
 

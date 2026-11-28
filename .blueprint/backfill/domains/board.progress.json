@@ -97,8 +97,8 @@
         "web/src/dismiss.ts"
       ],
       "review": {
-        "accepted": 2,
-        "amended": 0,
+        "accepted": 10,
+        "amended": 3,
         "rejected": 0
       }
     },
@@ -109,7 +109,12 @@
         "web/src/mutations.graphql",
         "web/src/mutations.test.ts",
         "web/src/document-id.ts"
-      ]
+      ],
+      "review": {
+        "accepted": 1,
+        "amended": 0,
+        "rejected": 0
+      }
     },
     "board/motion": {
       "purpose": "How the pages move: entrances that rise and fade (only fade with reduced motion), slow on the sign-in page and quick on the board, and lists settling into place after a redraw so what moved is what moves",

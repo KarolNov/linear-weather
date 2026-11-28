@@ -10,7 +10,7 @@ Save the PM's changes from the board (a team's rules, where an issue sits, who h
 
 The board SHALL send each change as a POST with a JSON body holding only the operation's trusted document id (`sha256:` and the hex SHA-256 of the operation's text) and its variables, never the query text, to `/graphql`, or to `/graphql?demo=true` on the demo.
 
-- **Scenario: Only an id and variables go to the server**
+- **Scenario: Only an id and variables go to the server** <!-- accepted -->
   - **WHEN** the PM saves a team's rules
   - **THEN** one POST reaches `/graphql` whose JSON body has exactly the keys `documentId` and `variables`, and the id names the rules update
 - **Scenario: The demo's changes go to the demo endpoint**

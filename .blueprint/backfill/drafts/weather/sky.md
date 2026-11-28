@@ -13,7 +13,7 @@ The board SHALL show a sky for the shown team's weather: a clear sky with slow s
 - **Scenario: Storm sky turns text light** <!-- accepted -->
   - **WHEN** the shown team's weather is storm
   - **THEN** the sky is dark with darker clouds, rain falls faster and denser than for rain, lightning flickers now and then, and text sitting straight on the sky turns light while cards and controls keep their own colours
-- **Scenario: Fog sky veils the clouds**
+- **Scenario: Fog sky veils the clouds** <!-- accepted -->
   - **WHEN** the shown team's weather is fog
   - **THEN** the sky is hazy, mist drifts over the clouds, and there is no sunlight, rain or lightning
 - **Scenario: No team shown means partly cloudy**

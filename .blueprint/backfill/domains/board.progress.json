@@ -2,7 +2,7 @@
   "domain": "board",
   "passes": {
     "2": "done",
-    "3": "in-progress",
+    "3": "done",
     "4": "pending",
     "5": "pending"
   },
@@ -21,14 +21,14 @@
         "rejected": 0
       },
       "ref": "https://app.notion.com/p/42643cce21f2812e92d1dcab43c920a5",
-      "specVersion": "aefe31752a057872",
+      "specVersion": "bd16fb8e6239fc74",
       "anchorsFiles": {
         "web/src/App.tsx": "f0ae6b39294c",
         "web/src/client.tsx": "37d663a0f710",
-        "web/src/worker.test.tsx": "575726cabea7",
-        "web/src/worker.tsx": "610a5edbf384"
+        "web/src/worker.test.tsx": "d69135a85db7",
+        "web/src/worker.tsx": "078fd510f257"
       },
-      "syncedCommit": "37e259b8796a095ce26c2ba5d99eda21f832899e"
+      "syncedCommit": "b65a4d4bc70da4ccaef3a8822e8fcfdcae8fc448"
     },
     "board/sign-in": {
       "purpose": "The signed-out page: sign in with Linear or explore the demo, a sample Avengers forecast, and why sign-in failed or Linear can't be reached",
@@ -84,10 +84,10 @@
       "anchorsFiles": {
         "web/src/BoardShell.browser.test.tsx": "88a0b9c1e49f",
         "web/src/BoardShell.tsx": "65424af010d4",
-        "web/src/board.graphql": "e34ac292d85a",
+        "web/src/board.graphql": "73299d2a1b72",
         "web/src/board.ts": "8007ab8be6e1"
       },
-      "syncedCommit": "90ed176e669f1bfb4662d3045fe63813375b2a0b"
+      "syncedCommit": "b65a4d4bc70da4ccaef3a8822e8fcfdcae8fc448"
     },
     "board/team-picker": {
       "purpose": "A menu of the viewer's teams as shareable /?team= links that keep the demo, open before hydration, closed by clicking outside, tabbing out or Escape (which hands focus back)",
@@ -101,7 +101,14 @@
         "amended": 3,
         "rejected": 0
       },
-      "ref": "https://app.notion.com/p/42643cce21f281d99d15df96bd2e1219"
+      "ref": "https://app.notion.com/p/42643cce21f281d99d15df96bd2e1219",
+      "specVersion": "eedd2249ef3071d0",
+      "anchorsFiles": {
+        "web/src/TeamPicker.browser.test.tsx": "fe4519f09546",
+        "web/src/TeamPicker.tsx": "bb2132dd1c67",
+        "web/src/dismiss.ts": "abbf82303c07"
+      },
+      "syncedCommit": "b65a4d4bc70da4ccaef3a8822e8fcfdcae8fc448"
     },
     "board/changes": {
       "purpose": "Saving changes from the board: each mutation sent one at a time as a trusted document and redrawn from the team board it answers with, saved-but-unreadable told apart from failure, a run of moves stopping at the first failure and planning again, and other teams' boards dropped after a change to a person",

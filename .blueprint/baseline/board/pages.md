@@ -28,15 +28,15 @@ The web app SHALL answer only `/`, `/about` and `/privacy` itself, and MUST answ
 
 ### Requirement: One query per board page
 
-To render `/` the web app SHALL send the server exactly one GraphQL POST to `/graphql`, asking for the viewer and their board together as the board's trusted document id (not the query text), with the browser's cookie header forwarded, the `team` query parameter as the team to show (none when absent), and `?demo=true` added only when the page was asked for with `demo=true`.
+To render `/` the web app SHALL send the server exactly one GraphQL POST to `/graphql`, asking for the viewer and their board together as the board's trusted document id (not the query text), with the browser's cookie header forwarded, the `team` query parameter as the key of the team to show (none when absent), and `?demo=true` added only when the page was asked for with `demo=true`.
 
 - **Scenario: Asks once with the browser's cookie**
   - **GIVEN** a browser holding the cookie `lw_session=abc`
   - **WHEN** it opens `/`
-  - **THEN** exactly one request reaches the server, a POST to `/graphql` carrying the cookie `lw_session=abc`, the board query's document id and the team variable null
+  - **THEN** exactly one request reaches the server, a POST to `/graphql` carrying the cookie `lw_session=abc`, the board query's document id and the team key null
 - **Scenario: Picked team and demo passed on**
-  - **WHEN** a browser opens `/?demo=true&team=t-ops`
-  - **THEN** the request to the server goes to `/graphql?demo=true` with the team variable `t-ops`
+  - **WHEN** a browser opens `/?demo=true&team=ops`
+  - **THEN** the request to the server goes to `/graphql?demo=true` with the team key `ops`
 - **Scenario: No demo unless asked**
   - **WHEN** a browser opens `/` without `demo=true`
   - **THEN** the request to the server has no query string

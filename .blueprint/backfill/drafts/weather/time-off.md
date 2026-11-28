@@ -53,7 +53,7 @@ The board SHALL list a person's board time off that isn't over yet, soonest firs
 
 Someone off today SHALL be away until the last day of the time off today falls in, where stretches that meet, overlap or have only a weekend between them count as one, and a weekend between two stretches counts as away.
 
-- **Scenario: Joined stretches run on**
+- **Scenario: Joined stretches run on** <!-- accepted -->
   - **GIVEN** time off Oct 19–23, Oct 26–28, Oct 27–29, Oct 30 and Nov 3–4 2026
   - **WHEN** their staffing on Tue Oct 20 is read
   - **THEN** they are away until Oct 30, since Mon Nov 2 is a working day back

@@ -156,7 +156,7 @@ The board's "Rebalancing \<team>" panel SHALL list the moves under "Now" and "Be
 - **Scenario: Nothing to move** <!-- accepted -->
   - **WHEN** neither list has a move
   - **THEN** "Now" reads "Nothing to move: nobody's urgent load is far above the average, or no one move would help." and "Before the storm" reads "Nothing to move ahead of time: no storm is coming that one move would head off."
-- **Scenario: Someone stays in a storm**
+- **Scenario: Someone stays in a storm** <!-- accepted -->
   - **GIVEN** Ana holds 2 overdue issues and moves are suggested
   - **WHEN** the panel is open
   - **THEN** it notes "Ana (2 overdue) stays in a storm after these moves: overdue work stays with whoever has it. Finish it, or move its due date in Linear, to clear the storm."

@@ -105,10 +105,10 @@ The demo MUST keep the saved cookie within a browser's 4096 bytes a cookie, so t
   - **GIVEN** every issue on both teams is placed and handed to Natasha, both teams' rules use the longest urgency window and 10 away statuses of 40 characters in 4-byte emoji, and everyone is at 33% with 8 stretches of 31 days off
   - **WHEN** the cookie is set
   - **THEN** it is at most 4096 bytes, and every rule and placement reads back, with only away statuses kept in part
-- **Scenario: Away statuses with any characters**
+- **Scenario: Away statuses with any characters** <!-- accepted -->
   - **WHEN** Ops saves away statuses "🌴" and "Out.of~office!"
   - **THEN** both read back exactly
-- **Scenario: Past time off is dropped**
+- **Scenario: Past time off is dropped** <!-- accepted -->
   - **GIVEN** Tony's cookie holds time off for 2026-10-19 to 10-23 and 2026-11-26 to 11-27
   - **WHEN** it is read on 2026-10-24
   - **THEN** only the November stretch is there, and the next change writes the cookie without the October one
@@ -117,13 +117,13 @@ The demo MUST keep the saved cookie within a browser's 4096 bytes a cookie, so t
 
 The demo MUST treat the cookie as the visitor's own input: anything in it that isn't valid rules, a quadrant, one of the demo's own teams, issues or people, a capacity it could have, or real days of time off no longer than 31 days, is dropped as if never set, keeping the rest. A cookie that isn't the demo's, from another format version, empty, or longer than 4096 bytes reads as nothing saved.
 
-- **Scenario: Invalid entries dropped, valid ones kept**
+- **Scenario: Invalid entries dropped, valid ones kept** <!-- accepted -->
   - **WHEN** a cookie holds valid Avengers rules alongside rules with a 0-day window, a 100% alert or an unknown team, AVG-1 placed in Schedule alongside placements by name, in upper case or for an unknown issue, AVG-10 handed to Wanda and AVG-11 to someone unknown, and Tony at 50% alongside Steve at 0% and Thor at 101%
   - **THEN** only the Avengers' rules, AVG-1 in Schedule, AVG-10 to Wanda and Tony at 50% are kept
-- **Scenario: Time off that isn't real days dropped**
+- **Scenario: Time off that isn't real days dropped** <!-- accepted -->
   - **WHEN** a cookie holds time off starting 2026-02-30, time off for an unknown person, and time off of 32 days or more
   - **THEN** none of it is kept, while 31 days from 2026-10-19 to 11-18 is
-- **Scenario: A foreign cookie is ignored**
+- **Scenario: A foreign cookie is ignored** <!-- accepted -->
   - **WHEN** the cookie is JSON from elsewhere, from another format version, or too long
   - **THEN** the visitor sees the demo with nothing saved
 
@@ -131,10 +131,10 @@ The demo MUST treat the cookie as the visitor's own input: anything in it that i
 
 A rule added to the cookie later SHALL be kept so that code from before it reads the rest of the visitor's saves intact, and code from after it reads a cookie from before it as that rule at its default.
 
-- **Scenario: Older code keeps the rest of the rules**
+- **Scenario: Older code keeps the rest of the rules** <!-- accepted -->
   - **GIVEN** a visitor's Avengers rules count blockers as important
   - **WHEN** code from before that rule reads their cookie
   - **THEN** the Avengers' other rules read back intact, without the blockers rule
-- **Scenario: A cookie from before the Drop alert**
+- **Scenario: A cookie from before the Drop alert** <!-- accepted -->
   - **WHEN** a cookie saved before the Drop alert existed is read
   - **THEN** the team's rules are kept with the default Drop alert

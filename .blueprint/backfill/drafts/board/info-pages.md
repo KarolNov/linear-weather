@@ -10,15 +10,15 @@ Two public pages for anyone deciding whether to let the app into their Linear wo
 
 The worker SHALL serve `/about` and `/privacy` with status 200 to anyone, signed in or not, without asking the server who is signed in, each with its own title and a meta description, and showing no signed-in user's details.
 
-- **Scenario: About page is served without the server**
+- **Scenario: About page is served without the server** <!-- accepted -->
   - **GIVEN** a browser with the cookie `lw_session=abc`
   - **WHEN** it requests `/about`
   - **THEN** the response is 200 with the title "About · Weather Forecast for Linear" and the meta description "See who on your Linear team is overloaded now and who is about to be, and hand work over before the storm.", the server is never asked, and no viewer's name appears
-- **Scenario: Privacy page is served without the server**
+- **Scenario: Privacy page is served without the server** <!-- accepted -->
   - **GIVEN** a browser with the cookie `lw_session=abc`
   - **WHEN** it requests `/privacy`
   - **THEN** the response is 200 with the title "Privacy · Weather Forecast for Linear" and the meta description "What Weather Forecast for Linear reads from Linear, and what it keeps.", and the server is never asked
-- **Scenario: Each page carries only its own content**
+- **Scenario: Each page carries only its own content** <!-- accepted -->
   - **WHEN** `/about` and `/privacy` are requested
   - **THEN** `/about` contains "How it works" and not "Who else sees it", and `/privacy` contains "What the app keeps" and not "How it works"
 
@@ -26,7 +26,7 @@ The worker SHALL serve `/about` and `/privacy` with status 200 to anyone, signed
 
 In production the public pages MUST be complete as server-rendered HTML, loading no client script and embedding no hydration props, while the sign-in page still does.
 
-- **Scenario: About ships without the client script**
+- **Scenario: About ships without the client script** <!-- accepted -->
   - **GIVEN** a production build
   - **WHEN** `/about` is requested
   - **THEN** the page references no `/assets/client.js` and has no `app-props` script, while `/` (sign-in) still has its `app-props`
@@ -35,10 +35,10 @@ In production the public pages MUST be complete as server-rendered HTML, loading
 
 Both pages SHALL show a header with the logo linking home (`/`, labelled "Weather Forecast for Linear, home") and a "Pages" navigation of "About" and "Privacy" that marks the current page with `aria-current="page"`, and a footer linking "About" (`/about`), "Privacy" (`/privacy`) and "GitHub" (the project's repository).
 
-- **Scenario: Navigation marks the current page**
+- **Scenario: Navigation marks the current page** <!-- accepted -->
   - **WHEN** `/privacy` is requested
   - **THEN** the "Privacy" link in the "Pages" navigation has `aria-current="page"` and the "About" link has none
-- **Scenario: Footer links the public pages and the repository**
+- **Scenario: Footer links the public pages and the repository** <!-- accepted -->
   - **WHEN** either page is requested
   - **THEN** its footer links "About" to `/about`, "Privacy" to `/privacy` and "GitHub" to `https://github.com/KarolNov/linear-weather`
 
@@ -46,7 +46,7 @@ Both pages SHALL show a header with the logo linking home (`/`, labelled "Weathe
 
 Under its heading "A weather report for your team's workload." the about page SHALL offer "Sign in with Linear" (`/auth/login`) and "Explore the demo" (`/?demo=true`) to a browser without an `lw_session` cookie, and only "Open your board" (`/`) to a browser that has one, whether or not that session is still valid on the server.
 
-- **Scenario: Signed-out visitor is offered sign-in and the demo**
+- **Scenario: Signed-out visitor is offered sign-in and the demo** <!-- accepted -->
   - **GIVEN** a browser with no `lw_session` cookie
   - **WHEN** it opens `/about`
   - **THEN** the page links "Sign in with Linear" to `/auth/login` and "Explore the demo" to `/?demo=true`, and doesn't say "Open your board"

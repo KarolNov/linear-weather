@@ -37,16 +37,28 @@
         "web/src/SignInCtas.tsx"
       ],
       "review": {
-        "accepted": 7,
+        "accepted": 16,
         "amended": 0,
         "rejected": 0
-      }
+      },
+      "ref": "https://app.notion.com/p/42643cce21f281248b5cc53eba4e4bc6",
+      "specVersion": "003f9474b18731e1",
+      "anchorsFiles": {
+        "web/src/SignInCtas.tsx": "21b8febb2ff5",
+        "web/src/SignInPage.tsx": "40f6555e734e"
+      },
+      "syncedCommit": "8eaf3a4252671c939172f897ad7ddd7264cfb599"
     },
     "board/info-pages": {
       "purpose": "/about (what the app does, the OAuth app's homepage) and /privacy (what it reads and keeps), offering the board instead of sign-in to a browser with a session",
       "anchors": [
         "web/src/InfoPages.tsx"
-      ]
+      ],
+      "review": {
+        "accepted": 7,
+        "amended": 0,
+        "rejected": 0
+      }
     },
     "board/shell": {
       "purpose": "The signed-in board page: team header with its weather and backlog-rot flag, each person's matrix, board unavailable or rate limited, live updates, a status and focus after each change, failures that take the keyboard, and panels docked on wide screens",

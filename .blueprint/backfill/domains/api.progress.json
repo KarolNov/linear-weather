@@ -45,7 +45,8 @@
         "server/src/linear-oauth.ts": "1e0e57469783",
         "server/src/session.ts": "369e113a6f07"
       },
-      "syncedCommit": "044223a1e7a4af236e63532426d70dbb436fd09c"
+      "syncedCommit": "044223a1e7a4af236e63532426d70dbb436fd09c",
+      "tags": 14
     },
     "api/schema": {
       "purpose": "The GraphQL contract the board relies on: its queries, the team update subscription, and mutations that answer with success or a typed failure",
@@ -64,7 +65,7 @@
         "server/src/schema.ts": "a77acc27f8ba"
       },
       "syncedCommit": "d1b775e45ef37b2398fb47588352913057d2d9a5",
-      "tags": 25
+      "tags": 26
     },
     "api/trusted-documents": {
       "purpose": "Off localhost, run only the board's own operations, sent by documentId, and refuse any other query",

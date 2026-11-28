@@ -10,14 +10,14 @@ Fetch every open issue, open blocker and current-cycle issue across several team
 
 Fetching open issues SHALL ask Linear, in one query for all the given teams, for every issue whose state is neither completed nor canceled, in pages of 250, returning each issue with what the board shows (id, identifier, title, url, due date, priority, estimate, state name and type, assignee) and its team.
 
-- **Scenario: One query covers every team**
+- **Scenario: One query covers every team** <!-- accepted -->
   - **WHEN** open issues are fetched for teams "team-1" and "team-2"
   - **THEN** the first request asks for both teams at once, with a page size of 250 and no cursor
-- **Scenario: Done work is left out**
+- **Scenario: Done work is left out** <!-- accepted -->
   - **GIVEN** a team has issues in completed and canceled states
   - **WHEN** its open issues are fetched
   - **THEN** none of those issues is returned
-- **Scenario: Assignee carries their status**
+- **Scenario: Assignee carries their status** <!-- accepted -->
   - **WHEN** an open issue has an assignee
   - **THEN** it comes back with the assignee's id, name, avatar, status emoji, status label, status end and time zone
 
@@ -25,10 +25,10 @@ Fetching open issues SHALL ask Linear, in one query for all the given teams, for
 
 Fetching open blockers SHALL ask Linear, in one query for all the given teams, for the open issues Linear says have blocking relations, in pages of 100, returning each with its id, its team and its first 20 relations with each related issue's state type.
 
-- **Scenario: Blockers come in pages of 100**
+- **Scenario: Blockers come in pages of 100** <!-- accepted -->
   - **WHEN** open blockers are fetched for "team-1"
   - **THEN** the first request asks for "team-1" with a page size of 100 and no cursor
-- **Scenario: Blockers carry what they block**
+- **Scenario: Blockers carry what they block** <!-- accepted -->
   - **WHEN** an open blocker is returned
   - **THEN** it carries up to 20 of its relations, each with its type and the related issue's state type, and whether it has more
 
@@ -36,7 +36,7 @@ Fetching open blockers SHALL ask Linear, in one query for all the given teams, f
 
 Fetching current-cycle issues SHALL ask Linear, in one query for all the given teams, for the open issues in a cycle that is active now, in pages of 250, returning each with its id, its team and its cycle's end.
 
-- **Scenario: Only issues in a running cycle**
+- **Scenario: Only issues in a running cycle** <!-- accepted -->
   - **GIVEN** a team has open issues in its active cycle, in a past cycle and in no cycle
   - **WHEN** its current-cycle issues are fetched
   - **THEN** only the issues in the active cycle come back, each with its team and the cycle's end time
@@ -45,11 +45,11 @@ Fetching current-cycle issues SHALL ask Linear, in one query for all the given t
 
 Each fetch MUST follow Linear's cursor until the last page and return the issues of all pages in order, and MUST fail rather than return a partial list when Linear says there are more but gives no cursor.
 
-- **Scenario: Follows the cursor to the last page**
+- **Scenario: Follows the cursor to the last page** <!-- accepted -->
   - **GIVEN** Linear answers ENG-1 and ENG-2, then ENG-3, then ENG-4 on its last page
   - **WHEN** open issues are fetched
   - **THEN** 3 requests are sent, the second with the first page's cursor and the third with the second's, and the result is ENG-1, ENG-2, ENG-3, ENG-4
-- **Scenario: More pages but no cursor**
+- **Scenario: More pages but no cursor** <!-- accepted -->
   - **WHEN** Linear says there are more issues but gives no cursor
   - **THEN** the fetch fails with "Linear reported more issues but no cursor to fetch them"
 
@@ -57,7 +57,7 @@ Each fetch MUST follow Linear's cursor until the last page and return the issues
 
 An issue SHALL count as blocking open work only when one of its read relations is of type "blocks" and the issue it blocks is neither completed nor canceled; when none is and the issue has more relations than were read, a warning naming the issue MUST be logged.
 
-- **Scenario: Blocks an issue still open**
+- **Scenario: Blocks an issue still open** <!-- accepted -->
   - **WHEN** an issue blocks one that is unstarted, or blocks one completed and one in triage
   - **THEN** it blocks open work
 - **Scenario: Everything it blocks is done**

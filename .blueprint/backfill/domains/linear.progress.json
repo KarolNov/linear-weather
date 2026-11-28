@@ -31,7 +31,12 @@
         "server/src/linear/team-issues.graphql",
         "server/src/linear/blocking.graphql",
         "server/src/linear/cycle.graphql"
-      ]
+      ],
+      "review": {
+        "accepted": 9,
+        "amended": 0,
+        "rejected": 0
+      }
     },
     "linear/workspace": {
       "purpose": "Linear as one request sees it: the viewer, their teams and default team, each team's people and issues fetched once and batched across teams, and one issue by id",

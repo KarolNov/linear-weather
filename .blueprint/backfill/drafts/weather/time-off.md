@@ -83,7 +83,7 @@ For a forecast week, someone off some but not all of its working days SHALL have
 
 A person's Linear status SHALL count as away when, ignoring case, one of the team's away statuses appears in its label as whole words, or the status's emoji is the entry or one of the emojis the entry lists; Linear shortcodes for common away emojis SHALL match their emoji, and variation selectors SHALL be ignored.
 
-- **Scenario: Emoji or label words match**
+- **Scenario: Emoji or label words match** <!-- accepted -->
   - **GIVEN** a status "🌴 On vacation"
   - **WHEN** the team lists "🌴", "VACATION" or "on vacation"
   - **THEN** the status is away, but not for "vac", "sick" or an entry of only spaces; likewise "off" matches "Off today" but not "Office hours", and "(sick)" matches "Out (sick)"

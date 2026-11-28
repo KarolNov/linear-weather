@@ -121,7 +121,7 @@ A forecast move SHALL even out giver and taker over every week the issue weighs 
   - **GIVEN** Ana holds 4 issues due Nov 7, Ben one due Nov 7, and Wanda 4 due Nov 14
   - **WHEN** the forecast's moves are planned in issues
   - **THEN** Ana hands one to Ben in week 2 and Wanda one to Ben in week 3, and nothing goes to Wanda, though she is free in week 2
-- **Scenario: A settled week stays settled**
+- **Scenario: A settled week stays settled** <!-- accepted -->
   - **GIVEN** Ana, Ben, Cy and Dee each hold 2 issues due Nov 13, and Ana also holds 3 due Nov 14
   - **WHEN** the forecast's moves are planned in issues
   - **THEN** Ana hands one Nov 14 issue to Ben and one to Cy in week 3, and none of her Nov 13 issues moves

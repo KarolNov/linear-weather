@@ -1,5 +1,3 @@
-# board/pages
-
 ## Purpose
 
 Serve the web app's routes: pass sign-in, GraphQL and Linear's webhooks through to the server, server-render `/` as the sign-in page, the board or "Linear unavailable" from one query to the server and hand the page to the browser to take over from what it embedded, serve `/about` and `/privacy` as static pages, and 404 anything else, with the browser chrome already in the page's sky colour.
@@ -95,7 +93,7 @@ The board and sign-in pages SHALL arrive fully rendered as HTML and carry the sa
 
 ### Requirement: Public pages need nobody signed in
 
-The web app SHALL serve `/about` and `/privacy` with status 200 to anyone without asking the server, titled "About · Weather Forecast for Linear" and "Privacy · Weather Forecast for Linear" with a description meta tag, and in production with no script and no embedded data; `/about` alone offers the board to a browser holding an `lw_session` cookie, whether or not that session is still valid. <!-- verify: should /privacy also offer "Open your board" to a browser with a session, as /about does? -->
+The web app SHALL serve `/about` and `/privacy` with status 200 to anyone without asking the server, titled "About · Weather Forecast for Linear" and "Privacy · Weather Forecast for Linear" with a description meta tag, and in production with no script and no embedded data; `/about` alone offers the board to a browser holding an `lw_session` cookie, whether or not that session is still valid.
 
 - **Scenario: About served without the server**
   - **GIVEN** a browser holding the cookie `lw_session=abc`

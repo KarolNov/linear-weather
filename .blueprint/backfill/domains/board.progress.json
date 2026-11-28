@@ -14,14 +14,33 @@
         "web/src/worker.test.tsx",
         "web/src/App.tsx",
         "web/src/client.tsx"
-      ]
+      ],
+      "review": {
+        "accepted": 22,
+        "amended": 0,
+        "rejected": 0
+      },
+      "ref": "https://app.notion.com/p/42643cce21f2812e92d1dcab43c920a5",
+      "specVersion": "aefe31752a057872",
+      "anchorsFiles": {
+        "web/src/App.tsx": "f0ae6b39294c",
+        "web/src/client.tsx": "37d663a0f710",
+        "web/src/worker.test.tsx": "575726cabea7",
+        "web/src/worker.tsx": "610a5edbf384"
+      },
+      "syncedCommit": "37e259b8796a095ce26c2ba5d99eda21f832899e"
     },
     "board/sign-in": {
       "purpose": "The signed-out page: sign in with Linear or explore the demo, a sample Avengers forecast, and why sign-in failed or Linear can't be reached",
       "anchors": [
         "web/src/SignInPage.tsx",
         "web/src/SignInCtas.tsx"
-      ]
+      ],
+      "review": {
+        "accepted": 7,
+        "amended": 0,
+        "rejected": 0
+      }
     },
     "board/info-pages": {
       "purpose": "/about (what the app does, the OAuth app's homepage) and /privacy (what it reads and keeps), offering the board instead of sign-in to a browser with a session",

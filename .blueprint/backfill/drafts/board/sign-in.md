@@ -10,11 +10,11 @@ Greet a signed-out visitor at `/` with what the app does, two ways in (sign in w
 
 When nobody is signed in at `/`, the page SHALL show the heading "See the storm before it hits your team.", the lead "See who on your team is overloaded now, and who is about to be. We sort everyone's issues into Do, Schedule, Delegate and Drop, and turn them into a forecast.", and below the sign-in buttons the note "You'll see exactly the teams and issues you can see in Linear."
 
-- **Scenario: Signed out at the root**
+- **Scenario: Signed out at the root** <!-- accepted -->
   - **GIVEN** a browser with no session
   - **WHEN** it opens `/`
   - **THEN** the page shows the heading "See the storm before it hits your team." and the note "You'll see exactly the teams and issues you can see in Linear."
-- **Scenario: Signed-in visitors never see it**
+- **Scenario: Signed-in visitors never see it** <!-- accepted -->
   - **GIVEN** a browser signed in as Ada Lovelace
   - **WHEN** it opens `/?auth_error=access_denied`
   - **THEN** it gets Ada's board, with no sign-in page and no "Sign-in was cancelled." message
@@ -23,13 +23,13 @@ When nobody is signed in at `/`, the page SHALL show the heading "See the storm 
 
 The sign-in page SHALL offer a "Sign in with Linear" link to `/auth/login` and an "Explore the demo" link to `/?demo=true`, stacked full-width below 480 px wide and side by side from 480 px.
 
-- **Scenario: Sign in or try the demo**
+- **Scenario: Sign in or try the demo** <!-- accepted -->
   - **WHEN** a signed-out visitor opens `/`
   - **THEN** the page has a link named "Sign in with Linear" to `/auth/login` and a link named "Explore the demo" to `/?demo=true`
-- **Scenario: The arrow is not read out**
+- **Scenario: The arrow is not read out** <!-- accepted -->
   - **WHEN** a screen reader reaches the sign-in link
   - **THEN** it reads "Sign in with Linear", without the "→" shown after it
-- **Scenario: Buttons stack on a phone**
+- **Scenario: Buttons stack on a phone** <!-- accepted -->
   - **GIVEN** a window 375 px wide
   - **WHEN** the sign-in page shows
   - **THEN** "Sign in with Linear" sits above "Explore the demo", each the full width of the column
@@ -38,11 +38,11 @@ The sign-in page SHALL offer a "Sign in with Linear" link to `/auth/login` and a
 
 When `/` is opened with an `auth_error` query parameter, the sign-in page SHALL show an alert above the buttons: "Sign-in was cancelled." for `access_denied`, and "Signing in with Linear failed. Please try again." for any other value, keeping both ways in.
 
-- **Scenario: Cancelled at Linear**
+- **Scenario: Cancelled at Linear** <!-- accepted -->
   - **GIVEN** the visitor declined access on Linear's consent screen and was sent back to `/?auth_error=access_denied`
   - **WHEN** the page loads
   - **THEN** an alert reads "Sign-in was cancelled.", and "Sign in with Linear" and "Explore the demo" are still offered
-- **Scenario: Any other failure**
+- **Scenario: Any other failure** <!-- accepted -->
   - **WHEN** a signed-out visitor opens `/?auth_error=token_exchange_failed`
   - **THEN** an alert reads "Signing in with Linear failed. Please try again."
 - **Scenario: No error, no alert**

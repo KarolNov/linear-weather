@@ -145,7 +145,7 @@ With no storm or rain on the team, it SHALL be sunny with "Nothing urgent on any
   - **GIVEN** in issues, A and B hold 2 urgent issues each and C holds 1
   - **WHEN** the team's weather is read
   - **THEN** the team is cloudy with the reason "C has room while others carry the load"
-- **Scenario: Nothing urgent anywhere**
+- **Scenario: Nothing urgent anywhere** <!-- accepted -->
   - **GIVEN** the only person holds only work due in six weeks
   - **WHEN** the team's weather is read
   - **THEN** the team is sunny with the reason "Nothing urgent on anyone's plate"

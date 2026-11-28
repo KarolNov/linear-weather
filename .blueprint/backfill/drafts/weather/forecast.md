@@ -74,7 +74,7 @@ An issue placed in a quadrant by hand SHALL stay in that quadrant in every forec
 
 Each person's and the team's week SHALL list the issues that turn urgent during that week, not those urgent already, soonest first and then by priority with "No priority" last, with a summary counting them by priority, highest first, as "\<n> \<Priority>-priority issue(s) … become(s) urgent" (unprioritized ones as "unprioritized issue"), or "Nothing new turns urgent" when there are none.
 
-- **Scenario: Summary by priority**
+- **Scenario: Summary by priority** <!-- accepted -->
   - **GIVEN** Ana's 2 High-priority and 1 Low-priority issue turn urgent in the third week
   - **WHEN** a 4-week forecast is made from Oct 18
   - **THEN** her third week lists 3 issues turning urgent with the summary "2 High-priority issues and 1 Low-priority issue become urgent", and her first week says "Nothing new turns urgent"

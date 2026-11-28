@@ -31,7 +31,7 @@ A dated issue SHALL count in a week's urgent load from the week in which the rul
   - **GIVEN** today is Oct 18, 2026 and Ana holds 2 High-priority issues due Nov 18 and 1 Low-priority issue due Nov 19, so all three turn urgent from Nov 5
   - **WHEN** a 4-week forecast is made
   - **THEN** Ana's load is 0, 0, 3, 3 and her weather is sunny, sunny, storm, storm
-- **Scenario: Turning urgent past the horizon**
+- **Scenario: Turning urgent past the horizon** <!-- accepted -->
   - **GIVEN** Ben holds an issue due Nov 30, which turns urgent Nov 17
   - **WHEN** a 4-week forecast is made from Oct 18
   - **THEN** that issue counts in none of the 4 weeks

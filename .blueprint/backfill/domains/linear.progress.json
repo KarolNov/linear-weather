@@ -1,0 +1,76 @@
+{
+  "domain": "linear",
+  "passes": {
+    "2": "done",
+    "3": "pending",
+    "4": "pending",
+    "5": "pending"
+  },
+  "capabilities": {
+    "linear/client": {
+      "purpose": "Send a typed query to Linear within its rate limit, backing off and retrying when the budget is spent, and tell auth, forbidden, invalid-input and rate-limit failures apart",
+      "anchors": [
+        "server/src/linear/client.ts"
+      ]
+    },
+    "linear/team-issues": {
+      "purpose": "Fetch every open issue, open blocker and current-cycle issue across several teams in paged queries, and tell whether an issue blocks open work and when its cycle ends",
+      "anchors": [
+        "server/src/linear/team-issues.ts",
+        "server/src/linear/team-issues.graphql",
+        "server/src/linear/blocking.graphql",
+        "server/src/linear/cycle.graphql"
+      ]
+    },
+    "linear/workspace": {
+      "purpose": "Linear as one request sees it: the viewer, their teams and default team, each team's people and issues fetched once and batched across teams, and one issue by id",
+      "anchors": [
+        "server/src/workspace.ts",
+        "server/src/linear/teams.graphql",
+        "server/src/linear/viewer.graphql",
+        "server/src/linear/issue.graphql"
+      ]
+    },
+    "linear/reassign": {
+      "purpose": "Hand an issue to someone else in Linear and read its team afresh for the rest of the request",
+      "anchors": [
+        "server/src/linear/reassign.graphql",
+        "server/src/workspace.ts"
+      ]
+    },
+    "linear/webhooks": {
+      "purpose": "Take Linear's signed, fresh webhooks and tell each team a board-visible change touched that it changed",
+      "anchors": [
+        "server/src/webhooks.ts"
+      ]
+    },
+    "linear/live-updates": {
+      "purpose": "Keep an open board current: re-send the team's board when it changes in Linear or on another board, or a new day starts, and reconnect when the stream ends",
+      "anchors": [
+        "server/src/team-channel.ts",
+        "server/src/live.ts",
+        "web/src/live.ts",
+        "web/src/live.graphql"
+      ]
+    },
+    "linear/demo": {
+      "purpose": "A mocked Linear workspace that answers the same queries as Linear, with each visitor's changes kept in their own cookie",
+      "anchors": [
+        "server/src/linear/demo.ts",
+        "server/src/db/demo-store.ts",
+        "server/src/db/demo-cookie.ts"
+      ]
+    }
+  },
+  "glue": [
+    "server/src/linear/*.test.ts",
+    "server/src/db/demo-store.test.ts",
+    "server/src/live.test.ts",
+    "server/src/webhooks.test.ts",
+    "server/src/workspace.test.ts",
+    "web/src/live.test.ts"
+  ],
+  "folded": false,
+  "covered": true,
+  "ref": "https://app.notion.com/p/42643cce21f281ae9b46eacbb1eb3c8a"
+}

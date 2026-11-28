@@ -106,7 +106,8 @@
       "anchorsFiles": {
         "server/src/webhooks.ts": "c9316107e7e5"
       },
-      "syncedCommit": "4ada3e1dc6eda0544a63560a272f66501fdaaad5"
+      "syncedCommit": "4ada3e1dc6eda0544a63560a272f66501fdaaad5",
+      "tags": 15
     },
     "linear/live-updates": {
       "purpose": "Keep an open board current: re-send the team's board when it changes in Linear or on another board, or a new day starts, and reconnect when the stream ends",
@@ -130,7 +131,7 @@
         "web/src/live.ts": "4567a3e82eeb"
       },
       "syncedCommit": "e438b8bc13500fef17cba6e4018cb6e6855ac9b7",
-      "tags": 15
+      "tags": 16
     },
     "linear/demo": {
       "purpose": "A mocked Linear workspace that answers the same queries as Linear, with each visitor's changes kept in their own cookie",

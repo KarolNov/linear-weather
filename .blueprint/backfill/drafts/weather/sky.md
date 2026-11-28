@@ -24,9 +24,9 @@ The board SHALL show a sky for the shown team's weather: a clear sky with slow s
 
 The board's sky MUST NOT show away; a team whose weather were away SHALL get the fog sky.
 
-- **Scenario: Away team gets fog**
+- **Scenario: Away team gets fog** <!-- accepted -->
   - **WHEN** the shown team's weather is away
-  - **THEN** the board shows the fog sky <!-- verify: a team is not expected to be away; is fog the right fallback, or should this be impossible/reported? -->
+  - **THEN** the board shows the fog sky
 
 ### Requirement: Sky eases from one weather to the next
 

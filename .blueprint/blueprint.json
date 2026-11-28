@@ -27,6 +27,10 @@
     "sorting": {
       "ref": "https://app.notion.com/p/42543cce21f28197bb76f20f31add3fc",
       "purpose": "Putting issues into quadrants: sorting rules per team, hand placements, each person's matrix, backlog rot"
+    },
+    "weather": {
+      "ref": "https://app.notion.com/p/42643cce21f281c6ac89d894ddc7540f",
+      "purpose": "Who is overloaded and what to do about it: weather now, the forecast and fog, capacity, time off, away statuses, rebalance, the sky"
     }
   },
   "specs": {
@@ -94,6 +98,94 @@
         "web/src/RulesPanel.tsx": "29744542b9b5"
       },
       "syncedCommit": "ed24ca7ab1c0e9b843db463d8c409ed6be0707c3"
+    },
+    "weather/capacity": {
+      "ref": "https://app.notion.com/p/42643cce21f281549292c909ad5f00c0",
+      "specVersion": "9c91d17b9b95ae79",
+      "anchors": [
+        "server/src/domain/capacity*"
+      ],
+      "anchorsFiles": {
+        "server/src/domain/capacity.test.ts": "78ab2b46e66d",
+        "server/src/domain/capacity.ts": "29973c9a907e"
+      },
+      "syncedCommit": "da7922a5899a5b68f00362ecfc99e3e72ee404d2"
+    },
+    "weather/forecast": {
+      "ref": "https://app.notion.com/p/42643cce21f2814088c2d6944336bc80",
+      "specVersion": "1f0359bc297077ed",
+      "anchors": [
+        "server/src/domain/forecast*"
+      ],
+      "anchorsFiles": {
+        "server/src/domain/forecast.test.ts": "b0a975f57a12",
+        "server/src/domain/forecast.ts": "01e2785335cd"
+      },
+      "syncedCommit": "2a1efdf8a81f5635b5d100c067cc9cedeb674076"
+    },
+    "weather/now": {
+      "ref": "https://app.notion.com/p/42643cce21f2811c94c1c63f0e6940ab",
+      "specVersion": "3ec4bfd281b7b467",
+      "anchors": [
+        "server/src/domain/weather*"
+      ],
+      "anchorsFiles": {
+        "server/src/domain/weather.test.ts": "f0c1a79bc08a",
+        "server/src/domain/weather.ts": "cd60283a7f74"
+      },
+      "syncedCommit": "10bbd051a96d727980d69d1dbb38038bb7bfaae0"
+    },
+    "weather/rebalance": {
+      "ref": "https://app.notion.com/p/42643cce21f2816fae9ae204a06a4e55",
+      "specVersion": "9f7322acef87a4a4",
+      "anchors": [
+        "server/src/domain/rebalance*",
+        "web/src/RebalancePanel.tsx"
+      ],
+      "anchorsFiles": {
+        "server/src/domain/rebalance.test.ts": "e3d394f79dbb",
+        "server/src/domain/rebalance.ts": "d078d71e9290",
+        "web/src/RebalancePanel.tsx": "66414d0c52eb"
+      },
+      "syncedCommit": "c72066b4a31c0e261b0f8a92a0c51e790b6b66ac"
+    },
+    "weather/sky": {
+      "ref": "https://app.notion.com/p/42643cce21f2819eaf77cb43a2c2a419",
+      "specVersion": "ab63699212c47a80",
+      "anchors": [
+        "ui/src/Sky*",
+        "ui/src/WeatherIcon*",
+        "ui/src/rain*",
+        "ui/src/useRain*",
+        "web/src/weather.ts"
+      ],
+      "anchorsFiles": {
+        "ui/src/Sky.tsx": "fb53919635d8",
+        "ui/src/WeatherIcon.tsx": "9a14b1b61287",
+        "ui/src/rain.test.ts": "597f45550454",
+        "ui/src/rain.ts": "55ef7280ae34",
+        "ui/src/useRain.test.ts": "aee789670fa6",
+        "ui/src/useRain.ts": "a42532292971",
+        "web/src/weather.ts": "ca97b45c33d2"
+      },
+      "syncedCommit": "ed81c3aac3e0ebefc0d540552f079a1c6d8d3cbf"
+    },
+    "weather/time-off": {
+      "ref": "https://app.notion.com/p/42643cce21f281b39a7cc720c977b096",
+      "specVersion": "3744845e0956d0e1",
+      "anchors": [
+        "server/src/domain/time-off*",
+        "server/src/domain/away-status*",
+        "web/src/TimeOff.tsx"
+      ],
+      "anchorsFiles": {
+        "server/src/domain/away-status.test.ts": "0dae87b45e4f",
+        "server/src/domain/away-status.ts": "21b91af6fbd0",
+        "server/src/domain/time-off.test.ts": "a143848d4740",
+        "server/src/domain/time-off.ts": "41ff75f48f91",
+        "web/src/TimeOff.tsx": "5add86b72135"
+      },
+      "syncedCommit": "dd643fb64becceb92f5bc9362242116a47313f28"
     }
   },
   "changes": {}

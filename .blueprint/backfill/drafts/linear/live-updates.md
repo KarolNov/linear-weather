@@ -61,7 +61,7 @@ The subscription SHALL end when it stops hearing the team's changes (its channel
 - **Scenario: Can't listen** <!-- accepted -->
   - **WHEN** the team's channel can't be reached as the subscription starts
   - **THEN** the subscription fails with that error
-- **Scenario: Board closes the subscription**
+- **Scenario: Board closes the subscription** <!-- accepted -->
   - **WHEN** the board ends its subscription while waiting for an update
   - **THEN** it stops listening on the team
 
@@ -69,10 +69,10 @@ The subscription SHALL end when it stops hearing the team's changes (its channel
 
 The browser SHALL subscribe to the team's board updates by the subscription's trusted document id and apply each update that carries the board of the team it asked for, with the day it was read on, skipping one whose board failed to read.
 
-- **Scenario: Board update applied**
+- **Scenario: Board update applied** <!-- accepted -->
   - **WHEN** an update arrives with today "2026-10-19" and team 1's board
   - **THEN** the page receives that board and day
-- **Scenario: Failed read skipped**
+- **Scenario: Failed read skipped** <!-- accepted -->
   - **WHEN** an update arrives with no board and a rate-limited error
   - **THEN** nothing is applied and the browser keeps listening
 
@@ -80,11 +80,11 @@ The browser SHALL subscribe to the team's board updates by the subscription's tr
 
 When the server ends the stream, or a connection fails in a way the browser won't retry itself, the browser SHALL connect again after 5 seconds, doubling the wait after each further failure up to 5 minutes, and back to 5 seconds once a connection opens.
 
-- **Scenario: Server ends the stream**
+- **Scenario: Server ends the stream** <!-- accepted -->
   - **GIVEN** the browser is connected
   - **WHEN** the server ends the stream
   - **THEN** the browser closes it and connects again 5 seconds later
-- **Scenario: Reconnect fails outright**
+- **Scenario: Reconnect fails outright** <!-- accepted -->
   - **GIVEN** the browser reconnected after 5 seconds
   - **WHEN** that connection fails and closes before opening
   - **THEN** the next try comes 10 seconds later
@@ -93,13 +93,13 @@ When the server ends the stream, or a connection fails in a way the browser won'
 
 The browser MUST stop listening for good, without reconnecting, when an update has no data at all or says the viewer is signed out, or when the board stops listening.
 
-- **Scenario: Signed out**
+- **Scenario: Signed out** <!-- accepted -->
   - **WHEN** an update carries an unauthenticated error
   - **THEN** the browser closes the stream and never connects again, even after the server ends it
-- **Scenario: Subscription refused**
+- **Scenario: Subscription refused** <!-- accepted -->
   - **WHEN** an update carries only errors, such as the team not being found
   - **THEN** the browser closes the stream and never connects again
-- **Scenario: Board stops listening**
+- **Scenario: Board stops listening** <!-- accepted -->
   - **GIVEN** the server ended the stream and a reconnect is pending
   - **WHEN** the board stops listening
   - **THEN** the browser doesn't connect again

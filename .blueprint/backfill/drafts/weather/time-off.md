@@ -131,7 +131,7 @@ A team's rules SHALL hold at most 10 away statuses of at most 40 characters each
 
 Someone away SHALL be described "Away until \<Mon D>", followed in parentheses by what says so, joined with "and" and board time off first, whenever anything besides board time off does; reduced staffing SHALL read " at \<capacity> (\<n> day(s) off)", naming the source after a colon the same way, and nothing at full time.
 
-- **Scenario: Status named as the reason**
+- **Scenario: Status named as the reason** <!-- accepted -->
   - **GIVEN** today is Nov 18 2026 and a status "🌴 On vacation" runs through Nov 21
   - **WHEN** their away is described
   - **THEN** it reads "Away until Nov 21 (Linear status 🌴 On vacation)"

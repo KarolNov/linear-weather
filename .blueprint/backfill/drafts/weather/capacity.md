@@ -45,7 +45,7 @@ A capacity SHALL be named "full time" at 1, "half time" at 0.5, and otherwise "\
 
 The board SHALL let a PM pick a person's capacity from "Full time", "80% time", "60% time", "Half time", "40% time" and "20% time" (plus the person's current capacity when it is none of these, in order from most to least), and on success MUST say "\<name> works \<capacity> now." with every weather, forecast and rebalance on the board following the new fair share.
 
-- **Scenario: Picking half time**
+- **Scenario: Picking half time** <!-- accepted -->
   - **GIVEN** Tony works full time
   - **WHEN** a PM picks "Half time" for him on the board
   - **THEN** the board says "Tony works half time now.", and Tony's fair share is half the team average

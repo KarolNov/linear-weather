@@ -191,6 +191,8 @@ const moving = {
 
 describe("web worker", () => {
   // @scenario board/pages: No viewer gets sign-in
+  // @scenario board/sign-in: Signed out at the root
+  // @scenario board/sign-in: Sign in or try the demo
   it("server-renders the sign-in page when signed out", async () => {
     const { bindings } = serverReturning(null);
     const res = await app.request("/", {}, bindings);
@@ -649,6 +651,8 @@ describe("web worker", () => {
   });
 
   // @scenario board/pages: Server failure is not signed out
+  // @scenario board/sign-in: Server answers 500
+  // @scenario board/sign-in: Viewer failed to load
   it("says Linear is unreachable instead of showing signed out when the server fails", async () => {
     const errored = vi.fn(async (_request: Request) =>
       Response.json({
@@ -736,6 +740,7 @@ describe("web worker", () => {
     expect(signedOut).not.toContain("Open your board");
   });
 
+  // @scenario board/sign-in: Footer links
   it("links the public pages from the sign-in page", async () => {
     const { bindings } = serverReturning(null);
     const page = await (await app.request("/", {}, bindings)).text();
@@ -744,6 +749,7 @@ describe("web worker", () => {
   });
 
   // @scenario board/pages: Cancelled sign-in explained
+  // @scenario board/sign-in: Cancelled at Linear
   it("explains a cancelled sign-in", async () => {
     const { bindings } = serverReturning(null);
     const res = await app.request("/?auth_error=access_denied", {}, bindings);

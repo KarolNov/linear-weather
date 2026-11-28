@@ -35,6 +35,14 @@
     "api": {
       "ref": "https://app.notion.com/p/42643cce21f281599d52cf4644930622",
       "purpose": "Our GraphQL server: schema, mutation error unions, trusted documents, query limits, D1 storage, sign-in and sessions"
+    },
+    "linear": {
+      "ref": "https://app.notion.com/p/42643cce21f281ae9b46eacbb1eb3c8a",
+      "purpose": "Talking to Linear: the rate-limited client, paged queries, batching, reassigning, webhooks into live board updates, and the demo workspace that stands in for Linear"
+    },
+    "board": {
+      "ref": "https://app.notion.com/p/42643cce21f2816a87dbf6aa9e92d3da",
+      "purpose": "The web app around the board: the SSR worker, board shell, team picker, sign-in page, /about and /privacy, the client data layer and shared UI"
     }
   },
   "specs": {
@@ -253,6 +261,208 @@
         "server/src/trusted-documents-plugin.ts": "8449a4b013dc"
       },
       "syncedCommit": "2c5a1e245b2ea552b9c2c0ac7ef14f857cd7ec7f"
+    },
+    "linear/client": {
+      "ref": "https://app.notion.com/p/42643cce21f281629649e44f9e237a7e",
+      "specVersion": "51ea75e685edad78",
+      "anchors": [
+        "server/src/linear/client.ts"
+      ],
+      "anchorsFiles": {
+        "server/src/linear/client.ts": "2da2813e33a7"
+      },
+      "syncedCommit": "1c8863f2a83c86b54e1e84bdf8b8fb50af731250"
+    },
+    "linear/demo": {
+      "ref": "https://app.notion.com/p/42643cce21f2818d9594cda38e62cf09",
+      "specVersion": "5fdf314b7ab6939f",
+      "anchors": [
+        "server/src/linear/demo.ts",
+        "server/src/db/demo-store.ts",
+        "server/src/db/demo-cookie.ts"
+      ],
+      "anchorsFiles": {
+        "server/src/db/demo-cookie.ts": "2e8412ecd15e",
+        "server/src/db/demo-store.ts": "64b703a7b404",
+        "server/src/linear/demo.ts": "42f6f3ffda97"
+      },
+      "syncedCommit": "c91ce4d24453d03f655eea93814443eab56352a0"
+    },
+    "linear/live-updates": {
+      "ref": "https://app.notion.com/p/42643cce21f281b3a628ef5dfd5a070f",
+      "specVersion": "d92e05184e20e751",
+      "anchors": [
+        "server/src/team-channel.ts",
+        "server/src/live.ts",
+        "web/src/live.ts",
+        "web/src/live.graphql"
+      ],
+      "anchorsFiles": {
+        "server/src/live.ts": "9ee220a2f869",
+        "server/src/team-channel.ts": "ab52e1f71987",
+        "web/src/live.graphql": "3d4e632f06d3",
+        "web/src/live.ts": "4567a3e82eeb"
+      },
+      "syncedCommit": "e438b8bc13500fef17cba6e4018cb6e6855ac9b7"
+    },
+    "linear/reassign": {
+      "ref": "https://app.notion.com/p/42643cce21f281cbbd64ccc70429629f",
+      "specVersion": "ecedaa60ef787e83",
+      "anchors": [
+        "server/src/linear/reassign.graphql",
+        "server/src/workspace.ts"
+      ],
+      "anchorsFiles": {
+        "server/src/linear/reassign.graphql": "0b6aa50c11f8",
+        "server/src/workspace.ts": "9983b8c6aeec"
+      },
+      "syncedCommit": "e44af1b84e8b6313c2c36e731ac1ea3c1e6d0f70"
+    },
+    "linear/team-issues": {
+      "ref": "https://app.notion.com/p/42643cce21f28137beb9ced6f67cdd7e",
+      "specVersion": "ae391d89a5b91e89",
+      "anchors": [
+        "server/src/linear/team-issues.ts",
+        "server/src/linear/team-issues.graphql",
+        "server/src/linear/blocking.graphql",
+        "server/src/linear/cycle.graphql"
+      ],
+      "anchorsFiles": {
+        "server/src/linear/blocking.graphql": "db5c2f0fa4d8",
+        "server/src/linear/cycle.graphql": "c68d22eb4a5b",
+        "server/src/linear/team-issues.graphql": "a792955e2377",
+        "server/src/linear/team-issues.ts": "0efb0723114d"
+      },
+      "syncedCommit": "d4adb585ef5234b39c57de835921275ee55fc184"
+    },
+    "linear/webhooks": {
+      "ref": "https://app.notion.com/p/42643cce21f281a098b2d257e415f41c",
+      "specVersion": "98540173f8fd705a",
+      "anchors": [
+        "server/src/webhooks.ts"
+      ],
+      "anchorsFiles": {
+        "server/src/webhooks.ts": "c9316107e7e5"
+      },
+      "syncedCommit": "4ada3e1dc6eda0544a63560a272f66501fdaaad5"
+    },
+    "linear/workspace": {
+      "ref": "https://app.notion.com/p/42643cce21f2811fb1e3ff64a8e9eeda",
+      "specVersion": "45326302dadcb8f7",
+      "anchors": [
+        "server/src/workspace.ts",
+        "server/src/linear/teams.graphql",
+        "server/src/linear/viewer.graphql",
+        "server/src/linear/issue.graphql"
+      ],
+      "anchorsFiles": {
+        "server/src/linear/issue.graphql": "7e34c907e1cf",
+        "server/src/linear/teams.graphql": "05f2fe88a8b2",
+        "server/src/linear/viewer.graphql": "eadeef2fb081",
+        "server/src/workspace.ts": "9983b8c6aeec"
+      },
+      "syncedCommit": "77f5c99e5a0e34eedf8e17759f3d076e7f6a1300"
+    },
+    "board/changes": {
+      "ref": "https://app.notion.com/p/42643cce21f281e78512fabf24fe2162",
+      "specVersion": "7db00dd78657e4e8",
+      "anchors": [
+        "web/src/mutations.ts",
+        "web/src/mutations.graphql",
+        "web/src/mutations.test.ts",
+        "web/src/document-id.ts"
+      ],
+      "anchorsFiles": {
+        "web/src/document-id.ts": "b98ea3b58246",
+        "web/src/mutations.graphql": "b4909bfedf48",
+        "web/src/mutations.test.ts": "8453746bc77f",
+        "web/src/mutations.ts": "eac505ae37c4"
+      },
+      "syncedCommit": "f1665b2fc37c60d97811f9d1b8aa20ccbbe1dd74"
+    },
+    "board/info-pages": {
+      "ref": "https://app.notion.com/p/42643cce21f2817abc6eceb08e6e4574",
+      "specVersion": "061fab532346e98a",
+      "anchors": [
+        "web/src/InfoPages.tsx"
+      ],
+      "anchorsFiles": {
+        "web/src/InfoPages.tsx": "25371ce347f8"
+      },
+      "syncedCommit": "2681af1a510f2091ca7df64e367c27249c3c3b56"
+    },
+    "board/motion": {
+      "ref": "https://app.notion.com/p/42643cce21f281b18b21d71289618da9",
+      "specVersion": "ae572f0186595040",
+      "anchors": [
+        "web/src/motion.ts"
+      ],
+      "anchorsFiles": {
+        "web/src/motion.ts": "e92ed8d1849c"
+      },
+      "syncedCommit": "26c32995e74eadaad5c9530045ef4d584f755954"
+    },
+    "board/pages": {
+      "ref": "https://app.notion.com/p/42643cce21f2812e92d1dcab43c920a5",
+      "specVersion": "bd16fb8e6239fc74",
+      "anchors": [
+        "web/src/worker.tsx",
+        "web/src/worker.test.tsx",
+        "web/src/App.tsx",
+        "web/src/client.tsx"
+      ],
+      "anchorsFiles": {
+        "web/src/App.tsx": "f0ae6b39294c",
+        "web/src/client.tsx": "37d663a0f710",
+        "web/src/worker.test.tsx": "d69135a85db7",
+        "web/src/worker.tsx": "078fd510f257"
+      },
+      "syncedCommit": "b65a4d4bc70da4ccaef3a8822e8fcfdcae8fc448"
+    },
+    "board/shell": {
+      "ref": "https://app.notion.com/p/42643cce21f281318688f7077296d936",
+      "specVersion": "2d25773702a90ff0",
+      "anchors": [
+        "web/src/BoardShell.tsx",
+        "web/src/BoardShell.browser.test.tsx",
+        "web/src/board.ts",
+        "web/src/board.graphql"
+      ],
+      "anchorsFiles": {
+        "web/src/BoardShell.browser.test.tsx": "88a0b9c1e49f",
+        "web/src/BoardShell.tsx": "65424af010d4",
+        "web/src/board.graphql": "73299d2a1b72",
+        "web/src/board.ts": "8007ab8be6e1"
+      },
+      "syncedCommit": "b65a4d4bc70da4ccaef3a8822e8fcfdcae8fc448"
+    },
+    "board/sign-in": {
+      "ref": "https://app.notion.com/p/42643cce21f281248b5cc53eba4e4bc6",
+      "specVersion": "003f9474b18731e1",
+      "anchors": [
+        "web/src/SignInPage.tsx",
+        "web/src/SignInCtas.tsx"
+      ],
+      "anchorsFiles": {
+        "web/src/SignInCtas.tsx": "21b8febb2ff5",
+        "web/src/SignInPage.tsx": "40f6555e734e"
+      },
+      "syncedCommit": "8eaf3a4252671c939172f897ad7ddd7264cfb599"
+    },
+    "board/team-picker": {
+      "ref": "https://app.notion.com/p/42643cce21f281d99d15df96bd2e1219",
+      "specVersion": "eedd2249ef3071d0",
+      "anchors": [
+        "web/src/TeamPicker.tsx",
+        "web/src/TeamPicker.browser.test.tsx",
+        "web/src/dismiss.ts"
+      ],
+      "anchorsFiles": {
+        "web/src/TeamPicker.browser.test.tsx": "fe4519f09546",
+        "web/src/TeamPicker.tsx": "bb2132dd1c67",
+        "web/src/dismiss.ts": "abbf82303c07"
+      },
+      "syncedCommit": "b65a4d4bc70da4ccaef3a8822e8fcfdcae8fc448"
     }
   },
   "changes": {}

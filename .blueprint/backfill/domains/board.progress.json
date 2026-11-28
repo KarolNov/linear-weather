@@ -167,7 +167,7 @@
     "web/src/document-text.ts",
     "web/src/document-ids.test.ts"
   ],
-  "folded": false,
+  "folded": true,
   "covered": true,
   "ref": "https://app.notion.com/p/42643cce21f2816a87dbf6aa9e92d3da"
 }

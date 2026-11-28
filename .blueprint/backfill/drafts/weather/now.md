@@ -23,7 +23,7 @@ A person's urgent load SHALL be what they hold in Do and Delegate only, counted 
 
 A person's urgent load MUST be unknown when it is counted in points and any of their urgent issues is unestimated, or when they hold nothing urgent but some of their Schedule or Drop work has no due date; nothing urgent and every other issue dated MUST read as a known load of 0.
 
-- **Scenario: Only undated work**
+- **Scenario: Only undated work** <!-- accepted -->
   - **GIVEN** someone holds just a High priority issue with no due date
   - **WHEN** the team's weather is read
   - **THEN** their weather is fog with the reason "Nothing urgent, but some work has no due date", while someone holding just a High priority issue due in six weeks has a known load of 0

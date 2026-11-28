@@ -102,9 +102,9 @@ A person's reason SHALL read "<load> urgent issue(s)|point(s)", then their staff
 
 ### Requirement: Team weather is as stormy as its worst
 
-The team SHALL be storm when someone away holds urgent work, someone is in a storm by load, or someone has overdue work, and rain when nobody is storm but someone is rain; its reason MUST list, joined by "; ", each "<name> is away with <n> urgent issue(s)", then "<names> is/are in a storm" for storms by load, then "<names> has/have overdue work" for storms from overdue work alone. When the only storms are overdue work and nobody is away holding urgent work, the reason MUST add "<names> is/are under rain" for anyone rain (by load, including the late), or "nobody is overloaded" when nobody is and every late load is measured. <!-- verify: someone late whose load is also rain is named twice, e.g. "Natasha has overdue work; Natasha is under rain"; keep? --> <!-- verify: when someone away holds urgent work, the reason never adds "under rain" or "nobody is overloaded"; intended? --> <!-- verify: the team's overdue count includes overdue work held by people who are away; intended? -->
+The team SHALL be storm when someone away holds urgent work, someone is in a storm by load, or someone has overdue work, and rain when nobody is storm but someone is rain; its reason MUST list, joined by "; ", each "<name> is away with <n> urgent issue(s)", then "<names> is/are in a storm" for storms by load, then "<names> has/have overdue work" for storms from overdue work alone. When the only storms are overdue work and nobody is away holding urgent work, the reason MUST add "<names> is/are under rain" for anyone rain (by load, including the late), or "nobody is overloaded" when nobody is and every late load is measured.
 
-- **Scenario: Late but nobody overloaded**
+- **Scenario: Late but nobody overloaded** <!-- accepted -->
   - **GIVEN** Natasha's only urgent issue is overdue and her load alone is 1.0× the average
   - **WHEN** the team's weather is read
   - **THEN** the team is storm with the reason "Natasha has overdue work; nobody is overloaded"

@@ -70,7 +70,7 @@ For a forecast week, someone off some but not all of its working days SHALL have
   - **GIVEN** time off Oct 17–20 2026 and the week Oct 18–24
   - **WHEN** the week's staffing is read
   - **THEN** a full-timer is at 0.6 with 2 days off, and a half-timer at 0.3 with 2 days off, Sat Oct 17 not counting
-- **Scenario: Every working day off is away**
+- **Scenario: Every working day off is away** <!-- accepted -->
   - **GIVEN** time off Oct 19–23 and Oct 26–27 2026
   - **WHEN** staffing for the week Oct 18–24 is read
   - **THEN** they are away until Oct 27, with their capacity unchanged, so they have no share of the week's urgent load

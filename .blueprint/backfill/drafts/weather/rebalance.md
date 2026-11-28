@@ -130,7 +130,7 @@ A forecast move SHALL even out giver and taker over every week the issue weighs 
 
 Each move SHALL give the giver's and taker's weather after it, and their load as a multiple of their fair share before and after. It SHALL also give a reason "\<giver> goes from \<x>× to \<y>× the team average, \<taker> from \<x>× to \<y>×". The reason SHALL say "their share" instead of "the team average" when either of them works part time. Moving off someone away, the reason SHALL be "\<giver> is away until \<date>; \<taker> goes from \<x>× to \<y>× …", with the giver's weather "away" and no load. It SHALL say "goes to \<y>×" when the taker had no share to compare with before, and "\<taker> takes it on" when there is no share at all.
 
-- **Scenario: Full-time reason and loads**
+- **Scenario: Full-time reason and loads** <!-- accepted -->
   - **GIVEN** Ana, Ben and Cy hold 6, 1 and 2 urgent issues
   - **WHEN** the first move is read
   - **THEN** its reason is "Ana goes from 2.0× to 1.67× the team average, Ben from 0.33× to 0.67×", with Ana's load 2 → 1.67 and Ben's 0.33 → 0.67

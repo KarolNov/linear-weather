@@ -73,7 +73,7 @@ A person holding any Do or Delegate issue past its due date MUST be storm howeve
 
 A person with urgent load MUST be fog when fewer than two people present could be measured, with the reason "<load>, nobody else to compare with".
 
-- **Scenario: Only one person measurable**
+- **Scenario: Only one person measurable** <!-- accepted -->
   - **GIVEN** counting points, Tony holds a Do issue estimated at 40 and Thor only undated work
   - **WHEN** the team's weather is read
   - **THEN** Tony is fog with no team average and the reason "40 urgent points, nobody else to compare with"

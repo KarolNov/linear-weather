@@ -43,7 +43,7 @@ Givers and takers SHALL be ranked by load per full-time week, and a giver is ove
   - **GIVEN** Ana works half time with 4 urgent issues, Ben holds 5 and Cy 3, so Ana is 1.67× her share and Ben 1.04×
   - **WHEN** today's moves are planned in issues
   - **THEN** the only move is Ana to Cy, the reason starts "Ana goes from 1.67× to 1.25× their share, Cy from", and Ana is left "cloudy", where with everyone full time nothing would move
-- **Scenario: A part-timer takes only their share**
+- **Scenario: A part-timer takes only their share** <!-- accepted -->
   - **GIVEN** Ana holds 6 urgent issues, Ben works half time with none, and Cy holds 3
   - **WHEN** today's moves are planned in issues
   - **THEN** Ana hands Ben 2 issues, where with Ben full time 3 moves would be suggested

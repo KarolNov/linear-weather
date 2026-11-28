@@ -102,6 +102,7 @@ function writesTo(store: Store): Omit<PlacementStore, "rules" | "overrides"> {
 }
 
 describe("schema", () => {
+  // @scenario sorting/matrix: People and the unassigned each get a matrix
   it("shows a team's people, each with their matrix, and the unassigned issues", async () => {
     const { team, ...rest } = await data<{
       today: string;
@@ -168,6 +169,7 @@ describe("schema", () => {
     expect(team).toEqual({ id: DEMO_OPS_TEAM.id, name: "S.H.I.E.L.D. Ops" });
   });
 
+  // @scenario sorting/matrix: Matrix asked for without a team
   it("gives a matrix for the team asked for, and asks which team when it can't tell", async () => {
     const { team } = await data<{ team: { people: { name: string; matrix: unknown }[] } }>(
       "query ($teamId: ID) { team { people { name matrix(teamId: $teamId) { counts { do } } } } }",

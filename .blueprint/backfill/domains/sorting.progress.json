@@ -86,7 +86,8 @@
         "server/src/domain/matrix.ts": "773250d3386b",
         "web/src/PersonMatrix.tsx": "4482efb5d4b8"
       },
-      "syncedCommit": "c66f16211db3143c4097b865497a0e87eaa7be81"
+      "syncedCommit": "c66f16211db3143c4097b865497a0e87eaa7be81",
+      "tags": 10
     },
     "sorting/backlog-rot": {
       "purpose": "Flag a team whose open issues sit in Drop beyond its alert percent, with the count and share as the reason",

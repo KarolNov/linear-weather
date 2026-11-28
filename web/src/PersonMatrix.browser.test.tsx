@@ -65,6 +65,7 @@ const settler = () => root.querySelector<HTMLElement>("[data-settle-root]") as H
 const ghosts = () => [...root.querySelectorAll<HTMLElement>("li[aria-hidden='true']")];
 
 describe("a person's issue list", () => {
+  // @scenario sorting/matrix: Long Do list capped
   it(`shows the first ${LIST_CAP} of a long quadrant, and the rest on asking`, async () => {
     show(tonyWith(range(1, 10)));
     await expect.element(doList()).toBeVisible();
@@ -81,6 +82,7 @@ describe("a person's issue list", () => {
     expect(cards()).toHaveLength(LIST_CAP);
   });
 
+  // @scenario sorting/matrix: List that fits has no button
   it("offers nothing more for a list that fits", async () => {
     show(tonyWith(range(1, LIST_CAP)));
     await expect.element(doList()).toBeVisible();
@@ -88,6 +90,7 @@ describe("a person's issue list", () => {
     expect(root.textContent).not.toContain("more");
   });
 
+  // @scenario sorting/matrix: Next in line fills a capped list
   it("shows the next issue in line when one leaves a capped list", async () => {
     show(tonyWith(range(1, 10)));
     await expect.element(doList()).toBeVisible();
@@ -100,6 +103,7 @@ describe("a person's issue list", () => {
       .toBeVisible();
   });
 
+  // @scenario sorting/matrix: Issue moved into a capped list stays in sight
   it("keeps an issue moved into a capped list in sight", async () => {
     show(tonyWith(range(1, 8), [issue(20)]));
     await expect.element(doList()).toBeVisible();
@@ -111,6 +115,7 @@ describe("a person's issue list", () => {
       .toBeVisible();
   });
 
+  // @scenario sorting/matrix: Shown-whole list is cut again after it fits
   it("cuts a list again once it has fitted, even after it was shown whole", async () => {
     show(tonyWith(range(1, 10)));
     await expect.element(doList()).toBeVisible();

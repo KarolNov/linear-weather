@@ -41,6 +41,7 @@ describe("place", () => {
 });
 
 describe("buildMatrix", () => {
+  // @scenario sorting/matrix: Order inside Delegate
   it("sorts each quadrant by due date, undated last, then by priority", () => {
     const matrix = buildMatrix(
       [
@@ -59,6 +60,7 @@ describe("buildMatrix", () => {
     expect(matrix.drop).toEqual([]);
   });
 
+  // @scenario sorting/matrix: Hand-placed issues sort among the rest
   it("files overridden issues under their override, keeping the most pressing first", () => {
     const matrix = buildMatrix(
       [
@@ -79,6 +81,7 @@ describe("buildMatrix", () => {
 });
 
 describe("counts and points", () => {
+  // @scenario sorting/matrix: Tally with fractional and missing estimates
   it("tally issues and estimates per quadrant, unestimated issues adding no points", () => {
     const matrix = buildMatrix(
       [

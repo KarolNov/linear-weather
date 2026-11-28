@@ -95,7 +95,7 @@ Each forecast week SHALL compare every person's projected urgent load with their
   - **GIVEN** from the third week Ana (capacity 0.5) and Ben (full time) each hold 3 urgent issues
   - **WHEN** a 3-week forecast is made from Oct 18
   - **THEN** Ana's third week is rain with a team average of 4 and the reason "3 urgent issues at half time, 1.5× their share"
-- **Scenario: Undated work is fog every week**
+- **Scenario: Undated work is fog every week** <!-- accepted -->
   - **GIVEN** Ana holds only an undated issue and Ben one due Oct 20
   - **WHEN** a 2-week forecast is made from Oct 18
   - **THEN** Ana is fog in both weeks

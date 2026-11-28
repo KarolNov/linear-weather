@@ -23,7 +23,8 @@
         "server/src/index.test.ts": "0d83d1c96466",
         "server/src/index.ts": "0c70a6ebdf77"
       },
-      "syncedCommit": "cff800589c8f4fad20726ed496122d370269238c"
+      "syncedCommit": "cff800589c8f4fad20726ed496122d370269238c",
+      "tags": 12
     },
     "api/sign-in": {
       "purpose": "Sign in with Linear over OAuth with PKCE, keep the session's tokens server-side and fresh, sign out and revoke them, and take a personal API key on localhost",

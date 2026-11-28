@@ -92,10 +92,10 @@ Under the reduced-motion preference the board's sky SHALL show no rain or lightn
   - **GIVEN** rain is falling on the board
   - **WHEN** the viewer turns on reduced motion
   - **THEN** the rain stops and the sky stays grey, with clouds, mist and sunlight held where they are
-- **Scenario: Stars still twinkle under reduced motion**
+- **Scenario: Stars still twinkle under reduced motion** <!-- accepted -->
   - **GIVEN** the viewer prefers reduced motion
   - **WHEN** they open the sign-in page
-  - **THEN** the clouds hold still but the stars still twinkle, since nothing moves <!-- verify: keep the star twinkle on under reduced motion? -->
+  - **THEN** the clouds hold still but the stars still twinkle, since nothing moves
 
 ### Requirement: Each weather has its icon and label
 

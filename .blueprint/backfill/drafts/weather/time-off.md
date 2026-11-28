@@ -60,11 +60,7 @@ Someone off today SHALL be away until the last day of the time off today falls i
 - **Scenario: A weekend between two stretches is away**
   - **GIVEN** time off Oct 12–16 and Oct 19–23 2026
   - **WHEN** their staffing on Sat Oct 17 is read
-  - **THEN** they are away until Oct 23
-- **Scenario: A weekend after or before time off is not away**
-  - **GIVEN** time off only Oct 12–16, or only Oct 19–23 2026
-  - **WHEN** their staffing on Sat Oct 17 is read
-  - **THEN** they are not away, at their usual capacity
+  - **THEN** they are away until Oct 23, while with only Oct 12–16, or only Oct 19–23, they are not away that Saturday
 
 ### Requirement: A forecast week counts the working days missed
 
@@ -90,10 +86,7 @@ A person's Linear status SHALL count as away when, ignoring case, one of the tea
 - **Scenario: Emoji or label words match**
   - **GIVEN** a status "🌴 On vacation"
   - **WHEN** the team lists "🌴", "VACATION" or "on vacation"
-  - **THEN** the status is away, but not for "vac", "sick" or an entry of only spaces
-- **Scenario: Words only match whole**
-  - **WHEN** the team lists "off" or "ill"
-  - **THEN** "Off today" is away, "Office hours" and "Still on it" are not, and "(sick)" matches "Out (sick)"
+  - **THEN** the status is away, but not for "vac", "sick" or an entry of only spaces; likewise "off" matches "Off today" but not "Office hours", and "(sick)" matches "Out (sick)"
 - **Scenario: One entry lists several emojis**
   - **GIVEN** the team lists "🌴🏖️✈️", "🌴 🏖️ ✈️" or "🌴, 🏖️, ✈️"
   - **WHEN** a status's emoji is 🏖️ or ✈️

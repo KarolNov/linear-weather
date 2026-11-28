@@ -27,7 +27,7 @@ A person's urgent load MUST be unknown when it is counted in points and any of t
   - **GIVEN** someone holds just a High priority issue with no due date
   - **WHEN** the team's weather is read
   - **THEN** their weather is fog with the reason "Nothing urgent, but some work has no due date", while someone holding just a High priority issue due in six weeks has a known load of 0
-- **Scenario: Urgent work estimated at 0 points**
+- **Scenario: Urgent work estimated at 0 points** <!-- accepted -->
   - **GIVEN** counting points, someone holds two Do issues estimated at 0
   - **WHEN** the team's weather is read
   - **THEN** their load is 0, their weather is sunny and the reason is "2 urgent issues, estimated at 0 points"

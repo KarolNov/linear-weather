@@ -46,7 +46,8 @@
         "server/src/linear/team-issues.graphql": "a792955e2377",
         "server/src/linear/team-issues.ts": "0efb0723114d"
       },
-      "syncedCommit": "d4adb585ef5234b39c57de835921275ee55fc184"
+      "syncedCommit": "d4adb585ef5234b39c57de835921275ee55fc184",
+      "tags": 10
     },
     "linear/workspace": {
       "purpose": "Linear as one request sees it: the viewer, their teams and default team, each team's people and issues fetched once and batched across teams, and one issue by id",

@@ -36,7 +36,7 @@ A person's urgent load MUST be unknown when it is counted in points and any of t
 
 A person's fair share SHALL be the team's urgent load per full-time person (everyone present whose load could be measured, over their capacities added up) times their own capacity; people whose load is unknown, and anyone away, MUST be left out of it.
 
-- **Scenario: Unknown load left out of the average**
+- **Scenario: Unknown load left out of the average** <!-- accepted -->
   - **GIVEN** in issues, Tony holds 4 urgent, Steve 2, Wanda none and Thor only undated work
   - **WHEN** the team's weather is read
   - **THEN** the team average is 2 ((4 + 2 + 0) / 3), Tony is storm, Steve cloudy, Wanda sunny and Thor fog, and the team is storm with load 4 and the reason "Tony is in a storm"

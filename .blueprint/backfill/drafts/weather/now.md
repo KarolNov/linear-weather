@@ -108,7 +108,7 @@ The team SHALL be storm when someone away holds urgent work, someone is in a sto
   - **GIVEN** Natasha's only urgent issue is overdue and her load alone is 1.0× the average
   - **WHEN** the team's weather is read
   - **THEN** the team is storm with the reason "Natasha has overdue work; nobody is overloaded"
-- **Scenario: Load storm and late storm told apart**
+- **Scenario: Load storm and late storm told apart** <!-- accepted -->
   - **GIVEN** in issues, Natasha holds 1 overdue Do issue, Tony 4 urgent and Bruce and Steve nothing (average 1.25)
   - **WHEN** the team's weather is read
   - **THEN** the reason is "Tony is in a storm; Natasha has overdue work"

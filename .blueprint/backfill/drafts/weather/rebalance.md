@@ -30,7 +30,7 @@ Of the giver's movable issues, the move SHALL hand over the one that best evens 
   - **GIVEN** Ana holds urgent issues of 1, 5 and 8 points, Ben 2 and Cy 4
   - **WHEN** today's moves are planned in points
   - **THEN** the first move hands Ana's 5-point issue to Ben, leaving them at 9 and 7
-- **Scenario: Unimportant, low-priority work goes first**
+- **Scenario: Unimportant, low-priority work goes first** <!-- accepted -->
   - **GIVEN** Ana holds four urgent issues at priorities 1, 2, 3 and 4, Ben none and Cy one
   - **WHEN** today's moves are planned in issues
   - **THEN** the first move hands over Ana's priority-4 issue

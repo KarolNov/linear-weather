@@ -121,7 +121,7 @@ When no metric is asked for, the forecast SHALL count load in points only if eve
   - **GIVEN** Ana holds an estimated issue due Oct 24 and an unestimated one due Nov 18, urgent from Nov 5
   - **WHEN** a 4-week forecast is made from Oct 18 without a metric
   - **THEN** every week, the first included, counts in issues
-- **Scenario: Unestimated work past the horizon still allows points**
+- **Scenario: Unestimated work past the horizon still allows points** <!-- accepted -->
   - **GIVEN** the same issues
   - **WHEN** a 2-week forecast is made without a metric
   - **THEN** the weeks count in points

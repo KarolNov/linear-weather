@@ -18,7 +18,7 @@ Time off added on the board MUST be two real calendar dates, first and last day 
   - **GIVEN** today is Oct 18 2026
   - **WHEN** time off from Oct 10 to Oct 18 is added
   - **THEN** it is saved, though the board's date picker only offers start days from today on
-- **Scenario: Each bad range has its own message**
+- **Scenario: Each bad range has its own message** <!-- accepted -->
   - **GIVEN** today is Oct 18 2026
   - **WHEN** time off is added from Feb 30 to Mar 2, from Oct 23 to Oct 19, from Oct 1 to Oct 17, or from Oct 19 2026 to Oct 20 2027
   - **THEN** nothing is saved and the message is "Time off needs real dates, as YYYY-MM-DD.", "Time off can't end before it starts.", "That time off is already over." and "One stretch of time off covers at most 366 days." respectively

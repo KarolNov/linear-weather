@@ -120,7 +120,7 @@ A matching away status SHALL count as time off from today through the last day b
 
 A team's rules SHALL hold at most 10 away statuses of at most 40 characters each, trimmed, with blanks and repeats (ignoring case) dropped, empty until the team adds some, and kept as they were when a rules change leaves them out.
 
-- **Scenario: Tidied on save**
+- **Scenario: Tidied on save** <!-- accepted -->
   - **WHEN** a team saves away statuses " vacation " and "VACATION"
   - **THEN** its rules list just "vacation"; a team that never saved any lists none
 - **Scenario: Too many or too long**

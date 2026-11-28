@@ -64,7 +64,7 @@ A person whose load is measured and above 0 SHALL be storm when their load over 
 
 A person holding any Do or Delegate issue past its due date MUST be storm however light their load, including when their load can't be measured, and an overdue issue moved by hand from Do to Delegate MUST still count as overdue.
 
-- **Scenario: Late at an average load**
+- **Scenario: Late at an average load** <!-- accepted -->
   - **GIVEN** counting points, Natasha holds one overdue Do issue estimated at 1 and Bruce one Do issue at 1
   - **WHEN** the team's weather is read
   - **THEN** Natasha is storm with the reason "1 urgent point, 1.0× the team average; 1 issue overdue"

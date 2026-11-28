@@ -31,6 +31,10 @@
     "weather": {
       "ref": "https://app.notion.com/p/42643cce21f281c6ac89d894ddc7540f",
       "purpose": "Who is overloaded and what to do about it: weather now, the forecast and fog, capacity, time off, away statuses, rebalance, the sky"
+    },
+    "api": {
+      "ref": "https://app.notion.com/p/42643cce21f281599d52cf4644930622",
+      "purpose": "Our GraphQL server: schema, mutation error unions, trusted documents, query limits, D1 storage, sign-in and sessions"
     }
   },
   "specs": {
@@ -186,6 +190,69 @@
         "web/src/TimeOff.tsx": "5add86b72135"
       },
       "syncedCommit": "dd643fb64becceb92f5bc9362242116a47313f28"
+    },
+    "api/endpoint": {
+      "ref": "https://app.notion.com/p/42643cce21f281fb8929eb4860726cd1",
+      "specVersion": "f3511ce93abd445a",
+      "anchors": [
+        "server/src/index*"
+      ],
+      "anchorsFiles": {
+        "server/src/index.test.ts": "0d83d1c96466",
+        "server/src/index.ts": "0c70a6ebdf77"
+      },
+      "syncedCommit": "cff800589c8f4fad20726ed496122d370269238c"
+    },
+    "api/query-limits": {
+      "ref": "https://app.notion.com/p/42643cce21f281e28180c4a0936ca031",
+      "specVersion": "824a392aabc56498",
+      "anchors": [
+        "server/src/limits*"
+      ],
+      "anchorsFiles": {
+        "server/src/limits.test.ts": "e1e6b6edb06b",
+        "server/src/limits.ts": "6472b2c19ffd"
+      },
+      "syncedCommit": "2c5a1e245b2ea552b9c2c0ac7ef14f857cd7ec7f"
+    },
+    "api/schema": {
+      "ref": "https://app.notion.com/p/42643cce21f2816bb6abddeb4b819f85",
+      "specVersion": "35fb80ac61325f4c",
+      "anchors": [
+        "server/src/schema*"
+      ],
+      "anchorsFiles": {
+        "server/src/schema.test.ts": "0fe53a4e429c",
+        "server/src/schema.ts": "a77acc27f8ba"
+      },
+      "syncedCommit": "711b44170ca282d591ef7230d5b106b4a6043d5c"
+    },
+    "api/sign-in": {
+      "ref": "https://app.notion.com/p/42643cce21f281ebb08ac5cf379650e0",
+      "specVersion": "6cbd9b398fbb70ec",
+      "anchors": [
+        "server/src/auth*",
+        "server/src/linear-oauth.ts",
+        "server/src/session.ts"
+      ],
+      "anchorsFiles": {
+        "server/src/auth.test.ts": "b71a95053d1b",
+        "server/src/auth.ts": "0b631c54158b",
+        "server/src/linear-oauth.ts": "1e0e57469783",
+        "server/src/session.ts": "369e113a6f07"
+      },
+      "syncedCommit": "044223a1e7a4af236e63532426d70dbb436fd09c"
+    },
+    "api/trusted-documents": {
+      "ref": "https://app.notion.com/p/42643cce21f28139bf02d8cd00c4b372",
+      "specVersion": "17710db37631d821",
+      "anchors": [
+        "server/src/trusted-documents-plugin.ts"
+      ],
+      "anchorsFiles": {
+        "server/src/trusted-documents-plugin.ts": "8449a4b013dc"
+      },
+      "syncedCommit": "2c5a1e245b2ea552b9c2c0ac7ef14f857cd7ec7f"
     }
   },
   "changes": {}

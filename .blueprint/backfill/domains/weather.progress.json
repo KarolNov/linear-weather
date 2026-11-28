@@ -108,7 +108,8 @@
         "server/src/domain/rebalance.ts": "d078d71e9290",
         "web/src/RebalancePanel.tsx": "66414d0c52eb"
       },
-      "syncedCommit": "c72066b4a31c0e261b0f8a92a0c51e790b6b66ac"
+      "syncedCommit": "c72066b4a31c0e261b0f8a92a0c51e790b6b66ac",
+      "tags": 30
     },
     "weather/sky": {
       "purpose": "The board's sky follows the team's weather (clear, partly cloudy, grey with canvas rain, dark storm with lightning, hazy fog; a sunset behind sign-in), easing from one sky to the next with browser chrome to match; rain loads only once the sky turns wet and stops under reduced motion. Each kind of weather has its icon and label.",

@@ -422,6 +422,7 @@ describe("the rebalance panel", () => {
     await expect.element(page.getByText(/^Nothing to move: nobody/)).toBeInTheDocument();
   });
 
+  // @scenario weather/rebalance: Confirming a batch
   it("asks before making today's moves, and gives the keyboard back on Cancel", async () => {
     serverHolding();
     await openPanel(rebalancing([handOver(2), handOver(3)]));
@@ -478,6 +479,7 @@ describe("the rebalance panel", () => {
     await expect.element(page.getByRole("heading", { name: "Rebalancing Avengers" })).toHaveFocus();
   });
 
+  // @scenario weather/rebalance: The first of many fails
   it("takes the keyboard to the failure when one of today's moves fails", async () => {
     const server = serverHolding();
     const before = rebalancing([handOver(2), handOver(3)]);

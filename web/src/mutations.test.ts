@@ -438,6 +438,7 @@ describe("applying moves", () => {
       message,
     });
 
+    // @scenario weather/rebalance: Batch succeeds
     it("says whose one issue is now", () => {
       expect(
         describeMoves([moves[0] as Suggestion], {
@@ -450,6 +451,7 @@ describe("applying moves", () => {
       });
     });
 
+    // @scenario weather/rebalance: Batch succeeds
     it("lists every move made, and that the board is planned again", () => {
       expect(describeMoves(moves, { moved: moves, failed: null, team: null })).toEqual({
         status:
@@ -457,6 +459,7 @@ describe("applying moves", () => {
       });
     });
 
+    // @scenario weather/rebalance: A failure stops the rest
     it("says which went through, which failed and why, and that the rest weren't made", () => {
       expect(
         describeMoves(moves, { moved: [moves[0] as Suggestion], failed: failed(1), team: null }),
@@ -466,6 +469,7 @@ describe("applying moves", () => {
       });
     });
 
+    // @scenario weather/rebalance: The first of many fails
     it("doesn't speak of the rest when the first of many fails before any went through", () => {
       expect(describeMoves(moves, { moved: [], failed: failed(0), team: null })).toEqual({
         failure: "Couldn't hand AVG-1 to wanda, so the rest weren't made. Try later.",

@@ -409,6 +409,7 @@ describe("web worker", () => {
     expect(panel).not.toContain("Make all of today");
   });
 
+  // @scenario weather/rebalance: Confirming a batch
   it("asks before making today's moves, listing who gets what in order", () => {
     const clint = { id: "u-clint", name: "Clint Barton", avatarUrl: null };
     const second = {
@@ -477,6 +478,7 @@ describe("web worker", () => {
     expect(runningLate(away)).toEqual([]);
   });
 
+  // @scenario weather/rebalance: Someone stays in a storm
   it("warns that moves can't clear a storm overdue work causes", () => {
     const panel = renderToString(
       <RebalancePanel
@@ -511,6 +513,7 @@ describe("web worker", () => {
     expect(panel).not.toContain("after these moves");
   });
 
+  // @scenario weather/rebalance: Nothing to move
   it("says when there's nothing to move", () => {
     const panel = renderToString(
       <RebalancePanel

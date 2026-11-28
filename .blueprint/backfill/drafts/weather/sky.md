@@ -101,7 +101,7 @@ Under the reduced-motion preference the board's sky SHALL show no rain or lightn
 
 Each kind of weather SHALL have its own icon read out by its label: "Sunny" for sunny, "Partly cloudy" for cloudy, "Rain", "Storm", "Fog", and "Away" with a moon and stars for someone away.
 
-- **Scenario: Away shows the moon**
+- **Scenario: Away shows the moon** <!-- accepted -->
   - **WHEN** a person's weather is away
   - **THEN** their icon is a crescent moon with sparkles, read out as "Away"
 - **Scenario: Icon moves only under a hovering mouse**

@@ -32,7 +32,7 @@ The board's sky MUST NOT show away; a team whose weather were away SHALL get the
 
 When the shown team's weather changes, the board SHALL ease from the old sky to the new one over about 1.6 seconds, the new sky fading in over the old so no third sky shows through mid-change.
 
-- **Scenario: Rain turns to sun**
+- **Scenario: Rain turns to sun** <!-- accepted -->
   - **GIVEN** the board shows a rain sky
   - **WHEN** the team's weather changes to sunny
   - **THEN** the grey sky fades into the clear one, the extra clouds and the rain fade out, and the sunlight fades in, all over about 1.6 seconds

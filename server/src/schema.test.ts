@@ -802,6 +802,7 @@ describe("mutations", () => {
     });
   });
 
+  // @scenario sorting/quadrants: Linear cannot say what is in the cycle
   it("sorts the board without the cycle when Linear can't say what's in it", async () => {
     await new Store(env.DB).setRules(DEMO_TEAM.id, {
       ...DEFAULT_RULES,

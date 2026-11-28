@@ -18,6 +18,7 @@ const run = (issue: ClassifiableIssue, rules: QuadrantRules = DEFAULT_RULES) =>
   classify(issue, rules, TODAY);
 
 describe("classify with default rules", () => {
+  // @scenario sorting/quadrants: Important and urgent lands in Do
   it("puts important + urgent in Do", () => {
     expect(run({ priority: 2, dueDate: SOON })).toEqual({
       quadrant: "do",
@@ -39,6 +40,7 @@ describe("classify with default rules", () => {
     });
   });
 
+  // @scenario sorting/quadrants: Neither important nor urgent lands in Drop
   it("puts not important + not urgent in Drop", () => {
     expect(run({ priority: 4, dueDate: LATER })).toEqual({
       quadrant: "drop",
@@ -50,6 +52,7 @@ describe("classify with default rules", () => {
     expect(run({ priority, dueDate: SOON }).quadrant).toBe("do");
   });
 
+  // @scenario sorting/quadrants: No priority is never important
   it("treats No priority as not important", () => {
     expect(run({ priority: 0, dueDate: SOON })).toEqual({
       quadrant: "delegate",
@@ -57,6 +60,7 @@ describe("classify with default rules", () => {
     });
   });
 
+  // @scenario sorting/quadrants: Edge of the urgency window
   it("is urgent at 13 days and not urgent at exactly 14", () => {
     expect(run({ priority: 1, dueDate: "2026-10-31" }).quadrant).toBe("do");
     expect(run({ priority: 1, dueDate: "2026-11-01" })).toEqual({
@@ -72,6 +76,7 @@ describe("classify with default rules", () => {
     });
   });
 
+  // @scenario sorting/quadrants: Overdue issue is urgent
   it("treats overdue as urgent", () => {
     expect(run({ priority: 3, dueDate: "2026-10-17" })).toEqual({
       quadrant: "do",
@@ -91,6 +96,7 @@ describe("classify with default rules", () => {
     expect(run({ priority: 0, dueDate: null }).quadrant).toBe("drop");
   });
 
+  // @scenario sorting/quadrants: Across a daylight-saving change
   it("counts calendar days across a DST change", () => {
     // Europe and the US leave DST between these dates.
     expect(
@@ -104,6 +110,7 @@ describe("classify with default rules", () => {
 });
 
 describe("classify with custom rules", () => {
+  // @scenario sorting/quadrants: Undated issue follows the team's no-due-date choice
   it("can treat no due date as urgent", () => {
     const rules: QuadrantRules = { ...DEFAULT_RULES, noDueDate: "urgent" };
     expect(run({ priority: 2, dueDate: null }, rules)).toEqual({
@@ -113,6 +120,7 @@ describe("classify with custom rules", () => {
     expect(run({ priority: 4, dueDate: null }, rules).quadrant).toBe("delegate");
   });
 
+  // @scenario sorting/quadrants: Stricter threshold drops Medium
   it("honours a stricter priority threshold", () => {
     const rules: QuadrantRules = { ...DEFAULT_RULES, importantFrom: 2 };
     expect(run({ priority: 2, dueDate: SOON }, rules).quadrant).toBe("do");
@@ -125,6 +133,7 @@ describe("classify with custom rules", () => {
     expect(run({ priority: 2, dueDate: SOON }, rules).quadrant).toBe("schedule");
   });
 
+  // @scenario sorting/quadrants: Blocker counts as important
   it("counts an issue that blocks open work as important, whatever its priority", () => {
     const rules: QuadrantRules = { ...DEFAULT_RULES, blockersAreImportant: true };
     expect(run({ priority: 4, dueDate: SOON, blocking: true }, rules)).toEqual({
@@ -145,6 +154,7 @@ describe("classify with custom rules", () => {
     });
   });
 
+  // @scenario sorting/quadrants: Reason with the cycle
   it("counts an issue in the current cycle as urgent, whatever its due date", () => {
     const rules: QuadrantRules = { ...DEFAULT_RULES, currentCycleIsUrgent: true };
     expect(run({ priority: 2, dueDate: LATER, inCurrentCycle: true }, rules)).toEqual({
@@ -161,6 +171,7 @@ describe("classify with custom rules", () => {
     });
   });
 
+  // @scenario sorting/quadrants: Current cycle counts as urgent until it ends
   it("stops counting the cycle once it ends", () => {
     const rules: QuadrantRules = { ...DEFAULT_RULES, currentCycleIsUrgent: true };
     const cycle = { inCurrentCycle: true, currentCycleEndsOn: TODAY };
@@ -186,6 +197,7 @@ describe("becomesUrgentOn", () => {
   const on = (dueDate: string | null, rules: QuadrantRules = DEFAULT_RULES) =>
     becomesUrgentOn({ dueDate }, rules, TODAY);
 
+  // @scenario sorting/quadrants: Turns urgent 13 days before its due date
   it("is 13 days before the due date with the default 14-day window", () => {
     expect(on(LATER)).toBe("2026-11-17");
   });
@@ -220,10 +232,12 @@ describe("becomesUrgentOn", () => {
     expect(on(TODAY)).toBe(TODAY);
   });
 
+  // @scenario sorting/quadrants: Overdue issue turns urgent today, not in the past
   it("is today, not a past date, when the issue is overdue", () => {
     expect(on("2026-09-18")).toBe(TODAY);
   });
 
+  // @scenario sorting/quadrants: Undated issue never turns urgent
   it("is null when there's no due date", () => {
     expect(on(null)).toBeNull();
   });

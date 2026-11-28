@@ -160,6 +160,7 @@ describe("blocksOpenWork", () => {
     ).toBe(true);
   });
 
+  // @scenario sorting/quadrants: Blocking only finished work does not count
   it("is false when everything it blocks is done", () => {
     expect(
       blocksOpenWork(

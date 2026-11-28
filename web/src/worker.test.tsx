@@ -313,6 +313,7 @@ describe("web worker", () => {
     expect(healthy).not.toContain("Backlog rot:");
   });
 
+  // @scenario sorting/quadrants: Reason shown on the board
   it("marks issues placed by hand, saying where the rules would put them", async () => {
     const reason = "Placed by hand; the rules say Drop (Low priority, no due date)";
     const pinned = {

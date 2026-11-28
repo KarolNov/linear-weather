@@ -24,7 +24,8 @@
         "server/src/domain/quadrant.ts": "9841b20362a8",
         "web/src/quadrants.ts": "9c5fe3f5f211"
       },
-      "syncedCommit": "0a3430fb3fbb51ac9cabae58315d84da27fb28ea"
+      "syncedCommit": "0a3430fb3fbb51ac9cabae58315d84da27fb28ea",
+      "tags": 17
     },
     "sorting/team-rules": {
       "purpose": "Let a PM edit a team's sorting rules, validated field by field, with defaults for teams that never set them",

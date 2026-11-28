@@ -152,7 +152,8 @@
       "anchorsFiles": {
         "web/src/motion.ts": "e92ed8d1849c"
       },
-      "syncedCommit": "26c32995e74eadaad5c9530045ef4d584f755954"
+      "syncedCommit": "26c32995e74eadaad5c9530045ef4d584f755954",
+      "tags": 3
     }
   },
   "glue": [

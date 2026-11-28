@@ -1,0 +1,70 @@
+{
+  "domain": "weather",
+  "passes": {
+    "2": "done",
+    "3": "pending",
+    "4": "pending",
+    "5": "pending"
+  },
+  "capabilities": {
+    "weather/now": {
+      "purpose": "Each person's weather today (sunny, cloudy, rain, storm, fog, away) from their urgent Do + Delegate load against their fair share, and how evenly the team's urgent load is spread; overdue urgent work is a storm.",
+      "anchors": [
+        "server/src/domain/weather*"
+      ],
+      "existing": false,
+      "ref": null
+    },
+    "weather/capacity": {
+      "purpose": "How much of a full-time week someone works: a capacity from the client is checked (above 0, at most full time, whole percent) and described (\"half time\", \"60% time\"); fair share scales with it.",
+      "anchors": [
+        "server/src/domain/capacity*"
+      ],
+      "existing": false,
+      "ref": null
+    },
+    "weather/forecast": {
+      "purpose": "The weather week by week ahead (1 to 12 weeks) as dated issues turn urgent: hand placements stay put, work leaves the load once due, undated work is fog, time off lowers a week's capacity.",
+      "anchors": [
+        "server/src/domain/forecast*"
+      ],
+      "existing": false,
+      "ref": null
+    },
+    "weather/time-off": {
+      "purpose": "Days someone is away: ranges added and removed on the board (up to 8, each at most 366 days), and a Linear status the team lists as away, read as time off until it clears. Someone away a whole period has no share of its urgent load; away part of a forecast week, a smaller one.",
+      "anchors": [
+        "server/src/domain/time-off*",
+        "server/src/domain/away-status*",
+        "web/src/TimeOff.tsx"
+      ],
+      "existing": false,
+      "ref": null
+    },
+    "weather/rebalance": {
+      "purpose": "Suggested reassignments, now or in the weeks ahead, that clear rain and storms: greedy moves from the busiest to the least busy for their capacity, work held by someone away first, never onto someone overdue or away; the board confirms and applies them in Linear.",
+      "anchors": [
+        "server/src/domain/rebalance*",
+        "web/src/RebalancePanel.tsx"
+      ],
+      "existing": false,
+      "ref": null
+    },
+    "weather/sky": {
+      "purpose": "The board's sky follows the team's weather (clear, partly cloudy, grey with canvas rain, dark storm with lightning, hazy fog; a sunset behind sign-in), easing from one sky to the next with browser chrome to match; rain loads only once the sky turns wet and stops under reduced motion. Each kind of weather has its icon and label.",
+      "anchors": [
+        "ui/src/Sky*",
+        "ui/src/WeatherIcon*",
+        "ui/src/rain*",
+        "ui/src/useRain*",
+        "web/src/weather.ts"
+      ],
+      "existing": false,
+      "ref": null
+    }
+  },
+  "glue": [],
+  "folded": false,
+  "covered": true,
+  "ref": "https://app.notion.com/p/42643cce21f281c6ac89d894ddc7540f"
+}

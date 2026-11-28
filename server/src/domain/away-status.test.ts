@@ -13,12 +13,14 @@ const vacation = {
 };
 
 describe("isAwayStatus", () => {
+  // @scenario weather/time-off: Emoji or label words match
   it("matches the emoji exactly, or text in the label, ignoring case", () => {
     expect(isAwayStatus(vacation, ["🌴"])).toBe(true);
     expect(isAwayStatus(vacation, ["VACATION"])).toBe(true);
     expect(isAwayStatus(vacation, ["sick", "on vacation"])).toBe(true);
   });
 
+  // @scenario weather/time-off: Emoji or label words match
   it("matches words in the label only whole", () => {
     expect(isAwayStatus(vacation, ["vac"])).toBe(false);
     expect(isAwayStatus({ statusLabel: "Office hours" }, ["off"])).toBe(false);
@@ -27,17 +29,20 @@ describe("isAwayStatus", () => {
     expect(isAwayStatus({ statusLabel: "Out (sick)" }, ["(sick)"])).toBe(true);
   });
 
+  // @scenario weather/time-off: Shortcodes and variation selectors
   it("ignores variation selectors", () => {
     expect(isAwayStatus({ statusEmoji: "🏖️" }, ["🏖"])).toBe(true);
     expect(isAwayStatus({ statusEmoji: "✈" }, ["🌴✈️"])).toBe(true);
   });
 
+  // @scenario weather/time-off: Shortcodes and variation selectors
   it("matches a common shortcode with its emoji, either way round", () => {
     expect(isAwayStatus({ statusEmoji: ":palm_tree:" }, ["🌴"])).toBe(true);
     expect(isAwayStatus({ statusEmoji: "🏖️" }, [":beach_with_umbrella:"])).toBe(true);
     expect(isAwayStatus({ statusEmoji: ":palm_tree:" }, ["🏖️✈️"])).toBe(false);
   });
 
+  // @scenario weather/time-off: Emoji or label words match
   it("doesn't match anything else", () => {
     expect(isAwayStatus(vacation, [])).toBe(false);
     expect(isAwayStatus(vacation, ["sick"])).toBe(false);
@@ -52,6 +57,7 @@ describe("isAwayStatus", () => {
 describe("isAwayStatus with several emojis in one entry", () => {
   const status = (statusEmoji: string) => ({ statusEmoji, statusLabel: "Out" });
 
+  // @scenario weather/time-off: One entry lists several emojis
   it.each(["🌴🏖️✈️", "🌴 🏖️ ✈️", "🌴, 🏖️, ✈️"])("matches any emoji listed in %s", (entry) => {
     expect(isAwayStatus(status("🏖️"), [entry])).toBe(true);
     expect(isAwayStatus(status("✈️"), [entry])).toBe(true);
@@ -83,12 +89,14 @@ describe("emojisIn", () => {
 });
 
 describe("lastDay", () => {
+  // @scenario weather/time-off: Clears in their time zone
   it("is the date it clears in their time zone", () => {
     // 23:30 UTC on Nov 20 is already Nov 21 in Zagreb, but Nov 20 in New York.
     expect(lastDay("2026-11-20T23:30:00.000Z", "Europe/Zagreb")).toBe("2026-11-21");
     expect(lastDay("2026-11-20T23:30:00.000Z", "America/New_York")).toBe("2026-11-20");
   });
 
+  // @scenario weather/time-off: Clears in their time zone
   it("is the day before, for a status that clears at midnight", () => {
     // Midnight in Zagreb is 23:00 UTC the day before.
     expect(lastDay("2026-11-20T23:00:00.000Z", "Europe/Zagreb")).toBe("2026-11-20");
@@ -115,6 +123,7 @@ describe("statusTimeOff", () => {
     });
   });
 
+  // @scenario weather/time-off: No end date covers this week only
   it("is away this week only when the status has no end date", () => {
     expect(statusTimeOff({ ...vacation, statusUntilAt: null }, ["🌴"], TODAY)).toEqual({
       id: STATUS_TIME_OFF_ID,
@@ -124,6 +133,7 @@ describe("statusTimeOff", () => {
     });
   });
 
+  // @scenario weather/time-off: Unlisted or cleared statuses count for nothing
   it("is nothing for a status the team doesn't list, or one already over", () => {
     expect(statusTimeOff(vacation, [], TODAY)).toBeNull();
     expect(statusTimeOff(vacation, ["sick"], TODAY)).toBeNull();
@@ -142,11 +152,13 @@ describe("away by status, with time off", () => {
   const status = statusTimeOff(vacation, ["🌴"], TODAY) as TimeOff;
   const added: TimeOff = { id: "t1", startsOn: "2026-11-23", endsOn: "2026-11-27" };
 
+  // @scenario weather/time-off: Status named as the reason
   it("names the status as what says they're away", () => {
     const { away } = staffingOn(1, [status], TODAY);
     expect(away && describeAway(away)).toBe("Away until Nov 21 (Linear status 🌴 On vacation)");
   });
 
+  // @scenario weather/time-off: Status and board time off run together
   it("is away whenever either says so, naming both when they run together", () => {
     // The status runs to Saturday and time off starts Monday: one stretch away.
     const { away } = staffingOn(1, [added, status], TODAY);
@@ -158,6 +170,7 @@ describe("away by status, with time off", () => {
     expect(later.away && describeAway(later.away)).toBe("Away until Nov 27");
   });
 
+  // @scenario weather/time-off: No end date covers this week only
   it("is away for the forecast's first week when the status has no end date", () => {
     const open = statusTimeOff({ ...vacation, statusUntilAt: null }, ["🌴"], TODAY) as TimeOff;
     const first = staffingFor(1, [open], TODAY, "2026-11-24");

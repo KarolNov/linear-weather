@@ -349,6 +349,7 @@ describe("parseRules", () => {
   });
 
   // @scenario sorting/team-rules: Tidy on save
+  // @scenario weather/time-off: Tidied on save
   it("tidies away statuses: trimmed, blanks dropped, each once whatever its case", () => {
     expect(
       parseRules({ ...DEFAULT_RULES, awayStatuses: [" Vacation ", "", "🌴", "vacation", "  "] })
@@ -357,6 +358,7 @@ describe("parseRules", () => {
   });
 
   // @scenario sorting/team-rules: Too many or too long away statuses
+  // @scenario weather/time-off: Too many or too long
   it("refuses too many away statuses, or one too long", () => {
     const many = Array.from({ length: 11 }, (_, i) => `status ${i}`);
     expect(problemFields({ ...DEFAULT_RULES, awayStatuses: many })).toEqual(["awayStatuses"]);

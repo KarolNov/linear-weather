@@ -87,7 +87,8 @@
         "server/src/domain/time-off.ts": "41ff75f48f91",
         "web/src/TimeOff.tsx": "5add86b72135"
       },
-      "syncedCommit": "dd643fb64becceb92f5bc9362242116a47313f28"
+      "syncedCommit": "dd643fb64becceb92f5bc9362242116a47313f28",
+      "tags": 30
     },
     "weather/rebalance": {
       "purpose": "Suggested reassignments, now or in the weeks ahead, that clear rain and storms: greedy moves from the busiest to the least busy for their capacity, work held by someone away first, never onto someone overdue or away; the board confirms and applies them in Linear.",

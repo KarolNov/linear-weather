@@ -21,6 +21,8 @@ const off = (startsOn: string, endsOn: string): TimeOff => ({
 });
 
 describe("parseTimeOff", () => {
+  // @scenario weather/time-off: A week ahead is accepted
+  // @scenario weather/time-off: Time off that started already but ends today is accepted
   it("takes real dates, in order, not over yet", () => {
     expect(parseTimeOff("2026-10-19", "2026-10-23", TODAY)).toEqual({
       startsOn: "2026-10-19",
@@ -32,6 +34,7 @@ describe("parseTimeOff", () => {
     });
   });
 
+  // @scenario weather/time-off: Each bad range has its own message
   it.each([
     ["2026-02-30", "2026-03-02", "Time off needs real dates, as YYYY-MM-DD."],
     ["2026-10-23", "2026-10-19", "Time off can't end before it starts."],
@@ -43,6 +46,7 @@ describe("parseTimeOff", () => {
 });
 
 describe("upcoming", () => {
+  // @scenario weather/time-off: Past stretches drop off the list
   it("keeps what isn't over, soonest first", () => {
     const later = off("2026-11-02", "2026-11-06");
     const now = off("2026-10-16", "2026-10-20");
@@ -56,6 +60,7 @@ describe("awayUntil", () => {
     expect(awayUntil([off("2026-10-19", "2026-10-21")], "2026-10-22")).toBeNull();
   });
 
+  // @scenario weather/time-off: Joined stretches run on
   it("joins stretches that meet, overlap or only have a weekend between them", () => {
     const timeOff = [
       off("2026-10-19", "2026-10-23"),
@@ -79,6 +84,7 @@ describe("staffing", () => {
     expect(staffingOn(0.5, timeOff, "2026-10-21")).toEqual({ capacity: 0.5 });
   });
 
+  // @scenario weather/time-off: Two days off of five
   it("lowers a week's capacity by the working days off", () => {
     // Two of Oct 19–23 off; the weekend doesn't count.
     const timeOff = [off("2026-10-17", "2026-10-20")];
@@ -86,6 +92,7 @@ describe("staffing", () => {
     expect(staffingFor(0.5, timeOff, TODAY, "2026-10-24")).toEqual({ capacity: 0.3, daysOff: 2 });
   });
 
+  // @scenario weather/time-off: Every working day off is away
   it("is away a week whose working days are all off", () => {
     const timeOff = [off("2026-10-19", "2026-10-23"), off("2026-10-26", "2026-10-27")];
     expect(staffingFor(1, timeOff, TODAY, "2026-10-24")).toEqual({
@@ -102,6 +109,7 @@ describe("staffing", () => {
 });
 
 describe("describing", () => {
+  // @scenario weather/time-off: Staffing wording
   it("names a date and a reduced week", () => {
     expect(shortDate("2026-11-20")).toBe("Nov 20");
     expect(describeStaffing(1)).toBe("");
@@ -128,6 +136,7 @@ describe("describing", () => {
 });
 
 describe("time off fixes", () => {
+  // @scenario weather/time-off: The demo keeps a month at most
   it("holds a store to a shorter longest stretch", () => {
     expect(parseTimeOff("2026-10-19", "2026-11-18", TODAY, 31)).toEqual({
       startsOn: "2026-10-19",
@@ -138,6 +147,7 @@ describe("time off fixes", () => {
     });
   });
 
+  // @scenario weather/time-off: A weekend between two stretches is away
   it("counts a weekend between two stretches as time off, but not one after the last", () => {
     const first = off("2026-10-12", "2026-10-16");
     // Saturday Oct 17.
@@ -151,6 +161,7 @@ describe("time off fixes", () => {
     });
   });
 
+  // @scenario weather/time-off: One day present never rounds to nothing
   it("never brings a capacity to 0 for a week with a day present", () => {
     expect(staffingFor(0.02, [off("2026-10-19", "2026-10-22")], TODAY, "2026-10-24")).toEqual({
       capacity: 0.01,

@@ -149,7 +149,7 @@ With no storm or rain on the team, it SHALL be sunny with "Nothing urgent on any
   - **GIVEN** the only person holds only work due in six weeks
   - **WHEN** the team's weather is read
   - **THEN** the team is sunny with the reason "Nothing urgent on anyone's plate"
-- **Scenario: Everyone but one away**
+- **Scenario: Everyone but one away** <!-- accepted -->
   - **GIVEN** Ana is away with nothing urgent and Ben holds 1 urgent issue
   - **WHEN** the team's weather is read
   - **THEN** the team is fog with the reason "Everyone but Ben is away", and with Ben away too, "Everyone is away"

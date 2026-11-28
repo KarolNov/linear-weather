@@ -3,7 +3,7 @@
   "passes": {
     "2": "done",
     "3": "done",
-    "4": "pending",
+    "4": "in-progress",
     "5": "pending"
   },
   "capabilities": {
@@ -24,7 +24,8 @@
         "server/src/domain/weather.test.ts": "f0c1a79bc08a",
         "server/src/domain/weather.ts": "cd60283a7f74"
       },
-      "syncedCommit": "10bbd051a96d727980d69d1dbb38038bb7bfaae0"
+      "syncedCommit": "10bbd051a96d727980d69d1dbb38038bb7bfaae0",
+      "tags": 26
     },
     "weather/capacity": {
       "purpose": "How much of a full-time week someone works: a capacity from the client is checked (above 0, at most full time, whole percent) and described (\"half time\", \"60% time\"); fair share scales with it.",

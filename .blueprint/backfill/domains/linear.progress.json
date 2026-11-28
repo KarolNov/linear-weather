@@ -3,7 +3,7 @@
   "passes": {
     "2": "done",
     "3": "done",
-    "4": "pending",
+    "4": "in-progress",
     "5": "pending"
   },
   "capabilities": {
@@ -148,7 +148,8 @@
         "server/src/db/demo-store.ts": "64b703a7b404",
         "server/src/linear/demo.ts": "42f6f3ffda97"
       },
-      "syncedCommit": "c91ce4d24453d03f655eea93814443eab56352a0"
+      "syncedCommit": "c91ce4d24453d03f655eea93814443eab56352a0",
+      "tags": 37
     }
   },
   "glue": [

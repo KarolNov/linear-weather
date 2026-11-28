@@ -30,6 +30,7 @@ describe("demoIssues", () => {
     expect(demoIssues(TODAY)).toEqual(issues);
   });
 
+  // @scenario linear/demo: Tomorrow shifts every due date by a day
   it("keeps due dates relative to today", () => {
     const tomorrow = demoIssues("2026-10-19");
     expect(tomorrow.map((i) => i.dueDate)).toEqual(
@@ -55,6 +56,8 @@ describe("demoIssues", () => {
     expect(issues.some((i) => i.assignee === null)).toBe(true);
   });
 
+  // @scenario linear/demo: Avengers' loads
+  // @scenario linear/demo: Wanda has an empty plate
   it("gives each Avenger the load the sign-in preview shows", () => {
     const byName = new Map<string, IssueCard[]>();
     for (const issue of issues) {
@@ -91,6 +94,7 @@ describe("demoIssues", () => {
 describe("DemoLinear", () => {
   const demo = new DemoLinear({ today: TODAY });
 
+  // @scenario linear/demo: Handed over and back
   it("keeps only issues handed to someone other than whoever the demo gives them to", async () => {
     const assignments = inMemory();
     const linear = new DemoLinear({ today: TODAY, assignments });
@@ -110,6 +114,7 @@ describe("DemoLinear", () => {
     expect(assignments.assignee("demo-issue-avg-10")).toBeUndefined();
   });
 
+  // @scenario linear/demo: Not to someone off the team
   it("won't hand an issue to someone off its team, as Linear won't to someone it doesn't know", async () => {
     await expect(
       new DemoLinear({ today: TODAY }).request(ReassignIssueDocument, {
@@ -119,6 +124,7 @@ describe("DemoLinear", () => {
     ).rejects.toThrow("Entity not found: User");
   });
 
+  // @scenario linear/demo: Signed in as Nick Fury
   it("signs you in as Nick Fury", async () => {
     expect(await demo.request(ViewerDocument)).toEqual({ viewer: DEMO_VIEWER });
   });
@@ -127,6 +133,7 @@ describe("DemoLinear", () => {
     expect(await fetchOpenIssues(demo, [DEMO_TEAM.id])).toEqual(ofTeam(issues, DEMO_TEAM.id));
   });
 
+  // @scenario linear/demo: Unknown teams are left out
   it("serves several teams' issues and members at once", async () => {
     const both = await fetchOpenIssues(demo, [DEMO_TEAM.id, DEMO_OPS_TEAM.id]);
     expect(both).toEqual([
@@ -148,6 +155,7 @@ describe("DemoLinear", () => {
     });
   });
 
+  // @scenario linear/demo: Clint's vacation ends the day after tomorrow
   it("puts Clint on vacation until the end of the day after tomorrow", async () => {
     const clint = (await fetchOpenIssues(demo, [DEMO_TEAM.id])).find(
       ({ assignee }) => assignee?.name === "Clint Barton",
@@ -156,6 +164,7 @@ describe("DemoLinear", () => {
     expect(clint && lastDay(clint.statusUntilAt as string, clint.timezone)).toBe(addDays(TODAY, 2));
   });
 
+  // @scenario linear/demo: Paged like Linear
   it("pages like Linear", async () => {
     const pages: OpenIssue[][] = [];
     let after: string | null = null;
@@ -173,6 +182,7 @@ describe("DemoLinear", () => {
     expect(pages.flat()).toEqual(ofTeam(issues, DEMO_TEAM.id));
   });
 
+  // @scenario linear/demo: Unknown teams are left out
   it("has no issues for other teams", async () => {
     expect(await fetchOpenIssues(demo, ["some-other-team"])).toEqual([]);
   });
@@ -188,6 +198,7 @@ describe("DemoLinear", () => {
     }
   });
 
+  // @scenario linear/demo: A cursor it didn't issue
   it("rejects cursors it didn't issue", async () => {
     await expect(
       demo.request(OpenIssuesDocument, { teamIds: [DEMO_TEAM.id], first: 20, after: "abc" }),

@@ -164,12 +164,14 @@ describe("POST /graphql", () => {
     });
 
     // @scenario api/endpoint: Visitors don't see each other's demo
+    // @scenario linear/demo: Two visitors don't see each other's changes
     it("keeps each visitor's changes from every other visitor", async () => {
       await browser()(dropAvg1);
       expect(board((await browser()(placed)).body.data)).toEqual({ window: 14, dropped: [] });
     });
 
     // @scenario api/endpoint: No cookie when nothing changed
+    // @scenario linear/demo: Cookie only when something changed
     it("sets no cookie when nothing changed", async () => {
       const { res } = await browser()(placed);
       expect(res.headers.get("set-cookie")).toBeNull();

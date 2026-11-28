@@ -770,6 +770,7 @@ describe("mutations", () => {
   });
 
   // @scenario sorting/hand-placement: Reason counts the team's opt-in rules
+  // @scenario linear/demo: Blockers move only when a team counts them
   it("counts blockers as important once the team does, on the board and placed alone", async () => {
     const quadrantOf = async (issueId: string) => {
       const { team } = await data(TEAM_QUERY, { teamId: DEMO_TEAM.id });

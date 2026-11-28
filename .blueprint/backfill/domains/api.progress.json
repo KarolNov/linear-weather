@@ -1,0 +1,51 @@
+{
+  "domain": "api",
+  "passes": {
+    "2": "done",
+    "3": "pending",
+    "4": "pending",
+    "5": "pending"
+  },
+  "capabilities": {
+    "api/endpoint": {
+      "purpose": "Serve /graphql and /health: JSON bodies only, the demo from the visitor's cookie, Linear's rate limit and rejected tokens as coded errors, GraphiQL on localhost only",
+      "anchors": [
+        "server/src/index*"
+      ]
+    },
+    "api/sign-in": {
+      "purpose": "Sign in with Linear over OAuth with PKCE, keep the session's tokens server-side and fresh, sign out and revoke them, and take a personal API key on localhost",
+      "anchors": [
+        "server/src/auth*",
+        "server/src/linear-oauth.ts",
+        "server/src/session.ts"
+      ]
+    },
+    "api/schema": {
+      "purpose": "The GraphQL contract the board relies on: its queries, the team update subscription, and mutations that answer with success or a typed failure",
+      "anchors": [
+        "server/src/schema*"
+      ]
+    },
+    "api/trusted-documents": {
+      "purpose": "Off localhost, run only the board's own operations, sent by documentId, and refuse any other query",
+      "anchors": [
+        "server/src/trusted-documents-plugin.ts"
+      ]
+    },
+    "api/query-limits": {
+      "purpose": "Refuse a query deeper than 10 fields or dearer than 10,000 points by Linear's cost model, before it runs",
+      "anchors": [
+        "server/src/limits*"
+      ]
+    }
+  },
+  "glue": [
+    "server/src/db/store*",
+    "server/src/db/tables*",
+    "server/src/env.d.ts"
+  ],
+  "folded": false,
+  "covered": true,
+  "ref": "https://app.notion.com/p/42643cce21f281599d52cf4644930622"
+}

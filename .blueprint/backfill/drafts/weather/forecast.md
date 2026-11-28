@@ -48,7 +48,7 @@ The forecast SHALL treat an issue due today or later as done once its due date i
   - **GIVEN** today is Oct 18 and Ben holds one issue due Oct 24
   - **WHEN** a 2-week forecast is made
   - **THEN** Ben's load is 1 then 0
-- **Scenario: Due mid-week is already done**
+- **Scenario: Due mid-week is already done** <!-- accepted -->
   - **GIVEN** Cy holds one issue due Oct 19
   - **WHEN** a 2-week forecast is made from Oct 18
   - **THEN** Cy's load is 0 in both weeks

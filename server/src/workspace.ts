@@ -90,15 +90,21 @@ export class Workspace {
   }
 
   /**
-   * The team asked for, else the first the viewer is on, else the first by name, so a board
-   * always has something to show. Null when there are no teams.
+   * The team asked for, by id or by key (as in `OPS`, any case), else the first the viewer is
+   * on, else the first by name, so a board always has something to show. Null when there are
+   * no teams.
    */
-  async team(id?: string | null): Promise<Team | null> {
-    // Most loads ask for a team picked before, so fetch its work alongside the team list
-    // rather than after it. If it turns out not to be one of theirs, it goes unused.
+  async team({ id, key }: { id?: string | null; key?: string | null } = {}): Promise<Team | null> {
+    // A load by id asks for a team picked before, so fetch its work alongside the team list
+    // rather than after it. If it turns out not to be one of theirs, it goes unused. A key
+    // only names a team once the list is in.
     if (id) this.teamWork(id).catch(() => {});
     const { all, theirs } = await this.loadTeams();
-    const asked = all.find((t) => t.id === id);
+    const asked = id
+      ? all.find((t) => t.id === id)
+      : key
+        ? all.find((t) => t.key.toLowerCase() === key.toLowerCase())
+        : undefined;
     if (id && !asked) this.abandoned.add(id);
     return asked ?? all.find((t) => theirs.has(t.id)) ?? all[0] ?? null;
   }

@@ -1596,7 +1596,7 @@ function failingWith(error: Error): LinearSource {
 
 describe("the web app's board query", () => {
   it("is valid against the schema and loads the demo board", async () => {
-    const board = await data(BOARD_QUERY, { teamId: null });
+    const board = await data(BOARD_QUERY, { teamKey: null });
     expect(board.viewer).toMatchObject({ name: "Nick Fury" });
     expect(board.team).toMatchObject({ name: "Avengers" });
   });
@@ -1729,7 +1729,7 @@ describe("Linear requests per query", () => {
   }
 
   it("loads the board in one request per kind of data, however many people are on it", async () => {
-    expect(await linearRequests(BOARD_QUERY, { teamId: null })).toEqual([
+    expect(await linearRequests(BOARD_QUERY, { teamKey: null })).toEqual([
       "OpenIssues",
       "Teams",
       "TeamsMembers",

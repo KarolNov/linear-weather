@@ -11,6 +11,17 @@
   "tickets": {
     "tracker": "none"
   },
+  "tests": {
+    "kinds": {
+      "browser": [
+        "**/*.browser.test.tsx"
+      ],
+      "unit": [
+        "**/*.test.ts",
+        "**/*.test.tsx"
+      ]
+    }
+  },
   "project": "https://app.notion.com/p/40a43cce21f281749f6afeb909a08e0e",
   "domains": {
     "sorting": {

@@ -106,7 +106,7 @@
     "server/src/db/tables*",
     "server/src/env.d.ts"
   ],
-  "folded": false,
+  "folded": true,
   "covered": true,
   "ref": "https://app.notion.com/p/42643cce21f281599d52cf4644930622"
 }

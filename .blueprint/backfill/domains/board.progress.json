@@ -65,7 +65,8 @@
       "anchorsFiles": {
         "web/src/InfoPages.tsx": "25371ce347f8"
       },
-      "syncedCommit": "2681af1a510f2091ca7df64e367c27249c3c3b56"
+      "syncedCommit": "2681af1a510f2091ca7df64e367c27249c3c3b56",
+      "tags": 7
     },
     "board/shell": {
       "purpose": "The signed-in board page: team header with its weather and backlog-rot flag, each person's matrix, board unavailable or rate limited, live updates, a status and focus after each change, failures that take the keyboard, and panels docked on wide screens",

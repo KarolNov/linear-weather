@@ -678,6 +678,9 @@ describe("web worker", () => {
   });
 
   // @scenario board/pages: About served without the server
+  // @scenario board/info-pages: About page is served without the server
+  // @scenario board/info-pages: Privacy page is served without the server
+  // @scenario board/info-pages: Each page carries only its own content
   it.each([
     ["/about", "About · Weather Forecast for Linear", "How it works", "Who else sees it"],
     ["/privacy", "Privacy · Weather Forecast for Linear", "What the app keeps", "How it works"],
@@ -696,6 +699,7 @@ describe("web worker", () => {
 
   // @scenario board/pages: Public page ships no script
   // @scenario board/pages: Sign-in page carries its data
+  // @scenario board/info-pages: About ships without the client script
   it("leaves the client script off the public pages in production", async () => {
     vi.stubEnv("DEV", false);
     try {
@@ -710,6 +714,7 @@ describe("web worker", () => {
     }
   });
 
+  // @scenario board/info-pages: About links the privacy page from its text
   it("links the privacy page from the about page's text", async () => {
     const { bindings } = serverReturning(null);
     const page = await (await app.request("/about", {}, bindings)).text();
@@ -717,6 +722,8 @@ describe("web worker", () => {
   });
 
   // @scenario board/pages: About without a session offers sign-in
+  // @scenario board/info-pages: Browser with a session is offered the board
+  // @scenario board/info-pages: Signed-out visitor is offered sign-in and the demo
   it("offers the board, not sign-in, on /about to a browser with a session", async () => {
     const { bindings } = serverReturning(null);
     const signedIn = await (

@@ -108,7 +108,7 @@ The forecast's moves SHALL start from the board as today's moves leave it. They 
   - **GIVEN** Ana holds 4 urgent issues due Oct 31, Ben 3 due Nov 5 (urgent in week 1), and Cy and Dee none
   - **WHEN** today's moves are planned, and then the forecast's
   - **THEN** today Ana hands one each to Ben, Cy and Dee, and in week 1 Ben hands one to Ana and one to Cy
-- **Scenario: Away for a week ahead**
+- **Scenario: Away for a week ahead** <!-- accepted -->
   - **GIVEN** Ana is away all of week 3 and holds 2 issues due Nov 18, and Ben and Cy hold none
   - **WHEN** the forecast's moves are planned
   - **THEN** one goes to Ben and one to Cy in week 3, the first with the reason "Ana is away until Nov 6; Ben goes to 2.0× the team average"

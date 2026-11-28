@@ -40,7 +40,7 @@ A person's fair share SHALL be the team's urgent load per full-time person (ever
   - **GIVEN** in issues, Tony holds 4 urgent, Steve 2, Wanda none and Thor only undated work
   - **WHEN** the team's weather is read
   - **THEN** the team average is 2 ((4 + 2 + 0) / 3), Tony is storm, Steve cloudy, Wanda sunny and Thor fog, and the team is storm with load 4 and the reason "Tony is in a storm"
-- **Scenario: Part-time share**
+- **Scenario: Part-time share** <!-- accepted -->
   - **GIVEN** Ana at half time and Ben full time each hold 6 urgent issues and Cy holds 3
   - **WHEN** the team's weather is read
   - **THEN** the team average is 6 per full-time person (15 over 2.5), Ana's share is 3 and she is storm with the reason "6 urgent issues at half time, 2.0× their share", Ben is cloudy and Cy sunny

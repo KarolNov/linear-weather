@@ -36,7 +36,16 @@
         "accepted": 20,
         "amended": 0,
         "rejected": 0
-      }
+      },
+      "ref": "https://app.notion.com/p/42643cce21f281ebb08ac5cf379650e0",
+      "specVersion": "6cbd9b398fbb70ec",
+      "anchorsFiles": {
+        "server/src/auth.test.ts": "b71a95053d1b",
+        "server/src/auth.ts": "0b631c54158b",
+        "server/src/linear-oauth.ts": "1e0e57469783",
+        "server/src/session.ts": "369e113a6f07"
+      },
+      "syncedCommit": "044223a1e7a4af236e63532426d70dbb436fd09c"
     },
     "api/schema": {
       "purpose": "The GraphQL contract the board relies on: its queries, the team update subscription, and mutations that answer with success or a typed failure",

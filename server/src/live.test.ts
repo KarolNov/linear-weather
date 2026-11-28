@@ -35,6 +35,7 @@ async function yieldsWithin(next: Promise<IteratorResult<unknown>>, ms: number) 
 }
 
 describe("teamUpdates", () => {
+  // @scenario api/schema: A burst of changes
   it("yields once for changes close together", async () => {
     const fake = fakeChanges();
     const updates = teamUpdates("team-1", fake.changes, quick);

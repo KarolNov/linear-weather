@@ -5,11 +5,14 @@ import { DEMO_TEAM } from "./linear/demo";
 import { CURRENT_DOCUMENT_IDS } from "./trusted-documents";
 
 describe("server worker", () => {
+  // @scenario api/endpoint: Health reports ok
   it("reports health", async () => {
     const res = await exports.default.fetch("http://localhost/health");
     expect(await res.json()).toEqual({ ok: true });
   });
 
+  // @scenario api/endpoint: JSON query answered
+  // @scenario api/trusted-documents: Raw query runs when run locally
   it("answers a GraphQL query", async () => {
     const res = await exports.default.fetch("http://localhost/graphql", {
       method: "POST",
@@ -36,6 +39,7 @@ describe("POST /graphql", () => {
     vi.restoreAllMocks();
   });
 
+  // @scenario api/endpoint: Demo answers without signing in
   it("answers from the demo workspace on ?demo=true", async () => {
     const res = await query(
       "http://localhost/graphql?demo=true",
@@ -49,6 +53,7 @@ describe("POST /graphql", () => {
     expect(data.team.people.length).toBeGreaterThan(0);
   });
 
+  // @scenario api/endpoint: Form bodies refused
   it.each(["application/x-www-form-urlencoded", "multipart/form-data; boundary=x", "text/plain"])(
     "refuses %s bodies, which a cross-site form can send",
     async (contentType) => {
@@ -117,6 +122,7 @@ describe("POST /graphql", () => {
       return { window: team.rules.urgencyWindowDays, dropped };
     }
 
+    // @scenario api/endpoint: Changes kept across reloads
     it("lets a visitor change the board, keeping it in their browser across reloads", async () => {
       const visit = browser();
       expect((await visit(dropAvg1)).body.data).toEqual({
@@ -134,6 +140,7 @@ describe("POST /graphql", () => {
       });
     });
 
+    // @scenario api/endpoint: Visitors don't see each other's demo
     it("lets a visitor hand an issue to someone else, keeping it in their browser too", async () => {
       const handOver = `mutation {
         reassignIssue(issueId: "demo-issue-avg-10", userId: "demo-user-wanda") { __typename }
@@ -156,16 +163,19 @@ describe("POST /graphql", () => {
       expect(holderOf((await browser()(holder)).body.data)).toBe("Tony Stark");
     });
 
+    // @scenario api/endpoint: Visitors don't see each other's demo
     it("keeps each visitor's changes from every other visitor", async () => {
       await browser()(dropAvg1);
       expect(board((await browser()(placed)).body.data)).toEqual({ window: 14, dropped: [] });
     });
 
+    // @scenario api/endpoint: No cookie when nothing changed
     it("sets no cookie when nothing changed", async () => {
       const { res } = await browser()(placed);
       expect(res.headers.get("set-cookie")).toBeNull();
     });
 
+    // @scenario api/endpoint: Changes kept across reloads
     it("never touches D1, queries or mutations", async () => {
       // Placements falls back to the defaults when D1 fails, so record use rather than throw.
       const used: string[] = [];
@@ -184,6 +194,8 @@ describe("POST /graphql", () => {
     });
   });
 
+  // @scenario api/schema: Linear fails on teams only
+  // @scenario api/endpoint: Rate limit spent on one field
   it("says when Linear's rate limit is spent, and when to retry, keeping the rest", async () => {
     const resetAt = Date.now() + 60_000;
     vi.spyOn(globalThis, "fetch").mockImplementation(async (input, init) => {
@@ -234,6 +246,7 @@ describe("off localhost", () => {
     );
   const boardId = CURRENT_DOCUMENT_IDS.Board;
 
+  // @scenario api/trusted-documents: Board query by id when deployed
   it("runs the board's operations by id", async () => {
     const res = await post({ documentId: boardId, variables: { teamId: null } });
     expect(res.status).toBe(200);
@@ -245,6 +258,7 @@ describe("off localhost", () => {
     expect(data.viewer.name).toBe("Nick Fury");
   });
 
+  // @scenario api/trusted-documents: Raw query refused when deployed
   it("refuses a query of its own", async () => {
     const res = await post({ query: "{ hello }" });
     expect(res.status).toBe(400);
@@ -253,6 +267,7 @@ describe("off localhost", () => {
     });
   });
 
+  // @scenario api/trusted-documents: Unknown id
   it("refuses an id it doesn't know", async () => {
     const res = await post({ documentId: "sha256:0000" });
     expect(res.status).toBe(400);
@@ -261,6 +276,7 @@ describe("off localhost", () => {
     });
   });
 
+  // @scenario api/trusted-documents: Id and query together
   it("refuses an id and a query together", async () => {
     const res = await post({ documentId: boardId, query: "{ hello }" });
     expect(res.status).toBe(400);
@@ -289,6 +305,7 @@ describe("off localhost", () => {
       return text;
     }
 
+    // @scenario api/trusted-documents: Subscription streams by id over GET
     it("streams the board's subscription by id", async () => {
       const res = await listen(DEMO_TEAM.id);
       expect(res.status).toBe(200);
@@ -304,11 +321,13 @@ describe("off localhost", () => {
       expect(text).toContain("event: complete");
     });
 
+    // @scenario api/trusted-documents: Unknown id over GET
     it("refuses an id it doesn't know", async () => {
       const res = await listen(DEMO_TEAM.id, "sha256:0000");
       expect(res.status).toBe(400);
     });
 
+    // @scenario api/trusted-documents: Mutation id over GET refused
     it("won't run a mutation's id over GET, which a cross-site link could send", async () => {
       const params = new URLSearchParams({
         documentId: CURRENT_DOCUMENT_IDS.OverrideQuadrant,
@@ -320,6 +339,7 @@ describe("off localhost", () => {
     });
   });
 
+  // @scenario api/endpoint: No GraphiQL when deployed
   it("doesn't serve GraphiQL", async () => {
     const res = await app.request(deployed, { headers: { accept: "text/html" } }, env);
     expect(await res.text()).not.toContain("GraphiQL");
@@ -327,6 +347,7 @@ describe("off localhost", () => {
 });
 
 describe("on localhost", () => {
+  // @scenario api/query-limits: Refused when run locally, before running
   it("refuses a query past the limits", async () => {
     const deep = `{ teams { people { matrix { do { assignee {
       matrix { do { assignee { matrix { do { id } } } } }
@@ -344,6 +365,7 @@ describe("on localhost", () => {
     expect(errors.map((e) => e.extensions.code)).toEqual(["QUERY_TOO_DEEP", "QUERY_TOO_COSTLY"]);
   });
 
+  // @scenario api/endpoint: GraphiQL when run locally
   it("serves GraphiQL", async () => {
     const res = await app.request(
       "http://localhost/graphql",

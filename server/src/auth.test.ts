@@ -127,6 +127,7 @@ async function viewer(cookie?: string, bindings: Env = env) {
 }
 
 describe("/auth/login", () => {
+  // @scenario api/sign-in: Redirect to Linear's consent screen
   it("redirects to Linear's consent screen with PKCE and state", async () => {
     const { res, location, cookie } = await startLogin();
 
@@ -146,6 +147,7 @@ describe("/auth/login", () => {
 });
 
 describe("/auth/callback", () => {
+  // @scenario api/sign-in: Code exchanged, user signed in
   it("exchanges the code and signs the user in", async () => {
     const { cookie, state } = await startLogin();
     const verifier = cookie.split(".")[1];
@@ -172,6 +174,7 @@ describe("/auth/callback", () => {
     });
   });
 
+  // @scenario api/sign-in: Second sign-in in the same browser
   it("revokes the session this browser had before signing in again", async () => {
     const first = await signIn();
     const { cookie, state } = await startLogin();
@@ -187,6 +190,7 @@ describe("/auth/callback", () => {
     expect(await viewer(first)).toBeNull();
   });
 
+  // @scenario api/sign-in: Forged state
   it("rejects a state that doesn't match the one we issued", async () => {
     const { cookie } = await startLogin();
     const res = await app.request(
@@ -198,17 +202,20 @@ describe("/auth/callback", () => {
     expect(linear.calls).toHaveLength(0);
   });
 
+  // @scenario api/sign-in: Pending-login cookie gone
   it("rejects a callback without the pending-login cookie", async () => {
     const { state } = await startLogin();
     const res = await app.request(`${ORIGIN}/auth/callback?code=good-code&state=${state}`, {}, env);
     expect(res.status).toBe(400);
   });
 
+  // @scenario api/sign-in: User declines on Linear
   it("sends the user home with the error when they decline", async () => {
     const res = await app.request(`${ORIGIN}/auth/callback?error=access_denied`, {}, env);
     expect(res.headers.get("location")).toBe("/?auth_error=access_denied");
   });
 
+  // @scenario api/sign-in: Linear rejects the code
   it("reports a failed token exchange", async () => {
     const { cookie, state } = await startLogin();
     const res = await app.request(
@@ -226,6 +233,7 @@ describe("viewer", () => {
     expect(await viewer()).toBeNull();
   });
 
+  // @scenario api/sign-in: Requests act as the signed-in user
   it("is the Linear user, fetched with their own token", async () => {
     const cookie = await signIn();
     expect(await viewer(cookie)).toEqual({
@@ -235,6 +243,7 @@ describe("viewer", () => {
     expect(linear.calls.at(-1)?.headers.get("authorization")).toBe("Bearer access-1");
   });
 
+  // @scenario api/schema: Revoked token reads as signed out
   it("is null once the user revokes access in Linear", async () => {
     const cookie = await signIn();
     linear = fakeLinear(); // forgets every issued token
@@ -242,6 +251,7 @@ describe("viewer", () => {
     expect(await viewer(cookie)).toBeNull();
   });
 
+  // @scenario api/sign-in: Access token about to expire
   it("refreshes an access token that is about to expire", async () => {
     linear.expiresIn = 60; // inside the refresh margin
     const cookie = await signIn();
@@ -254,6 +264,7 @@ describe("viewer", () => {
     expect(linear.calls.at(-1)?.headers.get("authorization")).toBe("Bearer access-2");
   });
 
+  // @scenario api/sign-in: Refresh answer without a refresh token
   it("keeps the refresh token when a refresh response omits it", async () => {
     linear.expiresIn = 60;
     const cookie = await signIn();
@@ -278,12 +289,14 @@ describe("viewer", () => {
     expect(linear.calls.filter((c) => c.url.endsWith("/graphql"))).toHaveLength(1);
   });
 
+  // @scenario api/sign-in: Dev key when run locally
   it("falls back to the dev API key on localhost", async () => {
     const devEnv = { ...env, LINEAR_API_KEY: "lin_api_dev" };
     expect(await viewer(undefined, devEnv)).not.toBeNull();
     expect(linear.calls.at(-1)?.headers.get("authorization")).toBe("lin_api_dev");
   });
 
+  // @scenario api/sign-in: Dev key ignored when deployed
   it("ignores the dev API key anywhere but localhost", async () => {
     const res = await app.request(
       "https://weather.example.com/graphql",
@@ -324,6 +337,7 @@ describe("viewer", () => {
 });
 
 describe("/auth/logout", () => {
+  // @scenario api/sign-in: Sign out revokes both tokens
   it("revokes the tokens and ends the session", async () => {
     const cookie = await signIn();
 
@@ -345,6 +359,7 @@ describe("/auth/logout", () => {
     expect(await viewer(cookie)).toBeNull();
   });
 
+  // @scenario api/sign-in: Logout by GET
   it("is not reachable with GET", async () => {
     const res = await app.request(`${ORIGIN}/auth/logout`, {}, env);
     expect(res.status).toBe(404);

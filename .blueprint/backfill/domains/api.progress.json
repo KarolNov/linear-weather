@@ -3,7 +3,7 @@
   "passes": {
     "2": "done",
     "3": "done",
-    "4": "pending",
+    "4": "done",
     "5": "pending"
   },
   "capabilities": {
@@ -23,7 +23,8 @@
         "server/src/index.test.ts": "0d83d1c96466",
         "server/src/index.ts": "0c70a6ebdf77"
       },
-      "syncedCommit": "cff800589c8f4fad20726ed496122d370269238c"
+      "syncedCommit": "cff800589c8f4fad20726ed496122d370269238c",
+      "tags": 12
     },
     "api/sign-in": {
       "purpose": "Sign in with Linear over OAuth with PKCE, keep the session's tokens server-side and fresh, sign out and revoke them, and take a personal API key on localhost",
@@ -45,7 +46,8 @@
         "server/src/linear-oauth.ts": "1e0e57469783",
         "server/src/session.ts": "369e113a6f07"
       },
-      "syncedCommit": "044223a1e7a4af236e63532426d70dbb436fd09c"
+      "syncedCommit": "044223a1e7a4af236e63532426d70dbb436fd09c",
+      "tags": 14
     },
     "api/schema": {
       "purpose": "The GraphQL contract the board relies on: its queries, the team update subscription, and mutations that answer with success or a typed failure",
@@ -63,7 +65,8 @@
         "server/src/schema.test.ts": "b512613aad88",
         "server/src/schema.ts": "a77acc27f8ba"
       },
-      "syncedCommit": "d1b775e45ef37b2398fb47588352913057d2d9a5"
+      "syncedCommit": "d1b775e45ef37b2398fb47588352913057d2d9a5",
+      "tags": 26
     },
     "api/trusted-documents": {
       "purpose": "Off localhost, run only the board's own operations, sent by documentId, and refuse any other query",
@@ -80,7 +83,8 @@
       "anchorsFiles": {
         "server/src/trusted-documents-plugin.ts": "8449a4b013dc"
       },
-      "syncedCommit": "2c5a1e245b2ea552b9c2c0ac7ef14f857cd7ec7f"
+      "syncedCommit": "2c5a1e245b2ea552b9c2c0ac7ef14f857cd7ec7f",
+      "tags": 8
     },
     "api/query-limits": {
       "purpose": "Refuse a query deeper than 10 fields or dearer than 10,000 points by Linear's cost model, before it runs",
@@ -98,7 +102,8 @@
         "server/src/limits.test.ts": "e1e6b6edb06b",
         "server/src/limits.ts": "6472b2c19ffd"
       },
-      "syncedCommit": "2c5a1e245b2ea552b9c2c0ac7ef14f857cd7ec7f"
+      "syncedCommit": "2c5a1e245b2ea552b9c2c0ac7ef14f857cd7ec7f",
+      "tags": 9
     }
   },
   "glue": [

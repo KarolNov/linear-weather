@@ -94,9 +94,9 @@ Nobody SHALL be handed an issue for a period they're away all of. Ahead, nobody 
 
 ### Requirement: Forecast heads storms off week by week
 
-The forecast's moves SHALL start from the board as today's moves leave it. They SHALL settle each week in turn, from week 1 (this week) up to the horizon (4 weeks by default, 1 to 12 allowed). Each move SHALL be tagged with the week it heads a storm off in. Ahead, only work that isn't urgent yet but will be by that week's end SHALL move. The exception is work held by someone away all of that week, which moves whether or not it is urgent yet. Issues placed by hand stay where they were put. <!-- verify: The forecast always starts from today's moves as counted by default, even when the forecast is asked for in a different metric. Is that intended? -->
+The forecast's moves SHALL start from the board as today's moves leave it. They SHALL settle each week in turn, from week 1 (this week) up to the horizon (4 weeks by default, 1 to 12 allowed). Each move SHALL be tagged with the week it heads a storm off in. Ahead, only work that isn't urgent yet but will be by that week's end SHALL move. The exception is work held by someone away all of that week, which moves whether or not it is urgent yet. Issues placed by hand stay where they were put.
 
-- **Scenario: Moved in the week the storm arrives**
+- **Scenario: Moved in the week the storm arrives** <!-- accepted -->
   - **GIVEN** Ana holds 4 issues due Nov 18 (urgent from Nov 5), Ben one due Nov 30 and Cy one due Nov 18, so nothing moves today
   - **WHEN** the forecast's moves are planned in issues
   - **THEN** two of Ana's Nov 18 issues go to Ben in week 3, and Ben isn't left under rain

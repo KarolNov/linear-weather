@@ -60,13 +60,13 @@ An issue SHALL count as blocking open work only when one of its read relations i
 - **Scenario: Blocks an issue still open** <!-- accepted -->
   - **WHEN** an issue blocks one that is unstarted, or blocks one completed and one in triage
   - **THEN** it blocks open work
-- **Scenario: Everything it blocks is done**
+- **Scenario: Everything it blocks is done** <!-- accepted -->
   - **WHEN** an issue blocks one completed and one canceled issue
   - **THEN** it does not block open work
-- **Scenario: Relations that aren't blocking**
+- **Scenario: Relations that aren't blocking** <!-- accepted -->
   - **WHEN** an issue's only relations are "related" and "duplicate", or it has none
   - **THEN** it does not block open work
-- **Scenario: More relations than were read**
+- **Scenario: More relations than were read** <!-- accepted -->
   - **GIVEN** an issue has more than the 20 relations read
   - **WHEN** none of those read is an open block
   - **THEN** it does not block open work and a warning naming the issue is logged, while one whose read relations include an open block blocks open work with no warning
@@ -75,12 +75,12 @@ An issue SHALL count as blocking open work only when one of its read relations i
 
 A cycle's last day SHALL be the UTC calendar day of its last moment, one millisecond before its end, and an issue's active cycle end SHALL be that day when its cycle is active now, and none otherwise.
 
-- **Scenario: Cycle ending at midnight**
+- **Scenario: Cycle ending at midnight** <!-- accepted -->
   - **WHEN** a cycle ends at 2026-11-28T00:00:00Z
   - **THEN** its last day is 2026-11-27
-- **Scenario: Cycle ending during the day**
+- **Scenario: Cycle ending during the day** <!-- accepted -->
   - **WHEN** a cycle ends at 2026-11-28T05:00:00Z
   - **THEN** its last day is 2026-11-28
-- **Scenario: Cycle not running**
+- **Scenario: Cycle not running** <!-- accepted -->
   - **WHEN** an issue has no cycle, or its cycle is not active
   - **THEN** it has no active cycle end

@@ -72,9 +72,9 @@ Only members of the team SHALL be handed work. Someone who holds the team's issu
 
 ### Requirement: Work held by someone away moves first
 
-Before any other move, all urgent work held by someone away SHALL be handed on, overdue issues included. The most pressing goes first: highest priority, then soonest due, undated last. Each issue SHALL go to whoever is least busy for their capacity at that point, even if nobody is overloaded. <!-- verify: The taker of an away person's overdue issue is then shown as "storm" and takes nothing more. Is that the intended outcome, or should overdue work from someone away be flagged instead of moved? -->
+Before any other move, all urgent work held by someone away SHALL be handed on, overdue issues included. The most pressing goes first: highest priority, then soonest due, undated last. Each issue SHALL go to whoever is least busy for their capacity at that point, even if nobody is overloaded.
 
-- **Scenario: Away person's overdue issue goes first**
+- **Scenario: Away person's overdue issue goes first** <!-- accepted -->
   - **GIVEN** Ana is away until Oct 20, holding an overdue priority-1 issue and an urgent priority-2 issue, while Ben holds one urgent issue and Cy none
   - **WHEN** today's moves are planned in issues
   - **THEN** the overdue issue goes to Cy, with Ana shown "away" and no load, Cy "storm" at 0.0× → 1.0×, and the reason "Ana is away until Oct 20; Cy goes from 0.0× to 1.0× the team average"; then the other goes to Ben, because Cy is now running late

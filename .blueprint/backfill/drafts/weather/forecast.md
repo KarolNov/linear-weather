@@ -128,9 +128,9 @@ When no metric is asked for, the forecast SHALL count load in points only if eve
 
 ### Requirement: Team spread and worst week
 
-Each team week SHALL read how evenly the projected urgent load is spread across the team, and the forecast SHALL name the team's worst week: the first week of the highest severity, ranked storm, then rain, then fog, then away and cloudy alike, then sunny; with no week worse than another, the first week. <!-- verify: should away and cloudy really rank the same, and fog below rain, when picking the worst week? -->
+Each team week SHALL read how evenly the projected urgent load is spread across the team, and the forecast SHALL name the team's worst week: the first week of the highest severity, ranked storm, then rain, then fog, then away and cloudy alike, then sunny; with no week worse than another, the first week.
 
-- **Scenario: Worst week is the first storm**
+- **Scenario: Worst week is the first storm** <!-- accepted -->
   - **GIVEN** Ana holds issues due Oct 24, Nov 18 and Nov 18, Ben two due Oct 24, and Cy one due Oct 24
   - **WHEN** a 4-week forecast is made from Oct 18
   - **THEN** the team's weeks are rain, sunny, storm, storm, the third week's reason is "Ana is in a storm", and the worst week is the third

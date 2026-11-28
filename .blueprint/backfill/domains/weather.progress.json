@@ -72,7 +72,12 @@
         "web/src/TimeOff.tsx"
       ],
       "existing": false,
-      "ref": null
+      "ref": null,
+      "review": {
+        "accepted": 1,
+        "amended": 0,
+        "rejected": 0
+      }
     },
     "weather/rebalance": {
       "purpose": "Suggested reassignments, now or in the weeks ahead, that clear rain and storms: greedy moves from the busiest to the least busy for their capacity, work held by someone away first, never onto someone overdue or away; the board confirms and applies them in Linear.",

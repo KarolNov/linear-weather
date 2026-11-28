@@ -10,7 +10,7 @@ Days someone is away: ranges added and removed on the board (up to 8, each at mo
 
 Time off added on the board MUST be two real calendar dates, first and last day included, that end no earlier than they start, end no earlier than today, and cover at most 366 days; otherwise nothing is saved and the person adding it is told why.
 
-- **Scenario: A week ahead is accepted**
+- **Scenario: A week ahead is accepted** <!-- accepted -->
   - **GIVEN** today is Sun Oct 18 2026
   - **WHEN** time off from Oct 19 to Oct 23 is added
   - **THEN** it is saved as Oct 19 to Oct 23

@@ -1,0 +1,84 @@
+{
+  "domain": "board",
+  "passes": {
+    "2": "done",
+    "3": "pending",
+    "4": "pending",
+    "5": "pending"
+  },
+  "capabilities": {
+    "board/pages": {
+      "purpose": "The web Worker's routes: auth, GraphQL and Linear webhooks passed to the server; / server-rendered as sign-in, the board or Linear unavailable from one trusted-document query and hydrated from embedded props; static /about and /privacy; 404 for anything else; browser chrome in the sky's colour",
+      "anchors": [
+        "web/src/worker.tsx",
+        "web/src/worker.test.tsx",
+        "web/src/App.tsx",
+        "web/src/client.tsx"
+      ]
+    },
+    "board/sign-in": {
+      "purpose": "The signed-out page: sign in with Linear or explore the demo, a sample Avengers forecast, and why sign-in failed or Linear can't be reached",
+      "anchors": [
+        "web/src/SignInPage.tsx",
+        "web/src/SignInCtas.tsx"
+      ]
+    },
+    "board/info-pages": {
+      "purpose": "/about (what the app does, the OAuth app's homepage) and /privacy (what it reads and keeps), offering the board instead of sign-in to a browser with a session",
+      "anchors": [
+        "web/src/InfoPages.tsx"
+      ]
+    },
+    "board/shell": {
+      "purpose": "The signed-in board page: team header with its weather and backlog-rot flag, each person's matrix, board unavailable or rate limited, live updates, a status and focus after each change, failures that take the keyboard, and panels docked on wide screens",
+      "anchors": [
+        "web/src/BoardShell.tsx",
+        "web/src/BoardShell.browser.test.tsx",
+        "web/src/board.ts",
+        "web/src/board.graphql"
+      ]
+    },
+    "board/team-picker": {
+      "purpose": "A menu of the viewer's teams as shareable /?team= links that keep the demo, open before hydration, closed by clicking outside, tabbing out or Escape (which hands focus back)",
+      "anchors": [
+        "web/src/TeamPicker.tsx",
+        "web/src/TeamPicker.browser.test.tsx",
+        "web/src/dismiss.ts"
+      ]
+    },
+    "board/changes": {
+      "purpose": "Saving changes from the board: each mutation sent one at a time as a trusted document and redrawn from the team board it answers with, saved-but-unreadable told apart from failure, a run of moves stopping at the first failure and planning again, and other teams' boards dropped after a change to a person",
+      "anchors": [
+        "web/src/mutations.ts",
+        "web/src/mutations.graphql",
+        "web/src/mutations.test.ts",
+        "web/src/document-id.ts"
+      ]
+    },
+    "board/motion": {
+      "purpose": "How the pages move: entrances that rise and fade (only fade with reduced motion), slow on the sign-in page and quick on the board, and lists settling into place after a redraw so what moved is what moves",
+      "anchors": [
+        "web/src/motion.ts"
+      ]
+    }
+  },
+  "glue": [
+    "ui/src/Alert*",
+    "ui/src/Avatar*",
+    "ui/src/Badge*",
+    "ui/src/Button*",
+    "ui/src/Card*",
+    "ui/src/Chip*",
+    "ui/src/Icon*",
+    "ui/src/Logo*",
+    "ui/src/VisuallyHidden*",
+    "ui/src/index.ts",
+    "ui/src/tokens.stylex.ts",
+    "web/src/operations.ts",
+    "web/src/document-text.ts",
+    "web/src/document-ids.test.ts"
+  ],
+  "folded": false,
+  "covered": true,
+  "ref": "https://app.notion.com/p/42643cce21f2816a87dbf6aa9e92d3da"
+}

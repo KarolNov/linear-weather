@@ -83,7 +83,7 @@ Before any other move, all urgent work held by someone away SHALL be handed on, 
 
 Nobody SHALL be handed an issue for a period they're away all of. Ahead, nobody SHALL be handed an issue that would still be urgent in any week they're away all of, even a week in which it can't be moved.
 
-- **Scenario: Skipped for the week they're away**
+- **Scenario: Skipped for the week they're away** <!-- accepted -->
   - **GIVEN** Ana has 4 issues turning urgent in week 3, Ben is away all of week 3, and Cy holds one such issue
   - **WHEN** the forecast's moves are planned in issues
   - **THEN** the only move is Ana to Cy in week 3

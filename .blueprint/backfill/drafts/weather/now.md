@@ -116,7 +116,7 @@ The team SHALL be storm when someone away holds urgent work, someone is in a sto
   - **GIVEN** counting points, Natasha holds an overdue Do issue at 1, and A, B and C hold 9, 7 and 7 (average 6)
   - **WHEN** the team's weather is read
   - **THEN** the team is storm with the reason "Natasha has overdue work; A is under rain"
-- **Scenario: Late load can't be measured**
+- **Scenario: Late load can't be measured** <!-- accepted -->
   - **GIVEN** counting points, Natasha's only urgent issue is overdue and unestimated, and A and B each hold 5
   - **WHEN** the team's weather is read
   - **THEN** the reason is "Natasha has overdue work", without "nobody is overloaded"

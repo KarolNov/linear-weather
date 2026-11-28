@@ -75,13 +75,23 @@
       "anchors": [
         "server/src/linear/reassign.graphql",
         "server/src/workspace.ts"
-      ]
+      ],
+      "review": {
+        "accepted": 4,
+        "amended": 0,
+        "rejected": 0
+      }
     },
     "linear/webhooks": {
       "purpose": "Take Linear's signed, fresh webhooks and tell each team a board-visible change touched that it changed",
       "anchors": [
         "server/src/webhooks.ts"
-      ]
+      ],
+      "review": {
+        "accepted": 5,
+        "amended": 0,
+        "rejected": 0
+      }
     },
     "linear/live-updates": {
       "purpose": "Keep an open board current: re-send the team's board when it changes in Linear or on another board, or a new day starts, and reconnect when the stream ends",

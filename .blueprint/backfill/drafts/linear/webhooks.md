@@ -10,16 +10,16 @@ Take Linear's signed, fresh webhooks and tell each team a board-visible change t
 
 A delivery MUST be refused with 401 "Bad signature", telling no team, unless its `linear-signature` header is the hex HMAC-SHA256 of the exact body under the webhook signing secret (either letter case).
 
-- **Scenario: Signed with another secret**
+- **Scenario: Signed with another secret** <!-- accepted -->
   - **WHEN** a delivery is signed with a secret other than the app's
   - **THEN** it is answered 401 "Bad signature" and no team is told
-- **Scenario: Missing or malformed signature**
+- **Scenario: Missing or malformed signature** <!-- accepted -->
   - **WHEN** a delivery has an empty signature, or one that isn't hex such as "zz"
   - **THEN** it is answered 401 and no team is told
-- **Scenario: Upper-case signature**
+- **Scenario: Upper-case signature** <!-- accepted -->
   - **WHEN** a delivery's signature is the correct HMAC written in upper-case hex
   - **THEN** the signature is accepted
-- **Scenario: No signing secret set**
+- **Scenario: No signing secret set** <!-- accepted -->
   - **GIVEN** the app has no webhook signing secret
   - **WHEN** any delivery arrives, however it is signed
   - **THEN** it is answered 401 and no team is told
@@ -28,7 +28,7 @@ A delivery MUST be refused with 401 "Bad signature", telling no team, unless its
 
 A delivery whose body is larger than 1 MiB MUST be refused with 413 "Too large for a webhook" before its signature is checked.
 
-- **Scenario: Body over a mebibyte**
+- **Scenario: Body over a mebibyte** <!-- accepted -->
   - **WHEN** a correctly signed delivery's body is over 1 MiB
   - **THEN** it is answered 413 "Too large for a webhook" and no team is told
 

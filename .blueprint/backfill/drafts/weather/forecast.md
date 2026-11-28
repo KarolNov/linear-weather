@@ -61,7 +61,7 @@ The forecast SHALL treat an issue due today or later as done once its due date i
 
 An issue placed in a quadrant by hand SHALL stay in that quadrant in every forecast week: placed in Do or Delegate it is urgent from today, placed in Schedule or Drop it never turns urgent; it MUST still leave the load once its due date has passed.
 
-- **Scenario: Placed in Do counts from now until due**
+- **Scenario: Placed in Do counts from now until due** <!-- accepted -->
   - **GIVEN** today is Oct 18 and Ana's issue due Nov 10 was placed in Do by hand
   - **WHEN** a 4-week forecast is made
   - **THEN** Ana's load is 1, 1, 1, 0 and that issue is never listed as turning urgent

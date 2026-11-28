@@ -40,7 +40,7 @@ A person MUST have at most 8 stretches of board time off that aren't over by tod
 
 The board SHALL list a person's board time off that isn't over yet, soonest first, each as "Away \<day>" or "Away \<first> – \<last>", the same on every team they're on, and SHALL let each be taken back on its own.
 
-- **Scenario: Past stretches drop off the list**
+- **Scenario: Past stretches drop off the list** <!-- accepted -->
   - **GIVEN** today is Oct 18 2026 and someone has time off Nov 2–6, Oct 1–17 and Oct 16–20
   - **WHEN** the board lists their time off
   - **THEN** it shows "Away Oct 16 – Oct 20" then "Away Nov 2 – Nov 6"

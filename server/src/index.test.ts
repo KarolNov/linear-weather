@@ -347,6 +347,7 @@ describe("off localhost", () => {
 });
 
 describe("on localhost", () => {
+  // @scenario api/query-limits: Refused when run locally, before running
   it("refuses a query past the limits", async () => {
     const deep = `{ teams { people { matrix { do { assignee {
       matrix { do { assignee { matrix { do { id } } } } }

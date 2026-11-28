@@ -82,7 +82,7 @@ Each person's and the team's week SHALL list the issues that turn urgent during 
   - **GIVEN** today is Oct 18 and Ana's only issue, due Oct 25, is urgent today
   - **WHEN** a 1-week forecast is made
   - **THEN** her first week lists nothing turning urgent
-- **Scenario: Team week gathers everyone's arrivals**
+- **Scenario: Team week gathers everyone's arrivals** <!-- accepted -->
   - **GIVEN** only Ana has issues turning urgent in the third week, 2 High-priority ones
   - **WHEN** the team's forecast is read
   - **THEN** the team's third week summary is "2 High-priority issues become urgent"

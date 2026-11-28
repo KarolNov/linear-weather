@@ -1133,6 +1133,7 @@ describe("capacity", () => {
   };
   const natasha = "demo-user-natasha";
 
+  // @scenario weather/capacity: Nobody set means full time
   it("is full time until set", async () => {
     const { team } = await data<{ team: { people: { capacity: number }[] } }>(
       "{ team { people { capacity } } }",
@@ -1140,6 +1141,7 @@ describe("capacity", () => {
     expect(team.people.every(({ capacity }) => capacity === 1)).toBe(true);
   });
 
+  // @scenario weather/capacity: One capacity across teams
   it("weighs someone's weather by their capacity, on every team they're on", async () => {
     const { setCapacity: result } = await data<Result>(setCapacity, {
       teamId: DEMO_TEAM.id,
@@ -1170,6 +1172,7 @@ describe("capacity", () => {
     expect(back.setCapacity.user?.capacity).toBe(1);
   });
 
+  // @scenario weather/capacity: Out of range or rounds to nothing
   it.each([
     [{ factor: 0 }, "InvalidCapacity", "Capacity is a share of full time: more than 0, up to 1."],
     [{ factor: 1.5 }, "InvalidCapacity", "Capacity is a share of full time: more than 0, up to 1."],

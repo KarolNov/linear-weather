@@ -245,6 +245,7 @@ describe("web worker", () => {
     expect(page).toContain("No date");
   });
 
+  // @scenario weather/capacity: Nobody set means full time
   it("shows how much each person works, to change from the board", async () => {
     const { bindings } = serverReturning(fury);
     const page = await (await app.request("/", {}, bindings)).text();

@@ -80,7 +80,14 @@
         "accepted": 4,
         "amended": 0,
         "rejected": 0
-      }
+      },
+      "ref": "https://app.notion.com/p/42643cce21f281cbbd64ccc70429629f",
+      "specVersion": "ecedaa60ef787e83",
+      "anchorsFiles": {
+        "server/src/linear/reassign.graphql": "0b6aa50c11f8",
+        "server/src/workspace.ts": "9983b8c6aeec"
+      },
+      "syncedCommit": "e44af1b84e8b6313c2c36e731ac1ea3c1e6d0f70"
     },
     "linear/webhooks": {
       "purpose": "Take Linear's signed, fresh webhooks and tell each team a board-visible change touched that it changed",

@@ -135,9 +135,9 @@ The team SHALL be storm when someone away holds urgent work, someone is in a sto
 
 ### Requirement: Team calm, cloudy or fog
 
-With no storm or rain on the team, it SHALL be sunny with "Nothing urgent on anyone's plate" when the busiest present person's load is 0; otherwise fog when there is no team average, with "Everyone is away", "Everyone but <name> is away", "Nobody's urgent load can be measured" or "Only one person's urgent load can be measured"; otherwise sunny with "Urgent load is spread evenly" when nobody is sunny, and cloudy with "<names> has/have room while others carry the load" when someone is. <!-- verify: "Nothing urgent on anyone's plate" wins even when someone else's load can't be measured (fog); intended? --> <!-- verify: someone sunny with 0 urgent load while others are cloudy makes the team cloudy, but a team where everyone is between 0.75× and 1.25× reads "spread evenly"; is sunny-for-the-team meaning "nobody has room" right? -->
+With no storm or rain on the team, it SHALL be sunny with "Nothing urgent on anyone's plate" when the busiest present person's load is 0; otherwise fog when there is no team average, with "Everyone is away", "Everyone but <name> is away", "Nobody's urgent load can be measured" or "Only one person's urgent load can be measured"; otherwise sunny with "Urgent load is spread evenly" when nobody is sunny, and cloudy with "<names> has/have room while others carry the load" when someone is.
 
-- **Scenario: Spread evenly**
+- **Scenario: Spread evenly** <!-- accepted -->
   - **GIVEN** counting points, A, B and C hold 4, 5 and 6
   - **WHEN** the team's weather is read
   - **THEN** the team is sunny with the reason "Urgent load is spread evenly"

@@ -117,7 +117,7 @@ The forecast's moves SHALL start from the board as today's moves leave it. They 
 
 A forecast move SHALL even out giver and taker over every week the issue weighs on, from when it turns urgent until it's due, taken together. In none of those weeks SHALL it leave the taker busier for their capacity than the giver was, including weeks already settled.
 
-- **Scenario: Next least busy takes when the least busy would be buried later**
+- **Scenario: Next least busy takes when the least busy would be buried later** <!-- accepted -->
   - **GIVEN** Ana holds 4 issues due Nov 7, Ben one due Nov 7, and Wanda 4 due Nov 14
   - **WHEN** the forecast's moves are planned in issues
   - **THEN** Ana hands one to Ben in week 2 and Wanda one to Ben in week 3, and nothing goes to Wanda, though she is free in week 2

@@ -52,7 +52,7 @@ The forecast SHALL treat an issue due today or later as done once its due date i
   - **GIVEN** Cy holds one issue due Oct 19
   - **WHEN** a 2-week forecast is made from Oct 18
   - **THEN** Cy's load is 0 in both weeks
-- **Scenario: Overdue work keeps the storm**
+- **Scenario: Overdue work keeps the storm** <!-- accepted -->
   - **GIVEN** today is Oct 18 and Ana holds one issue due Oct 10
   - **WHEN** a 2-week forecast is made
   - **THEN** Ana is in a storm both weeks, and the second week's reason mentions "1 issue overdue"

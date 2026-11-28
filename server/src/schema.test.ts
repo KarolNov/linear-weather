@@ -327,6 +327,7 @@ describe("schema", () => {
     expect(team.forecast.worst.startsOn).toBe("2026-10-18");
   });
 
+  // @scenario weather/forecast: Horizon out of range is refused
   it("forecasts as far ahead as asked, within limits", async () => {
     const { team } = await data<{ team: { people: { forecast: unknown[] }[] } }>(
       "{ team { people { forecast(weeks: 2) { startsOn } } } }",

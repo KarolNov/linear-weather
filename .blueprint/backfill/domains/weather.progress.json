@@ -63,7 +63,8 @@
         "server/src/domain/forecast.test.ts": "b0a975f57a12",
         "server/src/domain/forecast.ts": "01e2785335cd"
       },
-      "syncedCommit": "2a1efdf8a81f5635b5d100c067cc9cedeb674076"
+      "syncedCommit": "2a1efdf8a81f5635b5d100c067cc9cedeb674076",
+      "tags": 22
     },
     "weather/time-off": {
       "purpose": "Days someone is away: ranges added and removed on the board (up to 8, each at most 366 days), and a Linear status the team lists as away, read as time off until it clears. Someone away a whole period has no share of its urgent load; away part of a forecast week, a smaller one.",

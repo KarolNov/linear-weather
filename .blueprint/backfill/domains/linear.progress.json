@@ -16,7 +16,13 @@
         "accepted": 17,
         "amended": 0,
         "rejected": 0
-      }
+      },
+      "ref": "https://app.notion.com/p/42643cce21f281629649e44f9e237a7e",
+      "specVersion": "51ea75e685edad78",
+      "anchorsFiles": {
+        "server/src/linear/client.ts": "2da2813e33a7"
+      },
+      "syncedCommit": "1c8863f2a83c86b54e1e84bdf8b8fb50af731250"
     },
     "linear/team-issues": {
       "purpose": "Fetch every open issue, open blocker and current-cycle issue across several teams in paged queries, and tell whether an issue blocks open work and when its cycle ends",

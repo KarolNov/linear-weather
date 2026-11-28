@@ -124,7 +124,7 @@ The team SHALL be storm when someone away holds urgent work, someone is in a sto
   - **GIVEN** Ana is away holding 1 urgent issue, Ben holds 1 overdue Do issue and Cy 1 urgent issue
   - **WHEN** the team's weather is read
   - **THEN** the team is storm with the reason "Ana is away with 1 urgent issue; Ben has overdue work"
-- **Scenario: Rain names everyone under it**
+- **Scenario: Rain names everyone under it** <!-- accepted -->
   - **GIVEN** counting points, A and B hold 14, C and D 10 and E 7 (average 11)
   - **WHEN** the team's weather is read
   - **THEN** the team is rain with the reason "A and B are under rain"

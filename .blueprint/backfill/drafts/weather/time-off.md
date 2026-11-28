@@ -44,7 +44,7 @@ The board SHALL list a person's board time off that isn't over yet, soonest firs
   - **GIVEN** today is Oct 18 2026 and someone has time off Nov 2–6, Oct 1–17 and Oct 16–20
   - **WHEN** the board lists their time off
   - **THEN** it shows "Away Oct 16 – Oct 20" then "Away Nov 2 – Nov 6"
-- **Scenario: Taking back time off that's already gone**
+- **Scenario: Taking back time off that's already gone** <!-- accepted -->
   - **GIVEN** a stretch of Natasha Romanoff's time off was removed in another tab
   - **WHEN** it is taken back again
   - **THEN** nothing changes and the message is "Natasha Romanoff has no such time off; it may be gone already."

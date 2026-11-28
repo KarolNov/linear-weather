@@ -17,7 +17,7 @@ Rebalancing SHALL suggest moves, in the order to make them, only while someone p
 - **Scenario: Nobody overloaded, nothing to move** <!-- accepted -->
   - **WHEN** Ana holds 2 urgent issues and Ben 1
   - **THEN** no move is suggested
-- **Scenario: A move that only swaps who is overloaded is not made**
+- **Scenario: A move that only swaps who is overloaded is not made** <!-- accepted -->
   - **GIVEN** Ana's urgent work is one 8-point issue, and Ben and Cy each hold 1 point
   - **WHEN** today's moves are planned in points
   - **THEN** no move is suggested

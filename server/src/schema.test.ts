@@ -327,6 +327,7 @@ describe("schema", () => {
     expect(team.forecast.worst.startsOn).toBe("2026-10-18");
   });
 
+  // @scenario weather/forecast: Horizon out of range is refused
   it("forecasts as far ahead as asked, within limits", async () => {
     const { team } = await data<{ team: { people: { forecast: unknown[] }[] } }>(
       "{ team { people { forecast(weeks: 2) { startsOn } } } }",
@@ -936,6 +937,7 @@ describe("away statuses", () => {
     expect(team.people.find((p) => p.name === "Clint Barton")?.weather.kind).not.toBe("AWAY");
   });
 
+  // @scenario weather/time-off: Tidied on save
   it("marks someone away by their Linear status, naming it", async () => {
     // Clint's 🌴 On vacation clears on the evening of Oct 20 in New York.
     const { updateQuadrantRules: result } = await data<Result>(setStatuses, {
@@ -965,6 +967,7 @@ describe("away statuses", () => {
   });
 
   // @scenario sorting/team-rules: Too many or too long away statuses
+  // @scenario weather/time-off: Too many or too long
   it("refuses too many away statuses", async () => {
     const { updateQuadrantRules: result } = await data<Result>(setStatuses, {
       teamId: DEMO_TEAM.id,
@@ -1006,6 +1009,7 @@ describe("time off", () => {
   };
   const natasha = "demo-user-natasha";
 
+  // @scenario weather/time-off: Taking back time off that's already gone
   it("marks someone away today, leaving their urgent work to storm the team", async () => {
     // Oct 18 is a Sunday; she's back after the week.
     const { addTimeOff: added } = await data<{ addTimeOff: Success }>(addTimeOff, {
@@ -1053,6 +1057,7 @@ describe("time off", () => {
     });
   });
 
+  // @scenario weather/time-off: Past stretches drop off the list
   it("lists only time off not over yet, the same on every team", async () => {
     const store = new Store(env.DB);
     await store.addTimeOff(natasha, "2026-10-01", "2026-10-02", "2026-10-01");
@@ -1067,6 +1072,7 @@ describe("time off", () => {
     ]);
   });
 
+  // @scenario weather/time-off: A ninth stretch is turned away
   it("refuses more stretches coming up than the board holds", async () => {
     const store = new Store(env.DB);
     for (let i = 0; i < MAX_TIME_OFF; i++) {
@@ -1127,6 +1133,7 @@ describe("capacity", () => {
   };
   const natasha = "demo-user-natasha";
 
+  // @scenario weather/capacity: Nobody set means full time
   it("is full time until set", async () => {
     const { team } = await data<{ team: { people: { capacity: number }[] } }>(
       "{ team { people { capacity } } }",
@@ -1134,6 +1141,7 @@ describe("capacity", () => {
     expect(team.people.every(({ capacity }) => capacity === 1)).toBe(true);
   });
 
+  // @scenario weather/capacity: One capacity across teams
   it("weighs someone's weather by their capacity, on every team they're on", async () => {
     const { setCapacity: result } = await data<Result>(setCapacity, {
       teamId: DEMO_TEAM.id,
@@ -1164,6 +1172,7 @@ describe("capacity", () => {
     expect(back.setCapacity.user?.capacity).toBe(1);
   });
 
+  // @scenario weather/capacity: Out of range or rounds to nothing
   it.each([
     [{ factor: 0 }, "InvalidCapacity", "Capacity is a share of full time: more than 0, up to 1."],
     [{ factor: 1.5 }, "InvalidCapacity", "Capacity is a share of full time: more than 0, up to 1."],

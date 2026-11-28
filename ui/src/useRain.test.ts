@@ -24,6 +24,7 @@ beforeEach(() => {
 afterEach(() => vi.useRealTimers());
 
 describe("rain control", () => {
+  // @scenario weather/sky: Rain falls on through the fade
   it("starts once the code loads, and stops only after the sky has faded dry", async () => {
     const { sky, rain, startRain } = control();
     sky.set("rain");
@@ -37,6 +38,7 @@ describe("rain control", () => {
     expect(rain.stop).toHaveBeenCalledTimes(1);
   });
 
+  // @scenario weather/sky: Turning wet again keeps the same rain
   it("keeps the same rain when the sky turns wet again before it has faded", async () => {
     const { sky, rain, startRain } = control();
     sky.set("rain");
@@ -50,6 +52,7 @@ describe("rain control", () => {
     expect(startRain).toHaveBeenCalledTimes(1);
   });
 
+  // @scenario weather/sky: Sky dries before the rain arrives
   it("starts nothing when the sky dries before the code arrives", async () => {
     const { sky, startRain } = control();
     sky.set("rain");
@@ -83,6 +86,7 @@ describe("rain control", () => {
     expect(startRain).toHaveBeenCalledTimes(1);
   });
 
+  // @scenario weather/sky: Rain fails to load
   it("logs a failed load instead of leaving it unhandled", async () => {
     const error = vi.spyOn(console, "error").mockImplementation(() => {});
     const { sky } = control(() => Promise.reject(new Error("404")));

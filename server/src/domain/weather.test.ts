@@ -30,6 +30,7 @@ const undated: MatrixIssue = { priority: 2, dueDate: null, estimate: 3 };
 const later: MatrixIssue = { priority: 2, dueDate: "2026-12-01", estimate: 3 };
 
 describe("weatherFor", () => {
+  // @scenario weather/now: Threshold edges against a share of 10
   it.each([
     [0, "sunny"],
     [7, "sunny"],
@@ -61,6 +62,7 @@ describe("weatherFor", () => {
     expect(weatherFor(40, null, false)).toBe("fog");
   });
 
+  // @scenario weather/now: Rounded ratio decides
   it("reads the ratio to hundredths, as the reason shows it", () => {
     // 1.504 shows as 1.5×, which isn't over 1.5.
     expect(weatherFor(15.04, 10, false)).toBe("rain");
@@ -76,6 +78,7 @@ describe("weatherFor", () => {
 });
 
 describe("loadMetricFor", () => {
+  // @scenario weather/now: One unestimated urgent issue switches the team to issues
   it("counts points only when every urgent issue is estimated", () => {
     expect(loadMetricFor([matrixOf(doIssue(3)), matrixOf(delegateIssue(1), later)])).toBe("points");
     expect(loadMetricFor([matrixOf(doIssue(3)), matrixOf(doIssue(null))])).toBe("issues");
@@ -88,6 +91,7 @@ describe("loadMetricFor", () => {
 });
 
 describe("urgentLoad", () => {
+  // @scenario weather/now: Do and Delegate only
   it("adds up Do and Delegate only, by points or by count", () => {
     const matrix = matrixOf(doIssue(3), delegateIssue(5), later);
     expect(urgentLoad(matrix, "points", TODAY)).toEqual({ load: 8, urgent: 2, overdue: 0 });
@@ -120,6 +124,7 @@ describe("urgentLoad", () => {
     expect(urgentLoad(matrixOf(doIssue(null)), "issues", TODAY).load).toBe(1);
   });
 
+  // @scenario weather/now: Only undated work
   it("can't tell whether someone with only undated work is idle", () => {
     expect(urgentLoad(matrixOf(undated), "issues", TODAY)).toMatchObject({
       load: null,
@@ -140,6 +145,7 @@ describe("urgentLoad", () => {
 });
 
 describe("teamWeather", () => {
+  // @scenario weather/now: Unknown load left out of the average
   it("compares each person with the average of everyone who could be measured", () => {
     const { people, team } = teamWeather(
       [
@@ -163,6 +169,8 @@ describe("teamWeather", () => {
     expect(team).toMatchObject({ kind: "storm", load: 4, reason: "Tony is in a storm" });
   });
 
+  // @scenario weather/now: Late at an average load
+  // @scenario weather/now: Late but nobody overloaded
   it("says when overdue work makes the storm", () => {
     const { people, team } = teamWeather(
       [
@@ -183,6 +191,7 @@ describe("teamWeather", () => {
     });
   });
 
+  // @scenario weather/now: Load storm and late storm told apart
   it("tells a storm from load apart from one from overdue work", () => {
     const { team } = teamWeather(
       [
@@ -198,6 +207,7 @@ describe("teamWeather", () => {
     expect(team.reason).toBe("Tony is in a storm; Natasha has overdue work");
   });
 
+  // @scenario weather/now: Late beside rain
   it("names who is under rain beside who has overdue work", () => {
     const { team } = teamWeather(
       [
@@ -231,6 +241,7 @@ describe("teamWeather", () => {
     expect(team.reason).toBe("Natasha has overdue work; Natasha is under rain");
   });
 
+  // @scenario weather/now: Late load can't be measured
   it("doesn't call nobody overloaded when a late load can't be measured", () => {
     const { team } = teamWeather(
       [
@@ -244,6 +255,7 @@ describe("teamWeather", () => {
     expect(team).toMatchObject({ kind: "storm", reason: "Natasha has overdue work" });
   });
 
+  // @scenario weather/now: Rain names everyone under it
   it("is rainy when the worst is rain, naming everyone under it", () => {
     const { team } = teamWeather(
       [
@@ -260,6 +272,8 @@ describe("teamWeather", () => {
     expect(team).toMatchObject({ kind: "rain", reason: "A and B are under rain" });
   });
 
+  // @scenario weather/now: Spread evenly
+  // @scenario weather/now: Some have room
   it("is sunny when the load is spread evenly, cloudy when some have room", () => {
     const even = teamWeather(
       [
@@ -287,6 +301,7 @@ describe("teamWeather", () => {
     });
   });
 
+  // @scenario weather/now: Urgent work estimated at 0 points
   it("says when urgent work is estimated at 0 points", () => {
     const { people } = teamWeather(
       [
@@ -302,6 +317,7 @@ describe("teamWeather", () => {
     });
   });
 
+  // @scenario weather/now: Only one person measurable
   it("is fog when only one person can be measured: nobody to compare with", () => {
     const { people, team } = teamWeather(
       [
@@ -322,6 +338,8 @@ describe("teamWeather", () => {
     });
   });
 
+  // @scenario weather/now: Nothing urgent anywhere
+  // @scenario weather/now: Nobody measurable
   it("is sunny with nothing urgent anywhere, and fog when nobody can be measured", () => {
     expect(
       teamWeather([{ name: "A", matrix: matrixOf(later) }], "issues", TODAY).team,
@@ -334,6 +352,7 @@ describe("teamWeather", () => {
   describe("with capacity", () => {
     const six = () => matrixOf(...Array.from({ length: 6 }, () => doIssue()));
 
+    // @scenario weather/now: Part-time share
     it("compares each person with their fair share: the team's load per full-time person, scaled", () => {
       const { people } = teamWeather(
         [
@@ -368,6 +387,7 @@ describe("teamWeather", () => {
       expect(people[1]?.reason).toBe("2 urgent issues, 0.64× the team average");
     });
 
+    // @scenario weather/now: Unmeasured capacity left out
     it("leaves out the capacity of anyone who can't be measured", () => {
       const { people } = teamWeather(
         [
@@ -383,6 +403,7 @@ describe("teamWeather", () => {
       expect(people.map((p) => p.kind)).toEqual(["cloudy", "rain", "fog"]);
     });
 
+    // @scenario weather/now: Busiest by capacity
     it("counts the team's busiest person by their share, not by load alone", () => {
       const { team } = teamWeather(
         [
@@ -400,6 +421,7 @@ describe("teamWeather", () => {
   describe("with time off", () => {
     const away = { until: "2026-10-20" };
 
+    // @scenario weather/now: Away holding urgent work
     it("leaves anyone away out of the fair share, and storms while they hold urgent work", () => {
       const { people, team } = teamWeather(
         [
@@ -424,6 +446,7 @@ describe("teamWeather", () => {
       });
     });
 
+    // @scenario weather/now: Away holding work storms the team
     it("names anyone in a storm too", () => {
       const { team } = teamWeather(
         [
@@ -437,6 +460,7 @@ describe("teamWeather", () => {
       expect(team.reason).toBe("Ana is away with 1 urgent issue; Ben has overdue work");
     });
 
+    // @scenario weather/now: Away with nothing urgent
     it("is calm about someone away with nothing urgent", () => {
       const { people, team } = teamWeather(
         [
@@ -451,6 +475,7 @@ describe("teamWeather", () => {
       expect(team).toMatchObject({ kind: "sunny", reason: "Urgent load is spread evenly" });
     });
 
+    // @scenario weather/now: Everyone but one away
     it("says so when only one person isn't away", () => {
       const { team } = teamWeather(
         [
@@ -463,6 +488,7 @@ describe("teamWeather", () => {
       expect(team).toMatchObject({ kind: "fog", reason: "Everyone but Ben is away" });
     });
 
+    // @scenario weather/now: Everyone but one away
     it("says so when everyone is away", () => {
       const { team } = teamWeather(
         [
@@ -475,6 +501,7 @@ describe("teamWeather", () => {
       expect(team).toMatchObject({ kind: "fog", reason: "Everyone is away" });
     });
 
+    // @scenario weather/now: Other capacity with days off
     it("names the days off behind a lower capacity", () => {
       const { people } = teamWeather(
         [

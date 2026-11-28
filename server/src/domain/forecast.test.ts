@@ -22,6 +22,7 @@ const person = (
 const kinds = (weeks: { weather: { kind: string } }[]) => weeks.map((w) => w.weather.kind);
 
 describe("project", () => {
+  // @scenario weather/forecast: Cycle urgency ends with the cycle
   it("keeps an issue urgent for its cycle only until the cycle ends", () => {
     const rules = { ...DEFAULT_RULES, currentCycleIsUrgent: true };
     const roof = { id: "roof", priority: 4, dueDate: null, inCurrentCycle: true } as const;
@@ -36,6 +37,7 @@ describe("project", () => {
 });
 
 describe("forecast", () => {
+  // @scenario weather/forecast: Three weeks from a Sunday
   it("dates each week from today", () => {
     const { team } = forecast([person("Ana", [])], "issues", TODAY, 3);
     expect(team.map(({ startsOn, endsOn }) => [startsOn, endsOn])).toEqual([
@@ -45,6 +47,10 @@ describe("forecast", () => {
     ]);
   });
 
+  // @scenario weather/forecast: Work due mid-November arrives in the third week
+  // @scenario weather/forecast: Turning urgent past the horizon
+  // @scenario weather/forecast: Due on the week's last day
+  // @scenario weather/forecast: Summary by priority
   it("brings dated work into the load in the week it turns urgent", () => {
     // Due Nov 18: urgent from Nov 5, in the third week.
     const bunch = [issue("2026-11-18"), issue("2026-11-18"), issue("2026-11-19", 4)];
@@ -65,6 +71,7 @@ describe("forecast", () => {
     expect(ben?.map((w) => w.weather.load)).toEqual([1, 0, 0, 0]);
   });
 
+  // @scenario weather/forecast: Half time over their share
   it("compares each week with everyone's fair share, scaled by capacity", () => {
     // From the third week Ana holds 3 and Ben 3: 6 over 1.5 people, so Ana's share is 2.
     const due = () => issue("2026-11-18");
@@ -84,6 +91,8 @@ describe("forecast", () => {
     });
   });
 
+  // @scenario weather/forecast: Off a whole week is away
+  // @scenario weather/forecast: Two days off is 60% time
   it("lowers a week's capacity by the days off, and is away a week off entirely", () => {
     // Urgent from Nov 5, in the third week. Ana is off Nov 2–6 and, after the weekend, Nov 9–10.
     const due = () => issue("2026-11-18");
@@ -112,6 +121,9 @@ describe("forecast", () => {
     });
   });
 
+  // @scenario weather/forecast: Due on the week's last day
+  // @scenario weather/forecast: Due mid-week is already done
+  // @scenario weather/forecast: Overdue work keeps the storm
   it("counts work as done after its due date, but keeps overdue work, and its storm", () => {
     const { people } = forecast(
       [
@@ -130,11 +142,14 @@ describe("forecast", () => {
     expect(people[2]?.map((w) => w.weather.load)).toEqual([0, 0]);
   });
 
+  // @scenario weather/forecast: Already urgent is not new
   it("only counts what turns urgent later, not what is urgent already", () => {
     const { people } = forecast([person("Ana", [issue("2026-10-25")])], "issues", TODAY, 1);
     expect(people[0]?.[0]?.turningUrgent).toEqual([]);
   });
 
+  // @scenario weather/forecast: Placed in Do counts from now until due
+  // @scenario weather/forecast: Placed in Schedule never turns urgent
   it("keeps hand-placed issues where the PM put them", () => {
     const later = issue("2026-11-10");
     const soon = issue("2026-10-20");
@@ -153,6 +168,7 @@ describe("forecast", () => {
     expect(people[0]?.flatMap((w) => w.turningUrgent)).toEqual([]);
   });
 
+  // @scenario weather/forecast: Undated work is fog every week
   it("is fog for someone holding only undated work, nudging for dates", () => {
     const { people } = forecast(
       [person("Ana", [issue(null)]), person("Ben", [issue("2026-10-20")])],
@@ -163,6 +179,8 @@ describe("forecast", () => {
     expect(kinds(people[0] ?? [])).toEqual(["fog", "fog"]);
   });
 
+  // @scenario weather/forecast: Worst week is the first storm
+  // @scenario weather/forecast: Team week gathers everyone's arrivals
   it("projects the team's spread each week and picks its worst", () => {
     const { team, worst } = forecast(
       [
@@ -180,6 +198,8 @@ describe("forecast", () => {
     expect(worst).toBe(team[2]);
   });
 
+  // @scenario weather/forecast: Unestimated work inside the horizon means issues
+  // @scenario weather/forecast: Unestimated work past the horizon still allows points
   it("counts points only if everything urgent in any week is estimated", () => {
     const unestimated = issue("2026-11-18", 2, null);
     const people = [person("Ana", [issue("2026-10-24"), unestimated]), person("Ben", [])];
@@ -187,6 +207,7 @@ describe("forecast", () => {
     expect(forecast(people, null, TODAY, 2).team[0]?.weather.metric).toBe("points");
   });
 
+  // @scenario weather/forecast: Horizon out of range is refused
   it("refuses a horizon it can't project", () => {
     expect(() => forecast([], "issues", TODAY, 0)).toThrow(RangeError);
     expect(() => forecast([], "issues", TODAY, 13)).toThrow(RangeError);

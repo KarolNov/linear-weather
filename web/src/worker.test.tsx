@@ -245,6 +245,7 @@ describe("web worker", () => {
     expect(page).toContain("No date");
   });
 
+  // @scenario weather/capacity: Nobody set means full time
   it("shows how much each person works, to change from the board", async () => {
     const { bindings } = serverReturning(fury);
     const page = await (await app.request("/", {}, bindings)).text();
@@ -290,6 +291,7 @@ describe("web worker", () => {
     expect(page).toContain(">Add time off for Tony Stark</button>");
   });
 
+  // @scenario weather/sky: First load matches the team's sky
   it("shows the team's weather and why, and lets it set the sky and the browser's chrome", async () => {
     const { bindings } = serverReturning(fury);
     const page = await (await app.request("/", {}, bindings)).text();
@@ -409,6 +411,7 @@ describe("web worker", () => {
     expect(panel).not.toContain("Make all of today");
   });
 
+  // @scenario weather/rebalance: Confirming a batch
   it("asks before making today's moves, listing who gets what in order", () => {
     const clint = { id: "u-clint", name: "Clint Barton", avatarUrl: null };
     const second = {
@@ -477,6 +480,7 @@ describe("web worker", () => {
     expect(runningLate(away)).toEqual([]);
   });
 
+  // @scenario weather/rebalance: Someone stays in a storm
   it("warns that moves can't clear a storm overdue work causes", () => {
     const panel = renderToString(
       <RebalancePanel
@@ -511,6 +515,7 @@ describe("web worker", () => {
     expect(panel).not.toContain("after these moves");
   });
 
+  // @scenario weather/rebalance: Nothing to move
   it("says when there's nothing to move", () => {
     const panel = renderToString(
       <RebalancePanel

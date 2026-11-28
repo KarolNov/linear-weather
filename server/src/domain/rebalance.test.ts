@@ -25,6 +25,8 @@ const moves = (suggestions: Suggestion<{ name: string }, { id: string }>[]) =>
   suggestions.map(({ issue, from, to, week }) => [issue.id, from.name, to.name, week]);
 
 describe("rebalance now", () => {
+  // @scenario weather/rebalance: Busiest hands to least busy until even
+  // @scenario weather/rebalance: Full-time reason and loads
   it("moves urgent work from the busiest to the least busy until nobody is overloaded", () => {
     const ana = times(6, () => issue(SOON));
     const suggestions = rebalance(
@@ -52,11 +54,13 @@ describe("rebalance now", () => {
     expect(suggestions.every(({ week }) => week === null)).toBe(true);
   });
 
+  // @scenario weather/rebalance: Nobody overloaded, nothing to move
   it("suggests nothing when nobody is overloaded", () => {
     const team = [person("Ana", [issue(SOON), issue(SOON)]), person("Ben", [issue(SOON)])];
     expect(rebalance(team, "now", "issues", TODAY)).toEqual([]);
   });
 
+  // @scenario weather/rebalance: Halving the gap in points
   it("picks the issue that leaves the two closest, in points", () => {
     const big = issue(SOON, 2, 5);
     const team = [
@@ -70,6 +74,7 @@ describe("rebalance now", () => {
     expect(first?.to.name).toBe("Ben");
   });
 
+  // @scenario weather/rebalance: Unimportant, low-priority work goes first
   it("would rather hand over unimportant, low-priority work", () => {
     const low = issue(SOON, 4);
     const team = [
@@ -80,6 +85,7 @@ describe("rebalance now", () => {
     expect(rebalance(team, "now", "issues", TODAY)[0]?.issue.id).toBe(low.id);
   });
 
+  // @scenario weather/rebalance: Overdue stays and the late are skipped
   it("leaves overdue work where it is, and gives nothing to anyone running late", () => {
     const late = issue("2026-10-10");
     const team = [
@@ -95,6 +101,7 @@ describe("rebalance now", () => {
     expect(suggestions.every(({ fromWeather }) => fromWeather === "storm")).toBe(true);
   });
 
+  // @scenario weather/rebalance: Nothing to someone off the team
   it("gives nothing to someone who can't take work, like a person off the team", () => {
     const team = [
       person(
@@ -109,6 +116,7 @@ describe("rebalance now", () => {
     expect(suggestions.map(({ to }) => to.name)).not.toContain("Ben");
   });
 
+  // @scenario weather/rebalance: Next busiest gives when the busiest can't
   it("lets the next busiest give when the busiest has nothing to hand over", () => {
     // Ana's five are all overdue, so they stay; Ben is still in a storm (4 against 2.25).
     const team = [
@@ -129,6 +137,7 @@ describe("rebalance now", () => {
     ]);
   });
 
+  // @scenario weather/rebalance: A move that only swaps who is overloaded is not made
   it("stops when no single move narrows the gap", () => {
     // Ana's 8 points are one issue: handing it to Ben (1) only swaps who is overloaded.
     const team = [
@@ -152,6 +161,7 @@ describe("rebalance now", () => {
 });
 
 describe("rebalance with capacity", () => {
+  // @scenario weather/rebalance: A part-timer can be the busiest
   it("picks the busiest for their capacity, not by load alone", () => {
     // 12 over 2.5 people: 4.8 per full-time person. Ana's share is 2.4, so her 4 is 1.67×; Ben's
     // 5 is 1.04×. Everyone full time, Ben would be the busiest and nobody overloaded.
@@ -186,6 +196,7 @@ describe("rebalance with capacity", () => {
     ).toEqual([]);
   });
 
+  // @scenario weather/rebalance: A part-timer takes only their share
   it("hands a part-timer only their share", () => {
     // 9 over 2.5 people: 3.6 per full-time person, so Ben's share is 1.8. Full time, he'd take 3.
     const team = [
@@ -209,6 +220,7 @@ describe("rebalance with capacity", () => {
 });
 
 describe("rebalance forecast", () => {
+  // @scenario weather/rebalance: Moved in the week the storm arrives
   it("moves work before it turns urgent, in the week the storm would arrive", () => {
     // Due Nov 18: urgent from Nov 5, in the third week.
     const coming = times(4, () => issue("2026-11-18"));
@@ -250,6 +262,7 @@ describe("rebalance forecast", () => {
     ]);
   });
 
+  // @scenario weather/rebalance: Next least busy takes when the least busy would be buried later
   it("hands to the next least busy when the least busy can't take it", () => {
     // Ana's work (due Nov 7) weighs on weeks 2 and 3; Wanda's (due Nov 14) on weeks 3 and 4.
     // Wanda is free in week 2 but would be buried in week 3, so Ben takes Ana's.
@@ -270,6 +283,7 @@ describe("rebalance forecast", () => {
     ]);
   });
 
+  // @scenario weather/rebalance: A settled week stays settled
   it("never leaves a week it already settled less even", () => {
     // Week 2 is even: everyone holds two due Nov 13. In week 3 Ana also has three due Nov 14.
     // Handing over one due Nov 13 would ease week 3 but put Ben above Ana in week 2.
@@ -289,6 +303,7 @@ describe("rebalance forecast", () => {
     expect(suggestions.every(({ issue }) => later.some(({ id }) => id === issue.id))).toBe(true);
   });
 
+  // @scenario weather/rebalance: Starts after today's moves
   it("starts from the board as today's moves leave it", () => {
     // Today Ana holds all the urgent work, due Oct 31. Ben's turns urgent on Oct 23, in week 1.
     const team = [
@@ -330,6 +345,7 @@ describe("rebalance forecast", () => {
     expect(rebalance(team, "forecast", "issues", TODAY)).toEqual([]);
   });
 
+  // @scenario weather/rebalance: No further than the horizon
   it("looks no further than the horizon", () => {
     // Due Dec 10: urgent from Nov 27, in the sixth week.
     const team = [
@@ -360,6 +376,7 @@ describe("rebalance with time off", () => {
   // Nov 2–6: all of the third week's working days.
   const offWeek3 = [{ id: "t2", startsOn: "2026-11-02", endsOn: "2026-11-06" }];
 
+  // @scenario weather/rebalance: Away person's overdue issue goes first
   it("first moves everything urgent someone away holds, overdue too, most pressing first", () => {
     const overdue = issue("2026-10-15", 1);
     const high = issue(SOON, 2);
@@ -388,6 +405,7 @@ describe("rebalance with time off", () => {
     });
   });
 
+  // @scenario weather/rebalance: Away for a week ahead
   it("moves work before it turns urgent in a week its holder is away", () => {
     const team = [
       { ...person("Ana", [issue("2026-11-18"), issue("2026-11-18")]), timeOff: offWeek3 },
@@ -404,6 +422,7 @@ describe("rebalance with time off", () => {
     );
   });
 
+  // @scenario weather/rebalance: Not handed work they'd hold through an absence
   it("gives nobody work they'd hold, still urgent, through a week they're away", () => {
     const held = issue(null);
     const team = [
@@ -421,6 +440,7 @@ describe("rebalance with time off", () => {
     expect(moves(rebalanceAhead(team, "issues", TODAY))).toEqual([[held.id, "Ana", "Cy", 3]]);
   });
 
+  // @scenario weather/rebalance: Skipped for the week they're away
   it("gives nobody work for a week they're away", () => {
     const team = [
       person(

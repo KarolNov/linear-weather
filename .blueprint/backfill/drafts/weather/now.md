@@ -128,7 +128,7 @@ The team SHALL be storm when someone away holds urgent work, someone is in a sto
   - **GIVEN** counting points, A and B hold 14, C and D 10 and E 7 (average 11)
   - **WHEN** the team's weather is read
   - **THEN** the team is rain with the reason "A and B are under rain"
-- **Scenario: Busiest by capacity**
+- **Scenario: Busiest by capacity** <!-- accepted -->
   - **GIVEN** Ana at quarter time holds 3 urgent issues and Ben and Cy full time hold 4 each
   - **WHEN** the team's weather is read
   - **THEN** the team is storm with load 3 and the reason "Ana is in a storm"

@@ -120,7 +120,7 @@ The team SHALL be storm when someone away holds urgent work, someone is in a sto
   - **GIVEN** counting points, Natasha's only urgent issue is overdue and unestimated, and A and B each hold 5
   - **WHEN** the team's weather is read
   - **THEN** the reason is "Natasha has overdue work", without "nobody is overloaded"
-- **Scenario: Away holding work storms the team**
+- **Scenario: Away holding work storms the team** <!-- accepted -->
   - **GIVEN** Ana is away holding 1 urgent issue, Ben holds 1 overdue Do issue and Cy 1 urgent issue
   - **WHEN** the team's weather is read
   - **THEN** the team is storm with the reason "Ana is away with 1 urgent issue; Ben has overdue work"

@@ -12,6 +12,7 @@ describe("server worker", () => {
   });
 
   // @scenario api/endpoint: JSON query answered
+  // @scenario api/trusted-documents: Raw query runs when run locally
   it("answers a GraphQL query", async () => {
     const res = await exports.default.fetch("http://localhost/graphql", {
       method: "POST",
@@ -245,6 +246,7 @@ describe("off localhost", () => {
     );
   const boardId = CURRENT_DOCUMENT_IDS.Board;
 
+  // @scenario api/trusted-documents: Board query by id when deployed
   it("runs the board's operations by id", async () => {
     const res = await post({ documentId: boardId, variables: { teamId: null } });
     expect(res.status).toBe(200);
@@ -256,6 +258,7 @@ describe("off localhost", () => {
     expect(data.viewer.name).toBe("Nick Fury");
   });
 
+  // @scenario api/trusted-documents: Raw query refused when deployed
   it("refuses a query of its own", async () => {
     const res = await post({ query: "{ hello }" });
     expect(res.status).toBe(400);
@@ -264,6 +267,7 @@ describe("off localhost", () => {
     });
   });
 
+  // @scenario api/trusted-documents: Unknown id
   it("refuses an id it doesn't know", async () => {
     const res = await post({ documentId: "sha256:0000" });
     expect(res.status).toBe(400);
@@ -272,6 +276,7 @@ describe("off localhost", () => {
     });
   });
 
+  // @scenario api/trusted-documents: Id and query together
   it("refuses an id and a query together", async () => {
     const res = await post({ documentId: boardId, query: "{ hello }" });
     expect(res.status).toBe(400);
@@ -300,6 +305,7 @@ describe("off localhost", () => {
       return text;
     }
 
+    // @scenario api/trusted-documents: Subscription streams by id over GET
     it("streams the board's subscription by id", async () => {
       const res = await listen(DEMO_TEAM.id);
       expect(res.status).toBe(200);
@@ -315,11 +321,13 @@ describe("off localhost", () => {
       expect(text).toContain("event: complete");
     });
 
+    // @scenario api/trusted-documents: Unknown id over GET
     it("refuses an id it doesn't know", async () => {
       const res = await listen(DEMO_TEAM.id, "sha256:0000");
       expect(res.status).toBe(400);
     });
 
+    // @scenario api/trusted-documents: Mutation id over GET refused
     it("won't run a mutation's id over GET, which a cross-site link could send", async () => {
       const params = new URLSearchParams({
         documentId: CURRENT_DOCUMENT_IDS.OverrideQuadrant,

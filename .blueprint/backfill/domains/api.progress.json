@@ -83,7 +83,8 @@
       "anchorsFiles": {
         "server/src/trusted-documents-plugin.ts": "8449a4b013dc"
       },
-      "syncedCommit": "2c5a1e245b2ea552b9c2c0ac7ef14f857cd7ec7f"
+      "syncedCommit": "2c5a1e245b2ea552b9c2c0ac7ef14f857cd7ec7f",
+      "tags": 8
     },
     "api/query-limits": {
       "purpose": "Refuse a query deeper than 10 fields or dearer than 10,000 points by Linear's cost model, before it runs",

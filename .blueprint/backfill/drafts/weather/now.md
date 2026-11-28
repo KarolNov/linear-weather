@@ -10,7 +10,7 @@ Each person's weather today (sunny, cloudy, rain, storm, fog, away) from their u
 
 A person's urgent load SHALL be what they hold in Do and Delegate only, counted in estimate points when every urgent issue the team's people hold is estimated, and in issues otherwise (including when nobody holds anything urgent).
 
-- **Scenario: Do and Delegate only**
+- **Scenario: Do and Delegate only** <!-- accepted -->
   - **GIVEN** someone holds a Do issue estimated at 3, a Delegate issue at 5 and a Schedule issue at 3
   - **WHEN** their urgent load is read
   - **THEN** it is 8 in points and 2 in issues

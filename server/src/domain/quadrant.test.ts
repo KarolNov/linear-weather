@@ -305,6 +305,7 @@ describe("becomesUrgentOn", () => {
 describe("parseRules", () => {
   const problemFields = (input: RulesInput) => parseRules(input).problems?.map((p) => p.field);
 
+  // @scenario sorting/team-rules: Extremes are accepted
   it("accepts the defaults and the extremes", () => {
     for (const rules of [
       DEFAULT_RULES,
@@ -342,10 +343,12 @@ describe("parseRules", () => {
     },
   );
 
+  // @scenario sorting/team-rules: Drop alert out of range
   it.each([0, 100, 12.5, Number.NaN])("refuses a Drop alert of %s%%", (dropAlertPercent) => {
     expect(problemFields({ ...DEFAULT_RULES, dropAlertPercent })).toEqual(["dropAlertPercent"]);
   });
 
+  // @scenario sorting/team-rules: Tidy on save
   it("tidies away statuses: trimmed, blanks dropped, each once whatever its case", () => {
     expect(
       parseRules({ ...DEFAULT_RULES, awayStatuses: [" Vacation ", "", "🌴", "vacation", "  "] })
@@ -353,6 +356,7 @@ describe("parseRules", () => {
     ).toEqual(["Vacation", "🌴"]);
   });
 
+  // @scenario sorting/team-rules: Too many or too long away statuses
   it("refuses too many away statuses, or one too long", () => {
     const many = Array.from({ length: 11 }, (_, i) => `status ${i}`);
     expect(problemFields({ ...DEFAULT_RULES, awayStatuses: many })).toEqual(["awayStatuses"]);
@@ -361,6 +365,7 @@ describe("parseRules", () => {
     ]);
   });
 
+  // @scenario sorting/team-rules: Several problems reported together
   it("reports every problem at once", () => {
     expect(parseRules({ ...DEFAULT_RULES, importantFrom: 0, urgencyWindowDays: 0 })).toEqual({
       problems: [

@@ -515,6 +515,7 @@ describe("stored rules and overrides", () => {
     expect(await storeReads(withUnassigned)).toEqual({ rules: 1, overrides: 1 });
   });
 
+  // @scenario sorting/team-rules: Store unavailable falls back to the defaults
   it("still shows the board by the default rules when the database fails", async () => {
     const down: PlacementStore = {
       ...writesTo(new Store(env.DB)),
@@ -559,6 +560,7 @@ describe("mutations", () => {
   const tonyCounts = (result: RulesResult) =>
     result.updateQuadrantRules.team?.people.find((p) => p.name === "Tony Stark")?.matrix.counts;
 
+  // @scenario sorting/team-rules: Matrices follow new rules at once
   it("changes a team's rules, and every matrix follows with no extra code", async () => {
     const result = await data<RulesResult>(updateRules, { teamId: DEMO_TEAM.id, input: strict });
     expect(result.updateQuadrantRules.__typename).toBe("UpdateRulesSuccess");
@@ -573,6 +575,7 @@ describe("mutations", () => {
     expect(team.rules).toEqual(strict);
   });
 
+  // @scenario sorting/team-rules: Drop alert kept when left out
   it("sets the Drop alert, and keeps it when the input leaves it out", async () => {
     const alertOf = async () =>
       (
@@ -587,6 +590,7 @@ describe("mutations", () => {
     expect(await alertOf()).toBe(25);
   });
 
+  // @scenario sorting/team-rules: Drop alert out of range
   it("refuses a Drop alert outside 1 to 99", async () => {
     const result = await data<RulesResult>(updateRules, {
       teamId: DEMO_TEAM.id,
@@ -597,6 +601,7 @@ describe("mutations", () => {
     ]);
   });
 
+  // @scenario sorting/team-rules: Several problems reported together
   it("refuses rules it couldn't sort by, saying what's wrong with each field", async () => {
     const result = await data<RulesResult>(updateRules, {
       teamId: DEMO_TEAM.id,
@@ -619,6 +624,7 @@ describe("mutations", () => {
     );
   });
 
+  // @scenario sorting/team-rules: Team not visible
   it("won't change the rules of a team the viewer can't see", async () => {
     const result = await data<RulesResult>(updateRules, { teamId: "someone-elses", input: strict });
     expect(result.updateQuadrantRules).toEqual({
@@ -628,6 +634,7 @@ describe("mutations", () => {
     });
   });
 
+  // @scenario sorting/team-rules: Signed out
   it.each([
     { case: "signed out", options: { signedIn: false }, message: "Sign in with Linear first." },
     {
@@ -644,6 +651,7 @@ describe("mutations", () => {
     );
   });
 
+  // @scenario sorting/team-rules: Linear rate limit spent
   it("says when Linear's rate limit is spent, and when it's back", async () => {
     const resetAt = Date.UTC(2026, 9, 18, 12, 30);
     const result = await run(
@@ -944,6 +952,7 @@ describe("away statuses", () => {
     expect(kept.team?.rules).toEqual({ awayStatuses: ["vacation"], dropAlertPercent: 30 });
   });
 
+  // @scenario sorting/team-rules: Too many or too long away statuses
   it("refuses too many away statuses", async () => {
     const { updateQuadrantRules: result } = await data<Result>(setStatuses, {
       teamId: DEMO_TEAM.id,

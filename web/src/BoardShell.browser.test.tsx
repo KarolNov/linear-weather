@@ -237,6 +237,7 @@ describe("the board after a move", () => {
     await expect.element(schedule.getByRole("button", { name: "Move AVG-1" })).toHaveFocus();
   });
 
+  // @scenario sorting/hand-placement: Failed move
   it("takes the keyboard, and the view, to the failure when a card's move fails", async () => {
     const server = serverHolding();
     render(<BoardShell viewer={viewer} board={loaded(avengersBoard(storm))} />, root);

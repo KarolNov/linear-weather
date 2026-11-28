@@ -102,6 +102,7 @@ function writesTo(store: Store): Omit<PlacementStore, "rules" | "overrides"> {
 }
 
 describe("schema", () => {
+  // @scenario sorting/matrix: People and the unassigned each get a matrix
   it("shows a team's people, each with their matrix, and the unassigned issues", async () => {
     const { team, ...rest } = await data<{
       today: string;
@@ -168,6 +169,7 @@ describe("schema", () => {
     expect(team).toEqual({ id: DEMO_OPS_TEAM.id, name: "S.H.I.E.L.D. Ops" });
   });
 
+  // @scenario sorting/matrix: Matrix asked for without a team
   it("gives a matrix for the team asked for, and asks which team when it can't tell", async () => {
     const { team } = await data<{ team: { people: { name: string; matrix: unknown }[] } }>(
       "query ($teamId: ID) { team { people { name matrix(teamId: $teamId) { counts { do } } } } }",
@@ -423,6 +425,7 @@ describe("stored rules and overrides", () => {
   };
   const tonyOf = (board: Board) => board.team.people.find((p) => p.name === "Tony Stark")?.matrix;
 
+  // @scenario sorting/hand-placement: Move a Do issue to Drop
   it("puts an overridden issue where the PM put it", async () => {
     await new Store(env.DB).setOverride("demo-issue-avg-1", "drop");
     const matrix = tonyOf(await data<Board>(tony));
@@ -451,6 +454,8 @@ describe("stored rules and overrides", () => {
     expect(tonyOf(board)?.counts).toEqual({ do: 0, schedule: 4, delegate: 2, drop: 7 });
   });
 
+  // @scenario sorting/backlog-rot: Unassigned issues count
+  // @scenario sorting/backlog-rot: Lowering the alert raises the flag
   it("flags backlog rot across the team, its unassigned issues included", async () => {
     type Rot = {
       team: {
@@ -515,6 +520,8 @@ describe("stored rules and overrides", () => {
     expect(await storeReads(withUnassigned)).toEqual({ rules: 1, overrides: 1 });
   });
 
+  // @scenario sorting/team-rules: Store unavailable falls back to the defaults
+  // @scenario sorting/hand-placement: Database down
   it("still shows the board by the default rules when the database fails", async () => {
     const down: PlacementStore = {
       ...writesTo(new Store(env.DB)),
@@ -559,6 +566,7 @@ describe("mutations", () => {
   const tonyCounts = (result: RulesResult) =>
     result.updateQuadrantRules.team?.people.find((p) => p.name === "Tony Stark")?.matrix.counts;
 
+  // @scenario sorting/team-rules: Matrices follow new rules at once
   it("changes a team's rules, and every matrix follows with no extra code", async () => {
     const result = await data<RulesResult>(updateRules, { teamId: DEMO_TEAM.id, input: strict });
     expect(result.updateQuadrantRules.__typename).toBe("UpdateRulesSuccess");
@@ -573,6 +581,7 @@ describe("mutations", () => {
     expect(team.rules).toEqual(strict);
   });
 
+  // @scenario sorting/team-rules: Drop alert kept when left out
   it("sets the Drop alert, and keeps it when the input leaves it out", async () => {
     const alertOf = async () =>
       (
@@ -587,6 +596,7 @@ describe("mutations", () => {
     expect(await alertOf()).toBe(25);
   });
 
+  // @scenario sorting/team-rules: Drop alert out of range
   it("refuses a Drop alert outside 1 to 99", async () => {
     const result = await data<RulesResult>(updateRules, {
       teamId: DEMO_TEAM.id,
@@ -597,6 +607,7 @@ describe("mutations", () => {
     ]);
   });
 
+  // @scenario sorting/team-rules: Several problems reported together
   it("refuses rules it couldn't sort by, saying what's wrong with each field", async () => {
     const result = await data<RulesResult>(updateRules, {
       teamId: DEMO_TEAM.id,
@@ -619,6 +630,7 @@ describe("mutations", () => {
     );
   });
 
+  // @scenario sorting/team-rules: Team not visible
   it("won't change the rules of a team the viewer can't see", async () => {
     const result = await data<RulesResult>(updateRules, { teamId: "someone-elses", input: strict });
     expect(result.updateQuadrantRules).toEqual({
@@ -628,6 +640,7 @@ describe("mutations", () => {
     });
   });
 
+  // @scenario sorting/team-rules: Signed out
   it.each([
     { case: "signed out", options: { signedIn: false }, message: "Sign in with Linear first." },
     {
@@ -644,6 +657,7 @@ describe("mutations", () => {
     );
   });
 
+  // @scenario sorting/team-rules: Linear rate limit spent
   it("says when Linear's rate limit is spent, and when it's back", async () => {
     const resetAt = Date.UTC(2026, 9, 18, 12, 30);
     const result = await run(
@@ -717,6 +731,10 @@ describe("mutations", () => {
   const tonyIn = (result: PlacementResult) =>
     result.team?.people.find((p) => p.name === "Tony Stark")?.matrix.counts;
 
+  // @scenario sorting/hand-placement: Move a Do issue to Drop
+  // @scenario sorting/hand-placement: Answer carries the matrix after the move
+  // @scenario sorting/hand-placement: Reason after a hand placement
+  // @scenario sorting/hand-placement: Back with the rules
   it("places an issue by hand and hands it back, each answer showing the matrix after", async () => {
     // Both in one request: the second must not read what the first cached.
     const { moved, back } = await data<{ moved: PlacementResult; back: PlacementResult }>(
@@ -743,6 +761,7 @@ describe("mutations", () => {
     expect(await new Store(env.DB).overrides(["demo-issue-avg-1"])).toEqual(new Map());
   });
 
+  // @scenario sorting/hand-placement: Reason counts the team's opt-in rules
   it("counts blockers as important once the team does, on the board and placed alone", async () => {
     const quadrantOf = async (issueId: string) => {
       const { team } = await data(TEAM_QUERY, { teamId: DEMO_TEAM.id });
@@ -802,6 +821,7 @@ describe("mutations", () => {
     });
   });
 
+  // @scenario sorting/quadrants: Linear cannot say what is in the cycle
   it("sorts the board without the cycle when Linear can't say what's in it", async () => {
     await new Store(env.DB).setRules(DEMO_TEAM.id, {
       ...DEFAULT_RULES,
@@ -860,6 +880,7 @@ describe("mutations", () => {
     );
   });
 
+  // @scenario sorting/hand-placement: Issue not visible
   it("won't place an issue the viewer can't see", async () => {
     const { overrideQuadrant } = await data<{ overrideQuadrant: PlacementResult }>(
       `mutation { overrideQuadrant(issueId: "someone-elses", quadrant: DO) { ${placement} } }`,
@@ -943,6 +964,7 @@ describe("away statuses", () => {
     expect(kept.team?.rules).toEqual({ awayStatuses: ["vacation"], dropAlertPercent: 30 });
   });
 
+  // @scenario sorting/team-rules: Too many or too long away statuses
   it("refuses too many away statuses", async () => {
     const { updateQuadrantRules: result } = await data<Result>(setStatuses, {
       teamId: DEMO_TEAM.id,
@@ -1407,6 +1429,7 @@ describe("reassigning", () => {
     expect(loadOf(second.team, "Wanda Maximoff")?.now).toBe(2);
   });
 
+  // @scenario sorting/hand-placement: Reassigned issue keeps its placement
   it("keeps an issue placed by hand where it was put", async () => {
     await data(
       `mutation { overrideQuadrant(issueId: "demo-issue-avg-10", quadrant: DROP) { __typename } }`,

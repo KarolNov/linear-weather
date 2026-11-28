@@ -36,11 +36,13 @@ function panel(rules: Rules, answer: MutationResult = { ok: true, team: null }) 
 const awayField = () => page.getByRole("textbox", { name: /^Away when their Linear status is/ });
 
 describe("the rules panel's away statuses", () => {
+  // @scenario sorting/team-rules: Away statuses one a line
   it("shows the team's saved statuses, one a line", async () => {
     panel({ ...defaults, awayStatuses: ["🌴🏖️", "On vacation, abroad"] });
     await expect.element(awayField()).toHaveValue("🌴🏖️\nOn vacation, abroad");
   });
 
+  // @scenario sorting/team-rules: Away statuses one a line
   it("saves what's typed, a status a line, for the server to tidy", async () => {
     const { onSave, onClose } = panel(defaults);
 
@@ -63,6 +65,7 @@ describe("the rules panel's away statuses", () => {
     );
   });
 
+  // @scenario sorting/team-rules: Refusal marks the field
   it("marks the field with the server's problem, and stays open", async () => {
     const message = "List at most 10 away statuses.";
     const { onClose } = panel(defaults, {

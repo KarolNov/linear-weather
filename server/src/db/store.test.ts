@@ -7,6 +7,7 @@ import { Store } from "./store";
 const store = () => new Store(env.DB);
 
 describe("Store", () => {
+  // @scenario sorting/team-rules: New team reads the defaults
   it("gives the default rules to a team that never changed them", async () => {
     expect(await store().rules(["team-new"])).toEqual(new Map([["team-new", DEFAULT_RULES]]));
   });

@@ -22,6 +22,7 @@ describe("place", () => {
     );
   });
 
+  // @scenario sorting/hand-placement: Day it turns urgent is unchanged
   it("puts an overridden issue where the PM put it, saying where the rules would", () => {
     const placed = place(
       issue("a", { priority: 2, dueDate: "2026-11-30" }),
@@ -40,6 +41,7 @@ describe("place", () => {
 });
 
 describe("buildMatrix", () => {
+  // @scenario sorting/matrix: Order inside Delegate
   it("sorts each quadrant by due date, undated last, then by priority", () => {
     const matrix = buildMatrix(
       [
@@ -58,6 +60,7 @@ describe("buildMatrix", () => {
     expect(matrix.drop).toEqual([]);
   });
 
+  // @scenario sorting/matrix: Hand-placed issues sort among the rest
   it("files overridden issues under their override, keeping the most pressing first", () => {
     const matrix = buildMatrix(
       [
@@ -78,6 +81,7 @@ describe("buildMatrix", () => {
 });
 
 describe("counts and points", () => {
+  // @scenario sorting/matrix: Tally with fractional and missing estimates
   it("tally issues and estimates per quadrant, unestimated issues adding no points", () => {
     const matrix = buildMatrix(
       [

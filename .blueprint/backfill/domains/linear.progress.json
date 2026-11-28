@@ -11,7 +11,12 @@
       "purpose": "Send a typed query to Linear within its rate limit, backing off and retrying when the budget is spent, and tell auth, forbidden, invalid-input and rate-limit failures apart",
       "anchors": [
         "server/src/linear/client.ts"
-      ]
+      ],
+      "review": {
+        "accepted": 9,
+        "amended": 0,
+        "rejected": 0
+      }
     },
     "linear/team-issues": {
       "purpose": "Fetch every open issue, open blocker and current-cycle issue across several teams in paged queries, and tell whether an issue blocks open work and when its cycle ends",

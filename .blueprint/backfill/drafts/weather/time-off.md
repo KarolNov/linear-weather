@@ -103,7 +103,7 @@ A person's Linear status SHALL count as away when, ignoring case, one of the tea
 
 A matching away status SHALL count as time off from today through the last day before it clears, in the person's time zone (UTC when it's missing or unknown), and with no clear date through 6 days after today; a status that cleared before today SHALL count for nothing. It SHALL not be listed with the time off added on the board.
 
-- **Scenario: Clears in their time zone**
+- **Scenario: Clears in their time zone** <!-- accepted -->
   - **GIVEN** today is Wed Nov 18 2026 and a status "🌴 On vacation" clears at Nov 20 23:30 UTC
   - **WHEN** the person's time zone is Europe/Zagreb, or America/New_York
   - **THEN** they are away through Nov 21, or through Nov 20; one that clears at midnight starting Nov 21 in their zone ends Nov 20

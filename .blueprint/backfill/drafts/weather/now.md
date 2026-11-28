@@ -141,7 +141,7 @@ With no storm or rain on the team, it SHALL be sunny with "Nothing urgent on any
   - **GIVEN** counting points, A, B and C hold 4, 5 and 6
   - **WHEN** the team's weather is read
   - **THEN** the team is sunny with the reason "Urgent load is spread evenly"
-- **Scenario: Some have room**
+- **Scenario: Some have room** <!-- accepted -->
   - **GIVEN** in issues, A and B hold 2 urgent issues each and C holds 1
   - **WHEN** the team's weather is read
   - **THEN** the team is cloudy with the reason "C has room while others carry the load"

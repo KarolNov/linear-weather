@@ -1,0 +1,145 @@
+{
+  "domain": "weather",
+  "passes": {
+    "2": "done",
+    "3": "done",
+    "4": "pending",
+    "5": "pending"
+  },
+  "capabilities": {
+    "weather/now": {
+      "purpose": "Each person's weather today (sunny, cloudy, rain, storm, fog, away) from their urgent Do + Delegate load against their fair share, and how evenly the team's urgent load is spread; overdue urgent work is a storm.",
+      "anchors": [
+        "server/src/domain/weather*"
+      ],
+      "existing": false,
+      "ref": "https://app.notion.com/p/42643cce21f2811c94c1c63f0e6940ab",
+      "review": {
+        "accepted": 26,
+        "amended": 0,
+        "rejected": 0
+      },
+      "specVersion": "3ec4bfd281b7b467",
+      "anchorsFiles": {
+        "server/src/domain/weather.test.ts": "f0c1a79bc08a",
+        "server/src/domain/weather.ts": "cd60283a7f74"
+      },
+      "syncedCommit": "10bbd051a96d727980d69d1dbb38038bb7bfaae0"
+    },
+    "weather/capacity": {
+      "purpose": "How much of a full-time week someone works: a capacity from the client is checked (above 0, at most full time, whole percent) and described (\"half time\", \"60% time\"); fair share scales with it.",
+      "anchors": [
+        "server/src/domain/capacity*"
+      ],
+      "existing": false,
+      "ref": "https://app.notion.com/p/42643cce21f281549292c909ad5f00c0",
+      "review": {
+        "accepted": 9,
+        "amended": 0,
+        "rejected": 0
+      },
+      "specVersion": "9c91d17b9b95ae79",
+      "anchorsFiles": {
+        "server/src/domain/capacity.test.ts": "78ab2b46e66d",
+        "server/src/domain/capacity.ts": "29973c9a907e"
+      },
+      "syncedCommit": "da7922a5899a5b68f00362ecfc99e3e72ee404d2"
+    },
+    "weather/forecast": {
+      "purpose": "The weather week by week ahead (1 to 12 weeks) as dated issues turn urgent: hand placements stay put, work leaves the load once due, undated work is fog, time off lowers a week's capacity.",
+      "anchors": [
+        "server/src/domain/forecast*"
+      ],
+      "existing": false,
+      "ref": "https://app.notion.com/p/42643cce21f2814088c2d6944336bc80",
+      "review": {
+        "accepted": 20,
+        "amended": 0,
+        "rejected": 0
+      },
+      "specVersion": "1f0359bc297077ed",
+      "anchorsFiles": {
+        "server/src/domain/forecast.test.ts": "b0a975f57a12",
+        "server/src/domain/forecast.ts": "01e2785335cd"
+      },
+      "syncedCommit": "2a1efdf8a81f5635b5d100c067cc9cedeb674076"
+    },
+    "weather/time-off": {
+      "purpose": "Days someone is away: ranges added and removed on the board (up to 8, each at most 366 days), and a Linear status the team lists as away, read as time off until it clears. Someone away a whole period has no share of its urgent load; away part of a forecast week, a smaller one.",
+      "anchors": [
+        "server/src/domain/time-off*",
+        "server/src/domain/away-status*",
+        "web/src/TimeOff.tsx"
+      ],
+      "existing": false,
+      "ref": "https://app.notion.com/p/42643cce21f281b39a7cc720c977b096",
+      "review": {
+        "accepted": 24,
+        "amended": 0,
+        "rejected": 0
+      },
+      "specVersion": "3744845e0956d0e1",
+      "anchorsFiles": {
+        "server/src/domain/away-status.test.ts": "0dae87b45e4f",
+        "server/src/domain/away-status.ts": "21b91af6fbd0",
+        "server/src/domain/time-off.test.ts": "a143848d4740",
+        "server/src/domain/time-off.ts": "41ff75f48f91",
+        "web/src/TimeOff.tsx": "5add86b72135"
+      },
+      "syncedCommit": "dd643fb64becceb92f5bc9362242116a47313f28"
+    },
+    "weather/rebalance": {
+      "purpose": "Suggested reassignments, now or in the weeks ahead, that clear rain and storms: greedy moves from the busiest to the least busy for their capacity, work held by someone away first, never onto someone overdue or away; the board confirms and applies them in Linear.",
+      "anchors": [
+        "server/src/domain/rebalance*",
+        "web/src/RebalancePanel.tsx"
+      ],
+      "existing": false,
+      "ref": "https://app.notion.com/p/42643cce21f2816fae9ae204a06a4e55",
+      "review": {
+        "accepted": 26,
+        "amended": 0,
+        "rejected": 0
+      },
+      "specVersion": "9f7322acef87a4a4",
+      "anchorsFiles": {
+        "server/src/domain/rebalance.test.ts": "e3d394f79dbb",
+        "server/src/domain/rebalance.ts": "d078d71e9290",
+        "web/src/RebalancePanel.tsx": "66414d0c52eb"
+      },
+      "syncedCommit": "c72066b4a31c0e261b0f8a92a0c51e790b6b66ac"
+    },
+    "weather/sky": {
+      "purpose": "The board's sky follows the team's weather (clear, partly cloudy, grey with canvas rain, dark storm with lightning, hazy fog; a sunset behind sign-in), easing from one sky to the next with browser chrome to match; rain loads only once the sky turns wet and stops under reduced motion. Each kind of weather has its icon and label.",
+      "anchors": [
+        "ui/src/Sky*",
+        "ui/src/WeatherIcon*",
+        "ui/src/rain*",
+        "ui/src/useRain*",
+        "web/src/weather.ts"
+      ],
+      "existing": false,
+      "ref": "https://app.notion.com/p/42643cce21f2819eaf77cb43a2c2a419",
+      "review": {
+        "accepted": 18,
+        "amended": 0,
+        "rejected": 0
+      },
+      "specVersion": "ab63699212c47a80",
+      "anchorsFiles": {
+        "ui/src/Sky.tsx": "fb53919635d8",
+        "ui/src/WeatherIcon.tsx": "9a14b1b61287",
+        "ui/src/rain.test.ts": "597f45550454",
+        "ui/src/rain.ts": "55ef7280ae34",
+        "ui/src/useRain.test.ts": "aee789670fa6",
+        "ui/src/useRain.ts": "a42532292971",
+        "web/src/weather.ts": "ca97b45c33d2"
+      },
+      "syncedCommit": "ed81c3aac3e0ebefc0d540552f079a1c6d8d3cbf"
+    }
+  },
+  "glue": [],
+  "folded": false,
+  "covered": true,
+  "ref": "https://app.notion.com/p/42643cce21f281c6ac89d894ddc7540f"
+}

@@ -11,7 +11,12 @@
       "purpose": "Serve /graphql and /health: JSON bodies only, the demo from the visitor's cookie, Linear's rate limit and rejected tokens as coded errors, GraphiQL on localhost only",
       "anchors": [
         "server/src/index*"
-      ]
+      ],
+      "review": {
+        "accepted": 16,
+        "amended": 0,
+        "rejected": 0
+      }
     },
     "api/sign-in": {
       "purpose": "Sign in with Linear over OAuth with PKCE, keep the session's tokens server-side and fresh, sign out and revoke them, and take a personal API key on localhost",

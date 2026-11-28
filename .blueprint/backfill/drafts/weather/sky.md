@@ -45,7 +45,7 @@ The browser chrome colour and the page background behind overscroll SHALL match 
   - **GIVEN** a signed-in PM whose shown team is in a storm
   - **WHEN** the board loads
   - **THEN** the browser chrome and page background arrive already in the storm sky's colour, before any script runs
-- **Scenario: Chrome follows a weather change**
+- **Scenario: Chrome follows a weather change** <!-- accepted -->
   - **GIVEN** the board shows a partly cloudy sky
   - **WHEN** the team's weather changes to fog
   - **THEN** the browser chrome and page background change to the fog sky's colour

@@ -49,7 +49,7 @@ The browser chrome colour and the page background behind overscroll SHALL match 
   - **GIVEN** the board shows a partly cloudy sky
   - **WHEN** the team's weather changes to fog
   - **THEN** the browser chrome and page background change to the fog sky's colour
-- **Scenario: Sign-in chrome is the sunset**
+- **Scenario: Sign-in chrome is the sunset** <!-- accepted -->
   - **WHEN** a visitor who is not signed in opens the page
   - **THEN** the browser chrome takes the sunset's purple and the page background a deeper night blue
 

@@ -86,7 +86,7 @@ Someone away all of the period SHALL have weather away whatever they hold, with 
   - **GIVEN** Ana is away until Oct 20 holding 2 Do issues and 1 overdue Delegate issue, while Ben and Cy each hold 2 urgent issues
   - **WHEN** the team's weather is read
   - **THEN** Ana is away with the reason "Away until Oct 20, holding 3 urgent issues (1 overdue)", the team average is 2, and Ben and Cy are cloudy
-- **Scenario: Away with nothing urgent**
+- **Scenario: Away with nothing urgent** <!-- accepted -->
   - **GIVEN** Ana is away until Oct 20 holding only work due in six weeks
   - **WHEN** the team's weather is read
   - **THEN** her reason is just "Away until Oct 20"

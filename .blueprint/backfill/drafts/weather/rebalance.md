@@ -37,9 +37,9 @@ Of the giver's movable issues, the move SHALL hand over the one that best evens 
 
 ### Requirement: Busiest and least busy for their capacity
 
-Givers and takers SHALL be ranked by load per full-time week, and a giver is overloaded against their own fair share. Ties SHALL go to whoever comes first on the team. When the busiest has nothing that helps, the next busiest SHALL give, and when the least busy can't take an issue, the next least busy SHALL take it. <!-- verify: Is "whoever comes first on the team" (the board's order of people) the tie-break you want, or should ties be settled by something the PM can see? -->
+Givers and takers SHALL be ranked by load per full-time week, and a giver is overloaded against their own fair share. Ties SHALL go to whoever comes first on the team. When the busiest has nothing that helps, the next busiest SHALL give, and when the least busy can't take an issue, the next least busy SHALL take it.
 
-- **Scenario: A part-timer can be the busiest**
+- **Scenario: A part-timer can be the busiest** <!-- accepted -->
   - **GIVEN** Ana works half time with 4 urgent issues, Ben holds 5 and Cy 3, so Ana is 1.67× her share and Ben 1.04×
   - **WHEN** today's moves are planned in issues
   - **THEN** the only move is Ana to Cy, the reason starts "Ana goes from 1.67× to 1.25× their share, Cy from", and Ana is left "cloudy", where with everyone full time nothing would move

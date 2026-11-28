@@ -364,9 +364,9 @@ type Query {
   hello: String!
 
   """
-  The team with this id. Without one, or when it isn't a team you can see, your default: the first team you're on, else the first by name. Null only when there are no teams.
+  The team with this id, or else this key (`OPS`, any case). Without either, or when it isn't a team you can see, your default: the first team you're on, else the first by name. Null only when there are no teams.
   """
-  team(id: ID): Team
+  team(id: ID, key: String): Team
 
   """Every team the viewer can see, by name."""
   teams: [Team!]

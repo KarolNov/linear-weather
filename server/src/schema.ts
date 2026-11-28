@@ -1023,10 +1023,13 @@ builder.queryType({
       type: TeamRef,
       nullable: true,
       description:
-        "The team with this id. Without one, or when it isn't a team you can see, your default: the first team you're on, else the first by name. Null only when there are no teams.",
-      args: { id: t.arg.id() },
+        "The team with this id, or else this key (`OPS`, any case). Without either, or when it isn't a team you can see, your default: the first team you're on, else the first by name. Null only when there are no teams.",
+      args: { id: t.arg.id(), key: t.arg.string() },
       resolve: async (_root, args, context) =>
-        (await signedIn(context)).team(args.id == null ? null : String(args.id)),
+        (await signedIn(context)).team({
+          id: args.id == null ? null : String(args.id),
+          key: args.key,
+        }),
     }),
   }),
 });

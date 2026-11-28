@@ -401,6 +401,7 @@ describe("schema", () => {
     ).toBe(true);
   });
 
+  // @scenario api/schema: No session
   it("is signed out without a session: no viewer, and an error for Linear data", async () => {
     const result = await run("{ viewer { name } teams { name } }", {}, { signedIn: false });
     expect(result.data).toEqual({ viewer: null, teams: null });
@@ -632,6 +633,7 @@ describe("mutations", () => {
   });
 
   // @scenario sorting/team-rules: Team not visible
+  // @scenario api/schema: Expected failure in the data
   it("won't change the rules of a team the viewer can't see", async () => {
     const result = await data<RulesResult>(updateRules, { teamId: "someone-elses", input: strict });
     expect(result.updateQuadrantRules).toEqual({
@@ -642,6 +644,7 @@ describe("mutations", () => {
   });
 
   // @scenario sorting/team-rules: Signed out
+  // @scenario api/schema: Revoked session saves nothing
   it.each([
     { case: "signed out", options: { signedIn: false }, message: "Sign in with Linear first." },
     {
@@ -659,6 +662,7 @@ describe("mutations", () => {
   });
 
   // @scenario sorting/team-rules: Linear rate limit spent
+  // @scenario api/schema: Rate limit with a reset time
   it("says when Linear's rate limit is spent, and when it's back", async () => {
     const resetAt = Date.UTC(2026, 9, 18, 12, 30);
     const result = await run(
@@ -676,6 +680,7 @@ describe("mutations", () => {
     });
   });
 
+  // @scenario api/schema: Saved but the board fails to read
   it("still says the rules were saved when Linear fails on what's derived from them", async () => {
     const demo = new DemoLinear({ today });
     const limitedOnMembers: LinearSource = {
@@ -698,6 +703,7 @@ describe("mutations", () => {
     });
   });
 
+  // @scenario api/schema: Database failure stays top-level
   it("leaves other failures, like the database's, to top-level errors", async () => {
     const store = new Store(env.DB);
     const broken: PlacementStore = {
@@ -736,6 +742,7 @@ describe("mutations", () => {
   // @scenario sorting/hand-placement: Answer carries the matrix after the move
   // @scenario sorting/hand-placement: Reason after a hand placement
   // @scenario sorting/hand-placement: Back with the rules
+  // @scenario api/schema: Two moves in one request
   it("places an issue by hand and hands it back, each answer showing the matrix after", async () => {
     // Both in one request: the second must not read what the first cached.
     const { moved, back } = await data<{ moved: PlacementResult; back: PlacementResult }>(
@@ -882,6 +889,7 @@ describe("mutations", () => {
   });
 
   // @scenario sorting/hand-placement: Issue not visible
+  // @scenario api/schema: Issue id Linear can't take
   it("won't place an issue the viewer can't see", async () => {
     const { overrideQuadrant } = await data<{ overrideQuadrant: PlacementResult }>(
       `mutation { overrideQuadrant(issueId: "someone-elses", quadrant: DO) { ${placement} } }`,
@@ -1173,6 +1181,7 @@ describe("capacity", () => {
   });
 
   // @scenario weather/capacity: Out of range or rounds to nothing
+  // @scenario api/schema: Person not on the team
   it.each([
     [{ factor: 0 }, "InvalidCapacity", "Capacity is a share of full time: more than 0, up to 1."],
     [{ factor: 1.5 }, "InvalidCapacity", "Capacity is a share of full time: more than 0, up to 1."],
@@ -1317,6 +1326,7 @@ describe("reassigning", () => {
     },
   );
 
+  // @scenario api/schema: Issue id Linear can't take
   it("won't reassign an issue the viewer can't see", async () => {
     const result = await run(reassign, { issueId: "someone-elses", userId: "demo-user-wanda" });
     expect(result.errors).toBeUndefined();
@@ -1377,6 +1387,7 @@ describe("reassigning", () => {
     expect((result.data as ReassignResult).reassignIssue.__typename).toBe(typename);
   });
 
+  // @scenario api/schema: Rate limit with a reset time
   it("is Unauthorized when Linear won't let the viewer change the issue", async () => {
     const demo = new DemoLinear({ today });
     const readOnly: LinearSource = {
@@ -1398,6 +1409,7 @@ describe("reassigning", () => {
     });
   });
 
+  // @scenario api/schema: Handing to someone off the team
   it("only hands an issue to someone on its team, and asks Linear for nothing else", async () => {
     const demo = new DemoLinear({ today });
     const sent: string[] = [];
@@ -1546,6 +1558,7 @@ describe("an id Linear can't take", () => {
         : demo.request(document, ...variables),
   };
 
+  // @scenario api/schema: Issue id Linear can't take
   it.each([
     [
       "reassignIssue",
@@ -1583,7 +1596,7 @@ function failingWith(error: Error): LinearSource {
 
 describe("the web app's board query", () => {
   it("is valid against the schema and loads the demo board", async () => {
-    const board = await data(BOARD_QUERY, { teamId: null });
+    const board = await data(BOARD_QUERY, { teamKey: null });
     expect(board.viewer).toMatchObject({ name: "Nick Fury" });
     expect(board.team).toMatchObject({ name: "Avengers" });
   });
@@ -1716,7 +1729,7 @@ describe("Linear requests per query", () => {
   }
 
   it("loads the board in one request per kind of data, however many people are on it", async () => {
-    expect(await linearRequests(BOARD_QUERY, { teamId: null })).toEqual([
+    expect(await linearRequests(BOARD_QUERY, { teamKey: null })).toEqual([
       "OpenIssues",
       "Teams",
       "TeamsMembers",
@@ -1813,6 +1826,8 @@ describe("teamWeatherUpdated", () => {
     return next;
   }
 
+  // @scenario api/schema: Saved elsewhere since the board loaded
+  // @scenario api/schema: A new day between updates
   it("answers each update with the team's board as it reads then", async () => {
     const { result, update } = await subscribeTo(DEMO_TEAM.id);
     if (!(Symbol.asyncIterator in result)) throw new Error("expected a subscription");
@@ -1834,6 +1849,7 @@ describe("teamWeatherUpdated", () => {
     await result.return?.();
   });
 
+  // @scenario api/schema: Signed out while watching
   it("ends after the first update that finds the viewer signed out", async () => {
     const { result, update, signOut } = await subscribeTo(DEMO_TEAM.id);
     if (!(Symbol.asyncIterator in result)) throw new Error("expected a subscription");
@@ -1854,6 +1870,7 @@ describe("teamWeatherUpdated", () => {
     expect(listening()).toBe(false);
   });
 
+  // @scenario api/schema: Team the viewer can't see
   it("refuses a team the viewer can't see", async () => {
     const { result } = await subscribeTo("not-a-team");
     expect(Symbol.asyncIterator in result).toBe(false);
@@ -1886,6 +1903,7 @@ describe("changes made on the board", () => {
     return changed;
   }
 
+  // @scenario api/schema: Rules and placements
   it("tell the team's other boards", async () => {
     expect(
       await change(UPDATE_RULES_MUTATION, {
@@ -1898,6 +1916,7 @@ describe("changes made on the board", () => {
     ).toEqual([DEMO_TEAM.id]);
   });
 
+  // @scenario api/schema: Capacity counts on every team
   it("tell every team when someone's capacity or time off changes, since it counts on each", async () => {
     const everyTeam = [DEMO_TEAM.id, DEMO_OPS_TEAM.id].sort();
     expect(
@@ -1921,12 +1940,14 @@ describe("changes made on the board", () => {
     ).toEqual(everyTeam);
   });
 
+  // @scenario api/schema: Reassigning or failing tells nobody here
   it("leave changes made in Linear to its webhooks", async () => {
     expect(
       await change(REASSIGN_MUTATION, { issueId: "demo-issue-avg-10", userId: "demo-user-wanda" }),
     ).toEqual([]);
   });
 
+  // @scenario api/schema: Reassigning or failing tells nobody here
   it("don't when nothing changed", async () => {
     expect(await change(OVERRIDE_MUTATION, { issueId: "not-an-issue", quadrant: "DROP" })).toEqual(
       [],

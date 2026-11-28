@@ -95,12 +95,21 @@ describe("Workspace.team", () => {
     expect((await workspace.team())?.id).toBe(DEMO_TEAM.id);
   });
 
+  // @scenario api/schema: Unknown id falls back to the default
   it("finds the team asked for, and falls back to the default for an unknown one", async () => {
     const workspace = new Workspace(new DemoLinear({ today }));
-    expect((await workspace.team(DEMO_OPS_TEAM.id))?.id).toBe(DEMO_OPS_TEAM.id);
-    expect((await workspace.team("nope"))?.id).toBe(DEMO_TEAM.id);
+    expect((await workspace.team({ id: DEMO_OPS_TEAM.id }))?.id).toBe(DEMO_OPS_TEAM.id);
+    expect((await workspace.team({ id: "nope" }))?.id).toBe(DEMO_TEAM.id);
   });
 
+  it("finds the team asked for by its key, in any case", async () => {
+    const workspace = new Workspace(new DemoLinear({ today }));
+    expect((await workspace.team({ key: "ops" }))?.id).toBe(DEMO_OPS_TEAM.id);
+    expect((await workspace.team({ key: "OPS" }))?.id).toBe(DEMO_OPS_TEAM.id);
+    expect((await workspace.team({ key: "nope" }))?.id).toBe(DEMO_TEAM.id);
+  });
+
+  // @scenario api/schema: Unknown id falls back to the default
   it("defaults to a team the viewer is on rather than the first by name", async () => {
     const eng = { id: "t-eng", name: "Engineering", key: "ENG" };
     const accounts = { id: "t-acc", name: "Accounts", key: "ACC" };
@@ -128,13 +137,14 @@ describe("Workspace.team", () => {
         throw new Error("only the asked-for team should be fetched");
       },
     };
-    const picking = new Workspace(source).team("gone");
+    const picking = new Workspace(source).team({ id: "gone" });
     // The asked-for team's queries go out before the team list answers.
     await vi.waitFor(() => expect(order.toSorted()).toEqual(["gone", "gone", "teams"]));
     releaseTeams();
     expect((await picking)?.id).toBe("t");
   });
 
+  // @scenario api/schema: On no team
   it("is null when the workspace has no teams", async () => {
     const { source } = linear([TeamsDocument, teams([])]);
     expect(await new Workspace(source).team()).toBeNull();
@@ -160,7 +170,7 @@ describe("Workspace.teamWork", () => {
     );
     const workspace = new Workspace(source);
     await Promise.all([
-      workspace.team("t"),
+      workspace.team({ id: "t" }),
       workspace.teamWork("t"),
       workspace.teamWork("t"),
       workspace.teams(),
@@ -189,7 +199,7 @@ describe("Workspace.teamWork", () => {
       },
     };
     const workspace = new Workspace(source);
-    expect((await workspace.team("gone"))?.id).toBe("t");
+    expect((await workspace.team({ id: "gone" }))?.id).toBe("t");
     releasePage();
     await expect(workspace.teamWork("gone")).rejects.toThrow("no longer wanted");
     expect(sent.filter((q) => q === OpenIssuesDocument.toString())).toHaveLength(1);

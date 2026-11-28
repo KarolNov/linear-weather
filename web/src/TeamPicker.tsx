@@ -13,7 +13,7 @@ export interface TeamPickerProps {
 }
 
 /**
- * A menu of teams. Each team is a link (`/?team=…`), so a board can be shared or bookmarked,
+ * A menu of teams. Each team is a link by its key (`/?team=ops`), so a board can be shared or bookmarked,
  * and `<details>` opens the menu before the page hydrates. Once it has, clicking outside or
  * pressing Escape closes it.
  */
@@ -107,7 +107,7 @@ function TeamKey({ team }: { team: Team }) {
 
 function teamHref(team: Team, demo?: boolean): string {
   const params = new URLSearchParams(demo ? { demo: "true" } : {});
-  params.set("team", team.id);
+  params.set("team", team.key.toLowerCase());
   return `/?${params}`;
 }
 

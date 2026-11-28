@@ -95,12 +95,14 @@ describe("Workspace.team", () => {
     expect((await workspace.team())?.id).toBe(DEMO_TEAM.id);
   });
 
+  // @scenario api/schema: Unknown id falls back to the default
   it("finds the team asked for, and falls back to the default for an unknown one", async () => {
     const workspace = new Workspace(new DemoLinear({ today }));
     expect((await workspace.team(DEMO_OPS_TEAM.id))?.id).toBe(DEMO_OPS_TEAM.id);
     expect((await workspace.team("nope"))?.id).toBe(DEMO_TEAM.id);
   });
 
+  // @scenario api/schema: Unknown id falls back to the default
   it("defaults to a team the viewer is on rather than the first by name", async () => {
     const eng = { id: "t-eng", name: "Engineering", key: "ENG" };
     const accounts = { id: "t-acc", name: "Accounts", key: "ACC" };
@@ -135,6 +137,7 @@ describe("Workspace.team", () => {
     expect((await picking)?.id).toBe("t");
   });
 
+  // @scenario api/schema: On no team
   it("is null when the workspace has no teams", async () => {
     const { source } = linear([TeamsDocument, teams([])]);
     expect(await new Workspace(source).team()).toBeNull();

@@ -184,6 +184,7 @@ describe("POST /graphql", () => {
     });
   });
 
+  // @scenario api/schema: Linear fails on teams only
   it("says when Linear's rate limit is spent, and when to retry, keeping the rest", async () => {
     const resetAt = Date.now() + 60_000;
     vi.spyOn(globalThis, "fetch").mockImplementation(async (input, init) => {

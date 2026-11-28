@@ -3,7 +3,7 @@
   "passes": {
     "2": "done",
     "3": "done",
-    "4": "pending",
+    "4": "in-progress",
     "5": "pending"
   },
   "capabilities": {
@@ -63,7 +63,8 @@
         "server/src/schema.test.ts": "b512613aad88",
         "server/src/schema.ts": "a77acc27f8ba"
       },
-      "syncedCommit": "d1b775e45ef37b2398fb47588352913057d2d9a5"
+      "syncedCommit": "d1b775e45ef37b2398fb47588352913057d2d9a5",
+      "tags": 25
     },
     "api/trusted-documents": {
       "purpose": "Off localhost, run only the board's own operations, sent by documentId, and refuse any other query",

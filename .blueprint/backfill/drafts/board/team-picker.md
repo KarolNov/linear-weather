@@ -10,7 +10,7 @@ Let the PM switch the board to another of their teams from a menu whose entries 
 
 The picker's trigger SHALL show the selected team's key and name, and SHALL be announced to assistive technology as "Team: <name>. Switch team", with the key itself hidden from it.
 
-- **Scenario: Trigger for the selected team**
+- **Scenario: Trigger for the selected team** <!-- accepted -->
   - **GIVEN** the selected team is "Avengers" with the key "AVG"
   - **WHEN** the board renders the picker
   - **THEN** the trigger shows "AVG" and "Avengers", and its accessible name is "Team: Avengers. Switch team"
@@ -19,7 +19,7 @@ The picker's trigger SHALL show the selected team's key and name, and SHALL be a
 
 When open, the picker SHALL show a navigation landmark named "Teams" headed "Switch team" that lists each of the viewer's teams, in the order given, by key and name, with the selected team marked as the current page and shown with a check mark.
 
-- **Scenario: Two teams, one current**
+- **Scenario: Two teams, one current** <!-- accepted -->
   - **GIVEN** the viewer's teams are "Avengers" (AVG) and "S.H.I.E.L.D. Ops" (OPS), and "Avengers" is selected
   - **WHEN** the PM opens the picker
   - **THEN** a "Teams" navigation lists "Avengers" then "S.H.I.E.L.D. Ops" under "Switch team", and only the "Avengers" entry has `aria-current="page"` and a check mark

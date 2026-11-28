@@ -75,10 +75,19 @@
         "web/src/board.graphql"
       ],
       "review": {
-        "accepted": 7,
+        "accepted": 27,
         "amended": 0,
-        "rejected": 0
-      }
+        "rejected": 1
+      },
+      "ref": "https://app.notion.com/p/42643cce21f281318688f7077296d936",
+      "specVersion": "2d25773702a90ff0",
+      "anchorsFiles": {
+        "web/src/BoardShell.browser.test.tsx": "88a0b9c1e49f",
+        "web/src/BoardShell.tsx": "65424af010d4",
+        "web/src/board.graphql": "e34ac292d85a",
+        "web/src/board.ts": "8007ab8be6e1"
+      },
+      "syncedCommit": "90ed176e669f1bfb4662d3045fe63813375b2a0b"
     },
     "board/team-picker": {
       "purpose": "A menu of the viewer's teams as shareable /?team= links that keep the demo, open before hydration, closed by clicking outside, tabbing out or Escape (which hands focus back)",
@@ -86,7 +95,12 @@
         "web/src/TeamPicker.tsx",
         "web/src/TeamPicker.browser.test.tsx",
         "web/src/dismiss.ts"
-      ]
+      ],
+      "review": {
+        "accepted": 2,
+        "amended": 0,
+        "rejected": 0
+      }
     },
     "board/changes": {
       "purpose": "Saving changes from the board: each mutation sent one at a time as a trusted document and redrawn from the team board it answers with, saved-but-unreadable told apart from failure, a run of moves stopping at the first failure and planning again, and other teams' boards dropped after a change to a person",

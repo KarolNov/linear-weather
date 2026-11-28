@@ -1,5 +1,3 @@
-# board/shell
-
 ## Purpose
 
 The signed-in board page: who is signed in, the team's header with its weather, backlog-rot flag and controls, each person's matrix, and the page-wide coordination of every change made on it (redrawing from its answer, a spoken status, where the keyboard goes, a failure alert, a locked batch) along with live updates and the rebalance panel docked beside the people on wide screens.
@@ -8,26 +6,26 @@ The signed-in board page: who is signed in, the team's header with its weather, 
 
 ### Requirement: Who is signed in, and a way out
 
-The page header SHALL show the workspace's name, the viewer's avatar and name in a group labelled "Signed in as <name>", and a "Sign out" button that posts to `/auth/logout`; in the demo the button reads "Exit demo" and goes to `/` without posting.
+The page header SHALL show the workspace's name, the viewer's avatar and name in a group labelled "Signed in as \<name>", and a "Sign out" button that posts to `/auth/logout`; in the demo the button reads "Exit demo" and goes to `/` without posting.
 
-- **Scenario: Signed in to a real workspace** <!-- accepted -->
+- **Scenario: Signed in to a real workspace**
   - **GIVEN** Nick Fury is signed in to the workspace "S.H.I.E.L.D."
   - **WHEN** the board loads
   - **THEN** the header shows "S.H.I.E.L.D.", a group labelled "Signed in as Nick Fury", and a "Sign out" button that posts to `/auth/logout`
-- **Scenario: Leaving the demo** <!-- accepted -->
+- **Scenario: Leaving the demo**
   - **GIVEN** the board is showing the demo workspace
   - **WHEN** the PM presses "Exit demo"
   - **THEN** the browser goes to `/` with a plain GET, since there is no session to end
 
 ### Requirement: Team header
 
-Above the people the board SHALL show the team's name as the page heading, a line saying "Open issues by person, soonest due first." (or "Nobody on this team has open issues." when nobody has any), a chip labelled "Team weather: <weather>." with the team's weather reason, and, only when the team's backlog is rotting, a "Backlog rot:" chip with its reason and the advice "Close what nobody will do, or give it a priority or a due date." The page's sky follows the team's weather.
+Above the people the board SHALL show the team's name as the page heading, a line saying "Open issues by person, soonest due first." (or "Nobody on this team has open issues." when nobody has any), a chip labelled "Team weather: \<weather>." with the team's weather reason, and, only when the team's backlog is rotting, a "Backlog rot:" chip with its reason and the advice "Close what nobody will do, or give it a priority or a due date." The page's sky follows the team's weather.
 
-- **Scenario: A team in a storm** <!-- accepted -->
+- **Scenario: A team in a storm**
   - **GIVEN** the Avengers' weather is a storm because "Tony Stark is in a storm"
   - **WHEN** the board loads
   - **THEN** the heading reads "Avengers", the weather chip says "Tony Stark is in a storm", and the sky shows a storm
-- **Scenario: Backlog rotting** <!-- accepted -->
+- **Scenario: Backlog rotting**
   - **GIVEN** the team's backlog is rotting with the reason "5 of 10 open issues (50%) are in Drop"
   - **WHEN** the board loads
   - **THEN** a chip reads "Backlog rot: 5 of 10 open issues (50%) are in Drop. Close what nobody will do, or give it a priority or a due date."
@@ -36,15 +34,15 @@ Above the people the board SHALL show the team's name as the page heading, a lin
 
 Beside the team's name the board SHALL offer, in this order: the team picker, only when the viewer can see more than one team; a "Rebalance" toggle that shows the number of suggested moves (today's and the forecast's) when there are any; an "Expand all" / "Collapse all" button, only when someone has open issues; and a "Sorting rules" toggle. Each toggle reports whether its panel is expanded. On phones the last two keep only their icons, with their labels kept for screen readers and as a tooltip.
 
-- **Scenario: One team only** <!-- accepted -->
+- **Scenario: One team only**
   - **GIVEN** the viewer can see only the Avengers
   - **WHEN** the board loads
   - **THEN** there is no team picker
-- **Scenario: Moves waiting** <!-- accepted -->
+- **Scenario: Moves waiting**
   - **GIVEN** the team has 2 suggested moves for today and 1 for the weeks ahead
   - **WHEN** the board loads
   - **THEN** the Rebalance button shows 3, and its name reads "Rebalance" followed by the count 3
-- **Scenario: Opening the rules** <!-- accepted -->
+- **Scenario: Opening the rules**
   - **WHEN** the PM presses "Sorting rules"
   - **THEN** the rules panel opens above the people and the button reports itself expanded; pressed again, the panel closes
 
@@ -98,10 +96,6 @@ Every change made on the board (a card's move, a hand-over, a capacity, time off
   - **GIVEN** the Avengers are in a storm
   - **WHEN** the PM moves AVG-1 to Schedule and the answer brings the team's board in sun, "Everyone's load is light"
   - **THEN** the sky turns to sun and the weather chip says "Everyone's load is light"
-- **Scenario: Answer for another team**
-  - **GIVEN** the board shows the Avengers
-  - **WHEN** a move answers with the S.H.I.E.L.D. Ops board
-  - **THEN** the Avengers' board stays as it was, and the alert says "That's saved, but the board can't show it yet. Reload the page to see it." <!-- verify: unlike other failures, this notice neither takes the keyboard nor clears the previous change's spoken status; is that intended? -->
 
 ### Requirement: A spoken status after each change
 

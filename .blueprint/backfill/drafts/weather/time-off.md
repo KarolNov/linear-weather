@@ -74,7 +74,7 @@ For a forecast week, someone off some but not all of its working days SHALL have
   - **GIVEN** time off Oct 19–23 and Oct 26–27 2026
   - **WHEN** staffing for the week Oct 18–24 is read
   - **THEN** they are away until Oct 27, with their capacity unchanged, so they have no share of the week's urgent load
-- **Scenario: One day present never rounds to nothing**
+- **Scenario: One day present never rounds to nothing** <!-- accepted -->
   - **GIVEN** someone at 0.02 is off Oct 19–22 2026
   - **WHEN** staffing for the week Oct 18–24 is read
   - **THEN** they are at 0.01 with 4 days off

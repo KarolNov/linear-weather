@@ -1,0 +1,52 @@
+{
+  "mode": "file",
+  "why": "the TypeScript helper failed (Node.js v24.22.2)",
+  "files": {
+    "server/src/trusted-documents.ts": {"distance": 2, "via": ["server"], "hash": "80f390ddd292", "whole": true},
+    "ui/src/Alert.tsx": {"distance": 2, "via": ["ui"], "hash": "14449a3b66e3", "whole": true},
+    "ui/src/Avatar.tsx": {"distance": 2, "via": ["ui"], "hash": "ff7f4faa4f6f", "whole": true},
+    "ui/src/Badge.tsx": {"distance": 2, "via": ["ui"], "hash": "fbf36eebd9a1", "whole": true},
+    "ui/src/Button.tsx": {"distance": 2, "via": ["ui"], "hash": "3e96befcb889", "whole": true},
+    "ui/src/Card.tsx": {"distance": 2, "via": ["ui"], "hash": "77a0f53c6659", "whole": true},
+    "ui/src/Chip.tsx": {"distance": 2, "via": ["ui"], "hash": "6d8a6f672c50", "whole": true},
+    "ui/src/Icon.tsx": {"distance": 2, "via": ["ui"], "hash": "414a8a2fc797", "whole": true},
+    "ui/src/Logo.tsx": {"distance": 2, "via": ["ui"], "hash": "d78f702bc917", "whole": true},
+    "ui/src/Sky.tsx": {"distance": 2, "via": ["ui"], "hash": "fb53919635d8", "whole": true},
+    "ui/src/VisuallyHidden.tsx": {"distance": 2, "via": ["ui"], "hash": "a6354d1f2873", "whole": true},
+    "ui/src/WeatherIcon.tsx": {"distance": 2, "via": ["ui"], "hash": "9a14b1b61287", "whole": true},
+    "ui/src/index.ts": {"distance": 1, "via": ["ui"], "hash": "34ac66d29d6a", "whole": true},
+    "ui/src/rain.ts": {"distance": 1, "via": ["ui"], "hash": "55ef7280ae34", "whole": true},
+    "ui/src/tokens.stylex.ts": {"distance": 1, "via": ["ui"], "hash": "7eeb65cb59a7", "whole": true},
+    "ui/src/useRain.ts": {"distance": 3, "via": ["ui"], "hash": "a42532292971", "whole": true},
+    "web/src/IssueCard.tsx": {"distance": 2, "via": [], "hash": "c42da0ae268b", "whole": true},
+    "web/src/PersonMatrix.tsx": {"distance": 1, "via": [], "hash": "4482efb5d4b8", "whole": true},
+    "web/src/RebalancePanel.tsx": {"distance": 1, "via": [], "hash": "66414d0c52eb", "whole": true},
+    "web/src/RulesPanel.tsx": {"distance": 1, "via": [], "hash": "29744542b9b5", "whole": true},
+    "web/src/TeamPicker.tsx": {"distance": 1, "via": [], "hash": "bb2132dd1c67", "whole": true},
+    "web/src/TimeOff.tsx": {"distance": 2, "via": [], "hash": "5add86b72135", "whole": true},
+    "web/src/dismiss.ts": {"distance": 2, "via": [], "hash": "abbf82303c07", "whole": true},
+    "web/src/document-id.ts": {"distance": 2, "via": [], "hash": "b98ea3b58246", "whole": true},
+    "web/src/document-ids.ts": {"distance": 3, "via": [], "hash": "5005acf1991d", "whole": true},
+    "web/src/document-text.ts": {"distance": 1, "via": [], "hash": "b947226bc84f", "whole": true},
+    "web/src/generated.ts": {"distance": 1, "via": [], "hash": "18c5b41ba2a1", "whole": true},
+    "web/src/live.ts": {"distance": 1, "via": [], "hash": "4567a3e82eeb", "whole": true},
+    "web/src/motion.ts": {"distance": 1, "via": [], "hash": "e92ed8d1849c", "whole": true},
+    "web/src/mutations.ts": {"distance": 1, "via": [], "hash": "eac505ae37c4", "whole": true},
+    "web/src/operations.ts": {"distance": 3, "via": [], "hash": "5eeaee511b03", "whole": true},
+    "web/src/quadrants.ts": {"distance": 1, "via": [], "hash": "9c5fe3f5f211", "whole": true},
+    "web/src/weather.ts": {"distance": 1, "via": [], "hash": "ca97b45c33d2", "whole": true}
+  },
+  "symbols": [],
+  "external": [
+    "@graphql-typed-document-node/core",
+    "@stylexjs/stylex",
+    "preact",
+    "vitest"
+  ],
+  "locked": {
+    "@graphql-typed-document-node/core": "3.2.0",
+    "@stylexjs/stylex": "0.19.1",
+    "preact": "10.29.8",
+    "vitest": "5.0.5"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "mode": "file",
+  "why": "the TypeScript helper failed (Node.js v24.22.2)",
+  "files": {
+    "ui/src/tokens.stylex.ts": {"distance": 1, "via": ["ui"], "hash": "7eeb65cb59a7", "whole": true}
+  },
+  "symbols": [],
+  "external": [
+    "@stylexjs/stylex",
+    "preact"
+  ],
+  "locked": {
+    "@stylexjs/stylex": "0.19.1",
+    "preact": "10.29.8"
+  }
+}

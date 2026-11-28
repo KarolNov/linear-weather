@@ -35,7 +35,7 @@ A dated issue SHALL count in a week's urgent load from the week in which the rul
   - **GIVEN** Ben holds an issue due Nov 30, which turns urgent Nov 17
   - **WHEN** a 4-week forecast is made from Oct 18
   - **THEN** that issue counts in none of the 4 weeks
-- **Scenario: Cycle urgency ends with the cycle**
+- **Scenario: Cycle urgency ends with the cycle** <!-- accepted -->
   - **GIVEN** current-cycle issues are urgent, and an undated Low-priority issue is in a cycle ending Oct 27
   - **WHEN** it is projected to Oct 24 and to Oct 31
   - **THEN** it is in Delegate on Oct 24 and in Drop on Oct 31

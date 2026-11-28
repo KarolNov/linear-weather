@@ -100,7 +100,7 @@ The forecast's moves SHALL start from the board as today's moves leave it. They 
   - **GIVEN** Ana holds 4 issues due Nov 18 (urgent from Nov 5), Ben one due Nov 30 and Cy one due Nov 18, so nothing moves today
   - **WHEN** the forecast's moves are planned in issues
   - **THEN** two of Ana's Nov 18 issues go to Ben in week 3, and Ben isn't left under rain
-- **Scenario: No further than the horizon**
+- **Scenario: No further than the horizon** <!-- accepted -->
   - **GIVEN** Ana holds 4 issues due Dec 10 (urgent in week 6), Ben none and Cy one
   - **WHEN** the forecast's moves are planned over 4 weeks, and then over 6
   - **THEN** over 4 weeks nothing moves, and over 6 the first move is in week 6

@@ -4,7 +4,7 @@
   "files": {
     "ui/src/tokens.stylex.ts": {"distance": 1, "via": ["ui"], "hash": "7eeb65cb59a7", "whole": true},
     "web/src/board.ts": {"distance": 1, "via": [], "hash": "8007ab8be6e1", "whole": true},
-    "web/src/generated.ts": {"distance": 2, "via": [], "hash": "b0cda2d0be29", "whole": true}
+    "web/src/generated.ts": {"distance": 2, "via": [], "hash": "18c5b41ba2a1", "whole": true}
   },
   "symbols": [],
   "external": [

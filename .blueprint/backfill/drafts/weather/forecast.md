@@ -117,7 +117,7 @@ A week's capacity SHALL be lowered by the working days off in it, as capacity ×
 
 When no metric is asked for, the forecast SHALL count load in points only if every issue urgent in any projected week is estimated, else in issues, and MUST use that one metric for every week.
 
-- **Scenario: Unestimated work inside the horizon means issues**
+- **Scenario: Unestimated work inside the horizon means issues** <!-- accepted -->
   - **GIVEN** Ana holds an estimated issue due Oct 24 and an unestimated one due Nov 18, urgent from Nov 5
   - **WHEN** a 4-week forecast is made from Oct 18 without a metric
   - **THEN** every week, the first included, counts in issues

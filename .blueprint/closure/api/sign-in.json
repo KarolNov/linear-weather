@@ -23,12 +23,12 @@
     "server/src/linear/team-issues.ts": {"distance": 3, "via": [], "hash": "0efb0723114d", "whole": true},
     "server/src/live.ts": {"distance": 2, "via": [], "hash": "9ee220a2f869", "whole": true},
     "server/src/placements.ts": {"distance": 2, "via": [], "hash": "c1244cbd8f21", "whole": true},
-    "server/src/schema.ts": {"distance": 2, "via": [], "hash": "a77acc27f8ba", "whole": true},
+    "server/src/schema.ts": {"distance": 2, "via": [], "hash": "67da63714d8a", "whole": true},
     "server/src/team-channel.ts": {"distance": 2, "via": [], "hash": "ab52e1f71987", "whole": true},
     "server/src/trusted-documents-plugin.ts": {"distance": 2, "via": [], "hash": "8449a4b013dc", "whole": true},
-    "server/src/trusted-documents.ts": {"distance": 1, "via": [], "hash": "81a7841f3555", "whole": true},
+    "server/src/trusted-documents.ts": {"distance": 1, "via": [], "hash": "80f390ddd292", "whole": true},
     "server/src/webhooks.ts": {"distance": 2, "via": [], "hash": "c9316107e7e5", "whole": true},
-    "server/src/workspace.ts": {"distance": 2, "via": [], "hash": "9983b8c6aeec", "whole": true}
+    "server/src/workspace.ts": {"distance": 2, "via": [], "hash": "d4642fca0073", "whole": true}
   },
   "symbols": [],
   "external": [

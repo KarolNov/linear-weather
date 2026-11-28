@@ -24,7 +24,7 @@
     "ui/src/tokens.stylex.ts": {"distance": 1, "via": ["ui"], "hash": "7eeb65cb59a7", "whole": true},
     "ui/src/useRain.ts": {"distance": 3, "via": ["ui"], "hash": "a42532292971", "whole": true},
     "web/src/board.ts": {"distance": 1, "via": [], "hash": "8007ab8be6e1", "whole": true},
-    "web/src/generated.ts": {"distance": 2, "via": [], "hash": "b0cda2d0be29", "whole": true},
+    "web/src/generated.ts": {"distance": 2, "via": [], "hash": "18c5b41ba2a1", "whole": true},
     "web/src/motion.ts": {"distance": 1, "via": [], "hash": "e92ed8d1849c", "whole": true},
     "web/src/quadrants.ts": {"distance": 1, "via": [], "hash": "9c5fe3f5f211", "whole": true},
     "web/src/weather.ts": {"distance": 1, "via": [], "hash": "ca97b45c33d2", "whole": true}

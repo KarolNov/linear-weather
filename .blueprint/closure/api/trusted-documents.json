@@ -2,7 +2,7 @@
   "mode": "file",
   "why": "the TypeScript helper failed (Node.js v24.22.2)",
   "files": {
-    "server/src/trusted-documents.ts": {"distance": 1, "via": [], "hash": "81a7841f3555", "whole": true}
+    "server/src/trusted-documents.ts": {"distance": 1, "via": [], "hash": "80f390ddd292", "whole": true}
   },
   "symbols": [],
   "external": [

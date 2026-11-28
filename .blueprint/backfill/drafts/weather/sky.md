@@ -41,7 +41,7 @@ When the shown team's weather changes, the board SHALL ease from the old sky to 
 
 The browser chrome colour and the page background behind overscroll SHALL match the top of the sky the page shows, from the first load and after every change of weather.
 
-- **Scenario: First load matches the team's sky**
+- **Scenario: First load matches the team's sky** <!-- accepted -->
   - **GIVEN** a signed-in PM whose shown team is in a storm
   - **WHEN** the board loads
   - **THEN** the browser chrome and page background arrive already in the storm sky's colour, before any script runs

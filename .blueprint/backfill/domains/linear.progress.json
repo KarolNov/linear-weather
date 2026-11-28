@@ -118,7 +118,16 @@
         "accepted": 17,
         "amended": 0,
         "rejected": 0
-      }
+      },
+      "ref": "https://app.notion.com/p/42643cce21f281b3a628ef5dfd5a070f",
+      "specVersion": "d92e05184e20e751",
+      "anchorsFiles": {
+        "server/src/live.ts": "9ee220a2f869",
+        "server/src/team-channel.ts": "ab52e1f71987",
+        "web/src/live.graphql": "3d4e632f06d3",
+        "web/src/live.ts": "4567a3e82eeb"
+      },
+      "syncedCommit": "e438b8bc13500fef17cba6e4018cb6e6855ac9b7"
     },
     "linear/demo": {
       "purpose": "A mocked Linear workspace that answers the same queries as Linear, with each visitor's changes kept in their own cookie",

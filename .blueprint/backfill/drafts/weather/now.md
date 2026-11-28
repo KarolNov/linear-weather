@@ -53,7 +53,7 @@ A person's fair share SHALL be the team's urgent load per full-time person (ever
 
 A person whose load is measured and above 0 SHALL be storm when their load over their fair share is above 1.5, rain above 1.25, sunny below 0.75 and cloudy otherwise, reading the ratio rounded to hundredths as the reason shows it; a load of 0 MUST be sunny.
 
-- **Scenario: Threshold edges against a share of 10**
+- **Scenario: Threshold edges against a share of 10** <!-- accepted -->
   - **WHEN** loads of 7, 7.5, 12.5, 13, 15 and 15.1 are read against a share of 10
   - **THEN** they are sunny, cloudy, cloudy, rain, rain and storm
 - **Scenario: Rounded ratio decides**

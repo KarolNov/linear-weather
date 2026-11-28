@@ -1,5 +1,3 @@
-# board/motion
-
 ## Purpose
 
 Move the pages so they feel alive without getting in the way: pieces rise and fade in as they arrive, slowly on the rarely seen public pages and quickly on the board opened many times a day, and a list that changes settles into its new shape so what moved is what moves.
@@ -21,7 +19,7 @@ Every entrance SHALL fade in from transparent while rising a short distance into
 
 ### Requirement: Public pages arrive slowly, piece by piece
 
-The sign-in page, /about and /privacy SHALL bring their pieces in one after another, 150 ms apart, each rising 16px over 800 ms. <!-- verify: /about and /privacy share the sign-in page's slow, showy entrance; should they stay that slow? -->
+The sign-in page, /about and /privacy SHALL bring their pieces in one after another, 150 ms apart, each rising 16px over 800 ms.
 
 - **Scenario: The sign-in page builds up in order**
   - **WHEN** a visitor opens the sign-in page

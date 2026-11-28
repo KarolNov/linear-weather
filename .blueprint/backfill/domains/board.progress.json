@@ -130,7 +130,18 @@
       "purpose": "How the pages move: entrances that rise and fade (only fade with reduced motion), slow on the sign-in page and quick on the board, and lists settling into place after a redraw so what moved is what moves",
       "anchors": [
         "web/src/motion.ts"
-      ]
+      ],
+      "review": {
+        "accepted": 19,
+        "amended": 0,
+        "rejected": 0
+      },
+      "ref": "https://app.notion.com/p/42643cce21f281b18b21d71289618da9",
+      "specVersion": "ae572f0186595040",
+      "anchorsFiles": {
+        "web/src/motion.ts": "e92ed8d1849c"
+      },
+      "syncedCommit": "26c32995e74eadaad5c9530045ef4d584f755954"
     }
   },
   "glue": [

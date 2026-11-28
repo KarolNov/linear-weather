@@ -150,9 +150,9 @@ The board's "Rebalancing \<team>" panel SHALL list the moves under "Now" and "Be
   - **GIVEN** a batch of three in which AVG-2 to clint fails with "Try later."
   - **WHEN** the batch is made
   - **THEN** the board says "Handed AVG-1 to wanda. Couldn't hand AVG-2 to clint, so the rest weren't made. Try later.", and AVG-3 is not handed over
-- **Scenario: The first of many fails**
+- **Scenario: The first of many fails** <!-- accepted -->
   - **WHEN** the first of three moves, AVG-1 to wanda, fails with "Try later."
-  - **THEN** the board says "Couldn't hand AVG-1 to wanda, so the rest weren't made. Try later." <!-- verify: The test for this case is named as if the message wouldn't mention "the rest", but it does. Which wording do you want? -->
+  - **THEN** the board says "Couldn't hand AVG-1 to wanda, so the rest weren't made. Try later."
 - **Scenario: Nothing to move**
   - **WHEN** neither list has a move
   - **THEN** "Now" reads "Nothing to move: nobody's urgent load is far above the average, or no one move would help." and "Before the storm" reads "Nothing to move ahead of time: no storm is coming that one move would head off."

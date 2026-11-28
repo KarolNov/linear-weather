@@ -4,7 +4,7 @@
     "2": "done",
     "3": "done",
     "4": "done",
-    "5": "pending"
+    "5": "done"
   },
   "capabilities": {
     "linear/client": {
@@ -168,5 +168,8 @@
   ],
   "folded": true,
   "covered": true,
-  "ref": "https://app.notion.com/p/42643cce21f281ae9b46eacbb1eb3c8a"
+  "ref": "https://app.notion.com/p/42643cce21f281ae9b46eacbb1eb3c8a",
+  "artifacts": [
+    "linear-weather-project-page"
+  ]
 }

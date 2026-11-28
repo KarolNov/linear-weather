@@ -139,6 +139,6 @@ Someone away SHALL be described "Away until \<Mon D>", followed in parentheses b
   - **GIVEN** that status through Sat Nov 21 and board time off Nov 23–27
   - **WHEN** their away is described on Nov 18, and again on Nov 24
   - **THEN** it reads "Away until Nov 27 (time off and Linear status 🌴 On vacation)", and later "Away until Nov 27"
-- **Scenario: Staffing wording**
+- **Scenario: Staffing wording** <!-- accepted -->
   - **WHEN** staffing is described
   - **THEN** full time reads "", half time " at half time", 0.6 with 2 days off " at 60% time (2 days off)", 0.8 with 1 day off " at 80% time (1 day off)", and 0.6 with 2 days off from a status " at 60% time (2 days off: Linear status 🌴 On vacation)"

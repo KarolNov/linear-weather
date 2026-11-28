@@ -56,7 +56,14 @@
         "accepted": 24,
         "amended": 0,
         "rejected": 0
-      }
+      },
+      "ref": "https://app.notion.com/p/42643cce21f2816bb6abddeb4b819f85",
+      "specVersion": "35fb80ac61325f4c",
+      "anchorsFiles": {
+        "server/src/schema.test.ts": "b512613aad88",
+        "server/src/schema.ts": "a77acc27f8ba"
+      },
+      "syncedCommit": "d1b775e45ef37b2398fb47588352913057d2d9a5"
     },
     "api/trusted-documents": {
       "purpose": "Off localhost, run only the board's own operations, sent by documentId, and refuse any other query",

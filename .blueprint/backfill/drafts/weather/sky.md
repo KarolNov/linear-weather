@@ -16,9 +16,9 @@ The board SHALL show a sky for the shown team's weather: a clear sky with slow s
 - **Scenario: Fog sky veils the clouds** <!-- accepted -->
   - **WHEN** the shown team's weather is fog
   - **THEN** the sky is hazy, mist drifts over the clouds, and there is no sunlight, rain or lightning
-- **Scenario: No team shown means partly cloudy**
+- **Scenario: No team shown means partly cloudy** <!-- accepted -->
   - **WHEN** the board shows no team
-  - **THEN** the sky is partly cloudy <!-- verify: is partly cloudy the right sky for a board with no team, or should it be something neutral? -->
+  - **THEN** the sky is partly cloudy
 
 ### Requirement: Team sky is never away
 
